@@ -35,3 +35,39 @@ The uniform per-unit wire-delay model ignores buffer delays, coupling, sink load
 ## Experiment and reproduce
 
 Start with the four regular sinks. Increase depth while keeping the same four coordinates, then load the two-level array. Changing the tree depth alone does not move the sinks to its new leaf centers. Predict which experiments preserve the arrival spread. Then compare against the downloadable Python function solve(case). It descends rectangles independently for each sink, while the web engine first constructs the complete tree. The JSON fixtures record the box, source, depth, scalar delay and named sink coordinates.
+
+## Trace the recursive call by hand
+
+Start with rectangle [0,0,12,8], center (6,4), two remaining levels, and sixteen regular sinks. After the first splits the upper-right child owns [6,4,12,8], center (9,6), one remaining level. Its horizontal forks sit at (7.5,6) and (10.5,6). The next four child centers are (7.5,5), (7.5,7), (10.5,5) and (10.5,7). Each call at remaining depth zero attaches its assigned sinks there. The first pair of legs contributes 3+2, the next pair 1.5+1. A third level contributes just 0.75+0.5. On the 64-sink regular fixture all paths therefore measure 8.75.
+
+## What does the balanced tree buy on the same sixteen sinks?
+
+Keep the source at (6,4), leave all sink coordinates fixed, and take d=1 in both models. The direct baseline gives each sink a separate shortest horizontal-then-vertical route. Inner sink F at (4.5,3) takes 1.5+1=2.5 units. Corner A at (1.5,1) takes 4.5+3=7.5. Grouping all sixteen arrival times gives four sinks at each of 2.5, 4.5, 5.5 and 7.5. The skew is 7.5−2.5=5.
+
+Run the same sinks through the two-level H. All sixteen arrive at 7.5. The latest arrival remains 7.5 while skew falls to zero. The direct mean distance is 5; the H-tree mean is 7.5. Trace F to see the trade-off: the tree supplies a longer connected route to a nearby point. Synchronization improves in this model while some individual arrivals get later.
+
+To reproduce the comparison in the Python workspace, select the regular reference sample and append this code after the existing example.
+
+```python
+from collections import Counter
+case['depth'] = 2
+case['sinks'] = [
+    dict(id=chr(65+i), x=1.5+3*(i%4), y=1+2*(i//4))
+    for i in range(16)
+]
+sx, sy = case['source']
+direct = [abs(s['x']-sx)+abs(s['y']-sy) for s in case['sinks']]
+tree = [p['length'] for p in solve(case)['paths'].values()]
+print(sorted(Counter(direct).items()), sum(direct))
+print(sorted(Counter(tree).items()), sum(tree))
+```
+
+The independent journeys sum to 80 under the baseline and 120 on the H. A shared segment appears once for every sink whose path uses it. These travel budgets cannot establish which design uses less unique physical wire. That comparison needs a routing layer model, rules for overlap, and an accounting convention for the physically shared conductors.
+
+## Separate aspect ratio, launch position and delay scaling
+
+Change only the rectangle shape and rescale the sink array and source with it. A 16 × 4 rectangle gives horizontal legs of 4 and vertical legs of 1. Each regular leaf still lies 5 units from the root. Here the sum of the dimensions happens to equal that of the 12 × 8 chip. For other rectangular dimensions equality across leaves persists even when the common length changes.
+
+Next use the displaced D fixture. Shifting the source two units left changes the earliest and latest arrivals from 5 and 7 to 7 and 9. The common lead shifts every arrival equally. Hold those new paths fixed and change the uniform delay to 0.25. Earliest and latest now become 1.75 and 2.25, with skew 0.5. Geometry did not change during that final experiment.
+
+The downloadable fixtures named recursive, third, aspect, lead, scale and teacher capture the comparisons. For a physical implementation, also measure loads, buffers, variation and detours. An extra H level may produce unnecessary empty branches or change the sink attachments.

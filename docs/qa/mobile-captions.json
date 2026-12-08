@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "base": "http://127.0.0.1:8194/",
+  "checks": [
+    "longest Chinese, longest English and final bilingual cues complete at375px",
+    "caption box below unobstructed film, no text clipping",
+    "caption off and restored",
+    "native fullscreen captions restored, inline mode restored on exit"
+  ]
+}

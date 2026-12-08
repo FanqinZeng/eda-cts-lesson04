@@ -1,0 +1,6 @@
+{
+  "digest": "8a7430e59098e234302c23bafe0bf04ac25e2e21253cbf132652a409df613b62",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "固定相同的十六个点、源点和单位延迟。各点先横后竖，单独走最短路。",
+  "semantic_id": "direct-0"
+}

@@ -1,0 +1,16 @@
+{
+  "checks": [
+    "English first visit selects localized film and defers video and Python bytes",
+    "two-level tree, trace stages and six-sink preset",
+    "focus, precise horizontal drag, localized invalid drafts and recovery",
+    "rejected overflow drafts survive translation and depth changes recover atomically",
+    "guided example, six numerical exercises, focus and persisted progress",
+    "375 / 390 / 768 / 1440 layouts keep chapters accessible",
+    "bilingual reading room with reference, fixtures and transcripts",
+    "CPython golden and six-sink examples, exceptions, timeout, stop, live editing and back navigation",
+    "malformed storage and unavailable storage"
+  ],
+  "browser": "Microsoft Edge headless",
+  "uncaught": [],
+  "result": "passed"
+}

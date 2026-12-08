@@ -16,7 +16,29 @@
 <p>固定版本的讲稿提出交替方向分叉。其 common 求解器绘制递归的中心十字，按坐标去重线段，再连接邻近的顶点。端点图没有在每个几何交点拆边，因此线段看起来相交并不足以证明电气可达。本课重建规范的递归 H，用明确的父边、几何象限分配和末端接入定义拓扑。</p>
 <p>线长乘常数的延迟模型忽略缓冲器延迟、耦合、端点负载、障碍、工艺变化和信号转换时间。真实等长时钟网络仍可能有可测偏斜。非均匀布局下，覆盖空象限也可能消耗大量线长。实际 CTS 需要同时选择拓扑、缓冲器和路线以满足时序约束。</p>
 <h3>实验与复现</h3>
-<p>先选择四个规则端点，在保留坐标的情况下增加层数，然后切换到两层规则阵列。只改变深度不会自动把端点移到新的叶中心。预测哪些操作会保留时间差。再运行可下载的 Python 函数 solve(case)。它对每个端点独立逐层缩小矩形，网页则先构造完整的树。JSON 夹具记录边界、源点、深度、单位线延迟和带名称的端点坐标。</p></article><article data-reading-lang="en" hidden><h2>Clock skew in a recursive H-tree</h2>
+<p>先选择四个规则端点，在保留坐标的情况下增加层数，然后切换到两层规则阵列。只改变深度不会自动把端点移到新的叶中心。预测哪些操作会保留时间差。再运行可下载的 Python 函数 solve(case)。它对每个端点独立逐层缩小矩形，网页则先构造完整的树。JSON 夹具记录边界、源点、深度、单位线延迟和带名称的端点坐标。</p>
+<h3>手工展开一次递归调用</h3>
+<p>初始矩形是 [0,0,12,8]，中心为 (6,4)，剩余两层，有十六个规则端点。第一次分叉后，右上子调用负责矩形 [6,4,12,8]，中心为 (9,6)，剩余一层。它的水平分叉点为 (7.5,6) 和 (10.5,6)。再向上下延伸，得到 (7.5,5)、(7.5,7)、(10.5,5)、(10.5,7)。剩余深度为零时，各调用把所属端点接到对应中心。第一层增量是 3+2，第二层是 1.5+1。再加第三层，增量只有 0.75+0.5。规则六十四端点夹具的路径因此均长 8.75。</p>
+<h3>对同样的十六个端点，平衡换来了什么？</h3>
+<p>把源点固定在 (6,4)，保持十六个端点坐标不变，两种模型都取 d=1。直达对照中，每个端点独立选择先横后竖的曼哈顿最短路。内侧 F 在 (4.5,3)，走 1.5+1=2.5。角落 A 在 (1.5,1)，走 4.5+3=7.5。把十六个端点按到达时间分组，2.5、4.5、5.5、7.5 四栏各有四个端点。偏斜为 7.5−2.5=5。</p>
+<p>让同一批端点改走两层 H。十六个到达时间都变成 7.5。最迟到达仍为 7.5，偏斜从 5 降为零。直达平均路程为 5，H 的平均路程为 7.5。单看 F，就能看清取舍：这个靠近源点的端点沿树走了更长的路。模型内同步性改善的同时，一部分端点到得更晚。</p>
+<p>在 Python 实验台中选择规则 H 参考样例，把以下代码加到样例末尾即可复算。</p>
+<pre tabindex="0"><code>from collections import Counter
+case[&#x27;depth&#x27;] = 2
+case[&#x27;sinks&#x27;] = [
+    dict(id=chr(65+i), x=1.5+3*(i%4), y=1+2*(i//4))
+    for i in range(16)
+]
+sx, sy = case[&#x27;source&#x27;]
+direct = [abs(s[&#x27;x&#x27;]-sx)+abs(s[&#x27;y&#x27;]-sy) for s in case[&#x27;sinks&#x27;]]
+tree = [p[&#x27;length&#x27;] for p in solve(case)[&#x27;paths&#x27;].values()]
+print(sorted(Counter(direct).items()), sum(direct))
+print(sorted(Counter(tree).items()), sum(tree))</code></pre>
+<p>直达方案的独立行程之和为 80，H 树为 120。只要多个端点经过同一条公共边，这条边就会被多次计入。用这些行程预算无法断言哪种方案占用的实际金属更少。要比较去重物理线长，还需要走线层、线段重叠和物理共享导线的计量约定。</p>
+<h3>分开观察宽高比、发射位置和延迟缩放</h3>
+<p>只改变矩形形状，将规则端点和源点按新尺寸同比例调整。在 16 × 4 芯片上，水平段由 3 变为 4，竖直段由 2 变为 1。每个规则叶中心到根仍为 5。这两个矩形的宽高之和恰好相同；其他矩形即使改变共同路程，各叶之间仍然等长。</p>
+<p>再选偏移 D 的例子。把源点向左移 2，最早和最迟到达由 5 和 7 变为 7 和 9。公共引线让每个到达时间同量平移。保持这些新路径不变，把单位延迟改为 0.25，最早、最迟时间分别为 1.75、2.25，偏斜为 0.5。最后一次实验完全保留了几何路径。</p>
+<p>下载数据中的 recursive、third、aspect、lead、scale 和 teacher 记录了上述比较。进入物理设计阶段，还要计入负载、缓冲器、变化和绕障走线。多加一层 H 可能增加空区域中的分支，也会改变实际接入线。</p></article><article data-reading-lang="en" hidden><h2>Clock skew in a recursive H-tree</h2>
 <p>A clock edge launches once at CLK. Four registers can sample at the same model time even though they occupy different coordinates. The quantity to compare is each sink’s travel time along the connected clock network. The total wire in the network answers a different question because a shared segment contributes to several paths.</p>
 <h3>Draw the first H on paper</h3>
 <p>Use a rectangle from (0,0) to (12,8), with y increasing upwards. Its center (6,4) is the tree root. Move left to (3,4) and right to (9,4). From each fork extend 2 units upward and downward. The resulting four leaves are A (3,2), B (9,2), C (3,6) and D (9,6). A tree node has an identity and a parent. A line crossing, or two endpoints occupying one coordinate, does not introduce another parent.</p>
@@ -34,7 +56,29 @@
 <p>The pinned teaching transcript motivates alternating directions. Its common solver draws recursive central crosses, deduplicates coordinate segments and attaches to nearby vertices. Its endpoint graph does not split every geometric crossing. The physical presence of crossing lines alone cannot prove reachability. This lesson implements a canonical recursive H with named parent edges, geometric quadrant membership and explicit attachments. It is a teaching reconstruction of the topology.</p>
 <p>The uniform per-unit wire-delay model ignores buffer delays, coupling, sink load, obstacles, variation and slew. A real equal-length clock network can have measurable skew. For irregular layouts the H may spend substantial wire reaching empty regions. Real CTS tools choose topology, buffers and routing alongside timing constraints.</p>
 <h3>Experiment and reproduce</h3>
-<p>Start with the four regular sinks. Increase depth while keeping the same four coordinates, then load the two-level array. Changing the tree depth alone does not move the sinks to its new leaf centers. Predict which experiments preserve the arrival spread. Then compare against the downloadable Python function solve(case). It descends rectangles independently for each sink, while the web engine first constructs the complete tree. The JSON fixtures record the box, source, depth, scalar delay and named sink coordinates.</p></article></section><section id="reference"><h2 data-zh="独立Python参考" data-en="Independent Python reference">独立Python参考</h2><div class="actions"><button data-copy="code-reference" data-zh="复制代码 / 数据" data-en="Copy code / data">复制代码 / 数据</button><a href="../downloads/reference.py" download data-zh="可选：下载原文件" data-en="Optional: download original">可选：下载原文件</a><a id="python-reference" href="../python/" data-zh="在浏览器中运行Python" data-en="Run Python in this browser">在浏览器中运行Python</a></div><pre tabindex="0"><code id="code-reference">&quot;&quot;&quot;Independent per-sink descent through nested rectangles (Python standard library).&quot;&quot;&quot;
+<p>Start with the four regular sinks. Increase depth while keeping the same four coordinates, then load the two-level array. Changing the tree depth alone does not move the sinks to its new leaf centers. Predict which experiments preserve the arrival spread. Then compare against the downloadable Python function solve(case). It descends rectangles independently for each sink, while the web engine first constructs the complete tree. The JSON fixtures record the box, source, depth, scalar delay and named sink coordinates.</p>
+<h3>Trace the recursive call by hand</h3>
+<p>Start with rectangle [0,0,12,8], center (6,4), two remaining levels, and sixteen regular sinks. After the first splits the upper-right child owns [6,4,12,8], center (9,6), one remaining level. Its horizontal forks sit at (7.5,6) and (10.5,6). The next four child centers are (7.5,5), (7.5,7), (10.5,5) and (10.5,7). Each call at remaining depth zero attaches its assigned sinks there. The first pair of legs contributes 3+2, the next pair 1.5+1. A third level contributes just 0.75+0.5. On the 64-sink regular fixture all paths therefore measure 8.75.</p>
+<h3>What does the balanced tree buy on the same sixteen sinks?</h3>
+<p>Keep the source at (6,4), leave all sink coordinates fixed, and take d=1 in both models. The direct baseline gives each sink a separate shortest horizontal-then-vertical route. Inner sink F at (4.5,3) takes 1.5+1=2.5 units. Corner A at (1.5,1) takes 4.5+3=7.5. Grouping all sixteen arrival times gives four sinks at each of 2.5, 4.5, 5.5 and 7.5. The skew is 7.5−2.5=5.</p>
+<p>Run the same sinks through the two-level H. All sixteen arrive at 7.5. The latest arrival remains 7.5 while skew falls to zero. The direct mean distance is 5; the H-tree mean is 7.5. Trace F to see the trade-off: the tree supplies a longer connected route to a nearby point. Synchronization improves in this model while some individual arrivals get later.</p>
+<p>To reproduce the comparison in the Python workspace, select the regular reference sample and append this code after the existing example.</p>
+<pre tabindex="0"><code>from collections import Counter
+case[&#x27;depth&#x27;] = 2
+case[&#x27;sinks&#x27;] = [
+    dict(id=chr(65+i), x=1.5+3*(i%4), y=1+2*(i//4))
+    for i in range(16)
+]
+sx, sy = case[&#x27;source&#x27;]
+direct = [abs(s[&#x27;x&#x27;]-sx)+abs(s[&#x27;y&#x27;]-sy) for s in case[&#x27;sinks&#x27;]]
+tree = [p[&#x27;length&#x27;] for p in solve(case)[&#x27;paths&#x27;].values()]
+print(sorted(Counter(direct).items()), sum(direct))
+print(sorted(Counter(tree).items()), sum(tree))</code></pre>
+<p>The independent journeys sum to 80 under the baseline and 120 on the H. A shared segment appears once for every sink whose path uses it. These travel budgets cannot establish which design uses less unique physical wire. That comparison needs a routing layer model, rules for overlap, and an accounting convention for the physically shared conductors.</p>
+<h3>Separate aspect ratio, launch position and delay scaling</h3>
+<p>Change only the rectangle shape and rescale the sink array and source with it. A 16 × 4 rectangle gives horizontal legs of 4 and vertical legs of 1. Each regular leaf still lies 5 units from the root. Here the sum of the dimensions happens to equal that of the 12 × 8 chip. For other rectangular dimensions equality across leaves persists even when the common length changes.</p>
+<p>Next use the displaced D fixture. Shifting the source two units left changes the earliest and latest arrivals from 5 and 7 to 7 and 9. The common lead shifts every arrival equally. Hold those new paths fixed and change the uniform delay to 0.25. Earliest and latest now become 1.75 and 2.25, with skew 0.5. Geometry did not change during that final experiment.</p>
+<p>The downloadable fixtures named recursive, third, aspect, lead, scale and teacher capture the comparisons. For a physical implementation, also measure loads, buffers, variation and detours. An extra H level may produce unnecessary empty branches or change the sink attachments.</p></article></section><section id="reference"><h2 data-zh="独立Python参考" data-en="Independent Python reference">独立Python参考</h2><div class="actions"><button data-copy="code-reference" data-zh="复制代码 / 数据" data-en="Copy code / data">复制代码 / 数据</button><a href="../downloads/reference.py" download data-zh="可选：下载原文件" data-en="Optional: download original">可选：下载原文件</a><a id="python-reference" href="../python/" data-zh="在浏览器中运行Python" data-en="Run Python in this browser">在浏览器中运行Python</a></div><pre tabindex="0"><code id="code-reference">&quot;&quot;&quot;Independent per-sink descent through nested rectangles (Python standard library).&quot;&quot;&quot;
 from math import isfinite
 
 
@@ -348,57 +392,545 @@ assert arrival(10, 7) == 7, &#x27;Check the two attachment legs / 检查两段�
         &quot;y&quot;: 3
       }
     ]
+  },
+  &quot;aspect&quot;: {
+    &quot;box&quot;: [
+      0,
+      0,
+      16,
+      4
+    ],
+    &quot;depth&quot;: 1,
+    &quot;delay&quot;: 1,
+    &quot;source&quot;: [
+      8,
+      2
+    ],
+    &quot;sinks&quot;: [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;x&quot;: 4,
+        &quot;y&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;x&quot;: 12,
+        &quot;y&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;x&quot;: 4,
+        &quot;y&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 12,
+        &quot;y&quot;: 3
+      }
+    ]
+  },
+  &quot;third&quot;: {
+    &quot;box&quot;: [
+      0,
+      0,
+      12,
+      8
+    ],
+    &quot;depth&quot;: 3,
+    &quot;delay&quot;: 1,
+    &quot;source&quot;: [
+      6,
+      4
+    ],
+    &quot;sinks&quot;: [
+      {
+        &quot;id&quot;: &quot;S01&quot;,
+        &quot;x&quot;: 0.75,
+        &quot;y&quot;: 0.5
+      },
+      {
+        &quot;id&quot;: &quot;S02&quot;,
+        &quot;x&quot;: 2.25,
+        &quot;y&quot;: 0.5
+      },
+      {
+        &quot;id&quot;: &quot;S03&quot;,
+        &quot;x&quot;: 3.75,
+        &quot;y&quot;: 0.5
+      },
+      {
+        &quot;id&quot;: &quot;S04&quot;,
+        &quot;x&quot;: 5.25,
+        &quot;y&quot;: 0.5
+      },
+      {
+        &quot;id&quot;: &quot;S05&quot;,
+        &quot;x&quot;: 6.75,
+        &quot;y&quot;: 0.5
+      },
+      {
+        &quot;id&quot;: &quot;S06&quot;,
+        &quot;x&quot;: 8.25,
+        &quot;y&quot;: 0.5
+      },
+      {
+        &quot;id&quot;: &quot;S07&quot;,
+        &quot;x&quot;: 9.75,
+        &quot;y&quot;: 0.5
+      },
+      {
+        &quot;id&quot;: &quot;S08&quot;,
+        &quot;x&quot;: 11.25,
+        &quot;y&quot;: 0.5
+      },
+      {
+        &quot;id&quot;: &quot;S09&quot;,
+        &quot;x&quot;: 0.75,
+        &quot;y&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S10&quot;,
+        &quot;x&quot;: 2.25,
+        &quot;y&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S11&quot;,
+        &quot;x&quot;: 3.75,
+        &quot;y&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S12&quot;,
+        &quot;x&quot;: 5.25,
+        &quot;y&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S13&quot;,
+        &quot;x&quot;: 6.75,
+        &quot;y&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S14&quot;,
+        &quot;x&quot;: 8.25,
+        &quot;y&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S15&quot;,
+        &quot;x&quot;: 9.75,
+        &quot;y&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S16&quot;,
+        &quot;x&quot;: 11.25,
+        &quot;y&quot;: 1.5
+      },
+      {
+        &quot;id&quot;: &quot;S17&quot;,
+        &quot;x&quot;: 0.75,
+        &quot;y&quot;: 2.5
+      },
+      {
+        &quot;id&quot;: &quot;S18&quot;,
+        &quot;x&quot;: 2.25,
+        &quot;y&quot;: 2.5
+      },
+      {
+        &quot;id&quot;: &quot;S19&quot;,
+        &quot;x&quot;: 3.75,
+        &quot;y&quot;: 2.5
+      },
+      {
+        &quot;id&quot;: &quot;S20&quot;,
+        &quot;x&quot;: 5.25,
+        &quot;y&quot;: 2.5
+      },
+      {
+        &quot;id&quot;: &quot;S21&quot;,
+        &quot;x&quot;: 6.75,
+        &quot;y&quot;: 2.5
+      },
+      {
+        &quot;id&quot;: &quot;S22&quot;,
+        &quot;x&quot;: 8.25,
+        &quot;y&quot;: 2.5
+      },
+      {
+        &quot;id&quot;: &quot;S23&quot;,
+        &quot;x&quot;: 9.75,
+        &quot;y&quot;: 2.5
+      },
+      {
+        &quot;id&quot;: &quot;S24&quot;,
+        &quot;x&quot;: 11.25,
+        &quot;y&quot;: 2.5
+      },
+      {
+        &quot;id&quot;: &quot;S25&quot;,
+        &quot;x&quot;: 0.75,
+        &quot;y&quot;: 3.5
+      },
+      {
+        &quot;id&quot;: &quot;S26&quot;,
+        &quot;x&quot;: 2.25,
+        &quot;y&quot;: 3.5
+      },
+      {
+        &quot;id&quot;: &quot;S27&quot;,
+        &quot;x&quot;: 3.75,
+        &quot;y&quot;: 3.5
+      },
+      {
+        &quot;id&quot;: &quot;S28&quot;,
+        &quot;x&quot;: 5.25,
+        &quot;y&quot;: 3.5
+      },
+      {
+        &quot;id&quot;: &quot;S29&quot;,
+        &quot;x&quot;: 6.75,
+        &quot;y&quot;: 3.5
+      },
+      {
+        &quot;id&quot;: &quot;S30&quot;,
+        &quot;x&quot;: 8.25,
+        &quot;y&quot;: 3.5
+      },
+      {
+        &quot;id&quot;: &quot;S31&quot;,
+        &quot;x&quot;: 9.75,
+        &quot;y&quot;: 3.5
+      },
+      {
+        &quot;id&quot;: &quot;S32&quot;,
+        &quot;x&quot;: 11.25,
+        &quot;y&quot;: 3.5
+      },
+      {
+        &quot;id&quot;: &quot;S33&quot;,
+        &quot;x&quot;: 0.75,
+        &quot;y&quot;: 4.5
+      },
+      {
+        &quot;id&quot;: &quot;S34&quot;,
+        &quot;x&quot;: 2.25,
+        &quot;y&quot;: 4.5
+      },
+      {
+        &quot;id&quot;: &quot;S35&quot;,
+        &quot;x&quot;: 3.75,
+        &quot;y&quot;: 4.5
+      },
+      {
+        &quot;id&quot;: &quot;S36&quot;,
+        &quot;x&quot;: 5.25,
+        &quot;y&quot;: 4.5
+      },
+      {
+        &quot;id&quot;: &quot;S37&quot;,
+        &quot;x&quot;: 6.75,
+        &quot;y&quot;: 4.5
+      },
+      {
+        &quot;id&quot;: &quot;S38&quot;,
+        &quot;x&quot;: 8.25,
+        &quot;y&quot;: 4.5
+      },
+      {
+        &quot;id&quot;: &quot;S39&quot;,
+        &quot;x&quot;: 9.75,
+        &quot;y&quot;: 4.5
+      },
+      {
+        &quot;id&quot;: &quot;S40&quot;,
+        &quot;x&quot;: 11.25,
+        &quot;y&quot;: 4.5
+      },
+      {
+        &quot;id&quot;: &quot;S41&quot;,
+        &quot;x&quot;: 0.75,
+        &quot;y&quot;: 5.5
+      },
+      {
+        &quot;id&quot;: &quot;S42&quot;,
+        &quot;x&quot;: 2.25,
+        &quot;y&quot;: 5.5
+      },
+      {
+        &quot;id&quot;: &quot;S43&quot;,
+        &quot;x&quot;: 3.75,
+        &quot;y&quot;: 5.5
+      },
+      {
+        &quot;id&quot;: &quot;S44&quot;,
+        &quot;x&quot;: 5.25,
+        &quot;y&quot;: 5.5
+      },
+      {
+        &quot;id&quot;: &quot;S45&quot;,
+        &quot;x&quot;: 6.75,
+        &quot;y&quot;: 5.5
+      },
+      {
+        &quot;id&quot;: &quot;S46&quot;,
+        &quot;x&quot;: 8.25,
+        &quot;y&quot;: 5.5
+      },
+      {
+        &quot;id&quot;: &quot;S47&quot;,
+        &quot;x&quot;: 9.75,
+        &quot;y&quot;: 5.5
+      },
+      {
+        &quot;id&quot;: &quot;S48&quot;,
+        &quot;x&quot;: 11.25,
+        &quot;y&quot;: 5.5
+      },
+      {
+        &quot;id&quot;: &quot;S49&quot;,
+        &quot;x&quot;: 0.75,
+        &quot;y&quot;: 6.5
+      },
+      {
+        &quot;id&quot;: &quot;S50&quot;,
+        &quot;x&quot;: 2.25,
+        &quot;y&quot;: 6.5
+      },
+      {
+        &quot;id&quot;: &quot;S51&quot;,
+        &quot;x&quot;: 3.75,
+        &quot;y&quot;: 6.5
+      },
+      {
+        &quot;id&quot;: &quot;S52&quot;,
+        &quot;x&quot;: 5.25,
+        &quot;y&quot;: 6.5
+      },
+      {
+        &quot;id&quot;: &quot;S53&quot;,
+        &quot;x&quot;: 6.75,
+        &quot;y&quot;: 6.5
+      },
+      {
+        &quot;id&quot;: &quot;S54&quot;,
+        &quot;x&quot;: 8.25,
+        &quot;y&quot;: 6.5
+      },
+      {
+        &quot;id&quot;: &quot;S55&quot;,
+        &quot;x&quot;: 9.75,
+        &quot;y&quot;: 6.5
+      },
+      {
+        &quot;id&quot;: &quot;S56&quot;,
+        &quot;x&quot;: 11.25,
+        &quot;y&quot;: 6.5
+      },
+      {
+        &quot;id&quot;: &quot;S57&quot;,
+        &quot;x&quot;: 0.75,
+        &quot;y&quot;: 7.5
+      },
+      {
+        &quot;id&quot;: &quot;S58&quot;,
+        &quot;x&quot;: 2.25,
+        &quot;y&quot;: 7.5
+      },
+      {
+        &quot;id&quot;: &quot;S59&quot;,
+        &quot;x&quot;: 3.75,
+        &quot;y&quot;: 7.5
+      },
+      {
+        &quot;id&quot;: &quot;S60&quot;,
+        &quot;x&quot;: 5.25,
+        &quot;y&quot;: 7.5
+      },
+      {
+        &quot;id&quot;: &quot;S61&quot;,
+        &quot;x&quot;: 6.75,
+        &quot;y&quot;: 7.5
+      },
+      {
+        &quot;id&quot;: &quot;S62&quot;,
+        &quot;x&quot;: 8.25,
+        &quot;y&quot;: 7.5
+      },
+      {
+        &quot;id&quot;: &quot;S63&quot;,
+        &quot;x&quot;: 9.75,
+        &quot;y&quot;: 7.5
+      },
+      {
+        &quot;id&quot;: &quot;S64&quot;,
+        &quot;x&quot;: 11.25,
+        &quot;y&quot;: 7.5
+      }
+    ]
+  },
+  &quot;scale&quot;: {
+    &quot;box&quot;: [
+      0,
+      0,
+      12,
+      8
+    ],
+    &quot;depth&quot;: 1,
+    &quot;delay&quot;: 0.25,
+    &quot;source&quot;: [
+      4,
+      4
+    ],
+    &quot;sinks&quot;: [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;x&quot;: 3,
+        &quot;y&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;x&quot;: 3,
+        &quot;y&quot;: 6
+      },
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 10,
+        &quot;y&quot;: 7
+      }
+    ]
   }
 }
 </code></pre></section><section id="transcript-zh"><h2>一棵 H 树，四条等长路径</h2>
-<h3>00:00:00.000 · 同一拍，何时到达？</h3>
-<p>在十二乘八的芯片上，时钟从中心出发。四个端点在等候同一条时钟边沿。</p>
-<p>沿线量取距离。最迟与最早到达时间之差，就是本课计算的偏斜。</p>
-<h3>00:00:15.767 · 先把距离分给左右两侧</h3>
-<p>从中心横向伸出两条线。左右分叉点各距中心三个长度单位。</p>
-<p>每个分叉点再向上下各走两个单位。四个落点恰好是四个象限的中心。</p>
-<h3>00:00:30.700 · 沿父边追踪一个端点</h3>
-<p>选择右上方的 D。跟随高亮线，先经过右侧分叉点，再到达叶节点。</p>
-<p>逐段相加，三加二等于五。节点即使同坐标，也保留各自的连接身份。</p>
-<h3>00:00:47.100 · 比较四条传播路径</h3>
-<p>其他三个象限仅仅翻转了方向。每条路径在水平方向和垂直方向上走过相同的距离。</p>
-<p>每单位线延迟取一，四个到达时间都是五。最大值减最小值等于零。</p>
-<h3>00:01:03.767 · 在每个象限再造一个 H</h3>
-<p>把每个叶节点当作一个新起点。每个象限的宽和高都减半，所以第二层的每一段也减半。</p>
-<p>新增的一段水平线长一点五，垂直线长一。沿两层到达十六个叶节点，每条路径都是七点五。</p>
-<h3>00:01:23.267 · 偏离叶中心会怎样？</h3>
-<p>保持主干不动，把 D 从九、六移到十、七。先水平再垂直接入，新增两个单位。</p>
-<p>现在 D 的路径是七，其他三条仍是五。额外接入线造成两个时间单位的偏斜。</p>
-<h3>00:01:42.600 · 公共引线改变谁的延迟？</h3>
-<p>把时钟源向左移两个单位。所有端点都必须先走这段公共引线，才能到达根节点。</p>
-<p>把额外时间加到每一行，最迟和最早时间同时增加。两者相减，偏斜保持为二。</p>
-<h3>00:02:00.233 · 从教学模型走向真实时钟树</h3>
-<p>换成教材里的六个端点。它们与叶中心的距离不同。逐个检查接入线，就能解释时间差。</p>
-<p>这里仅按线长估算延迟。真实设计还要考虑负载、缓冲器和障碍。到实验台检查哪一条支路最后到达。</p><p><a href="../media/lesson.zh.mp4">MP4</a> · <a href="../media/lesson.zh.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="transcript-en"><h2>Four equal paths through an H-tree</h2>
-<h3>00:00:00.000 · When does the clock arrive?</h3>
-<p>On a twelve by eight chip, four sinks wait for a clock edge launched at the center.</p>
-<p>Measure along the wires. The latest arrival minus the earliest arrival gives the skew.</p>
-<h3>00:00:15.767 · Split toward the two sides</h3>
-<p>Extend two horizontal branches. Each fork lies three length units from the center.</p>
-<p>At each fork, travel two units up and down. The four endpoints are the quadrant centers.</p>
-<h3>00:00:30.700 · Trace one sink through its parents</h3>
-<p>Select D in the upper right. Follow the highlighted wire through the right fork to its leaf.</p>
-<p>Add the segments. Three plus two gives five. Nodes sharing coordinates retain their own identities.</p>
-<h3>00:00:47.100 · Compare four arrival times</h3>
-<p>The other quadrants mirror these directions. Every path covers the same horizontal and vertical distances.</p>
-<p>With one delay unit per length unit, all four arrivals equal five. Their spread is zero.</p>
-<h3>00:01:03.767 · Build a smaller H in every quadrant</h3>
-<p>Use each leaf as a new origin. Quadrant width and height halve, so each second-level segment halves too.</p>
-<p>The new horizontal leg adds one and a half and the vertical leg adds one. All sixteen paths now measure seven and a half.</p>
-<h3>00:01:23.267 · Move a sink off its leaf</h3>
-<p>Keep the backbone fixed. Move D from nine, six to ten, seven. Its horizontal and vertical attachment adds two units.</p>
-<p>D now measures seven while the other three still measure five. Its extra attachment creates two delay units of skew.</p>
-<h3>00:01:42.600 · Add a common source lead</h3>
-<p>Move the clock source two units left. Every sink now shares a lead into the root.</p>
-<p>Add the same delay to every row. Earliest and latest arrivals both increase, so skew stays at two.</p>
-<h3>00:02:00.233 · Read the model against a real layout</h3>
-<p>Load the six sinks from the teaching layout. Their distances to leaf centers differ. Inspect each attachment to explain the spread.</p>
-<p>Our delay model measures wire length alone. Real designs also depend on loads, buffers and obstacles. Use the lab to find the last arrival.</p><p><a href="../media/lesson.en.mp4">MP4</a> · <a href="../media/lesson.en.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="reproduce"><h2 data-zh="复现与验证" data-en="Reproduce and verify">复现与验证</h2><p data-zh="源码、固定上游、引擎、独立Python、冻结音频与语义分镜都保存在指定GitHub仓库。使用Python媒体依赖环境运行下列命令；只有语音文字改变才需要重新调用TTS。" data-en="Source, pinned upstream references, engine, independent Python, frozen audio and semantic storyboards are in the GitHub repository. Use the media Python environment for the commands below. TTS is needed again only when speech changes."></p><pre tabindex="0"><code>node --test tests/*.test.mjs
+<h3>00:00:00.000 · 同一时钟边沿，几次到达？</h3>
+<p>从菱形的时钟源出发，沿着通往 D 的父边逐段量取路程。</p>
+<p>每单位线长取一单位时间。四个端点同时到达，最迟减最早就为零。</p>
+<p>目标是控制这个时间差。先构造等距骨架，再改变接入线和芯片形状。</p>
+<h3>00:00:23.400 · 递归调用需要哪些输入？</h3>
+<p>传入左下角零、零，右上角十二、八的矩形。边框就是本次调用的范围。</p>
+<p>取两轴中点得到六、四。根与源点暂时重合，各自保留独立的节点身份。</p>
+<p>再传入端点和剩余层数。一层表示画一个 H，然后把端点接到四个叶中心。</p>
+<h3>00:00:48.300 · 第一层：从中心生成六条边</h3>
+<p>宽十二，四分之一是三。从根向两侧各走三，生成左右两个分叉点。</p>
+<p>高八，四分之一是二。从每个分叉点上下各走二，落在四个象限中心。</p>
+<p>数一遍父边，两条水平、四条竖直，共六条。根到一个叶只用其中两条。</p>
+<h3>00:01:12.233 · 按几何位置分配端点</h3>
+<p>D 在六的右边、四的上方。因此只有右上方的子矩形接收这个端点。</p>
+<p>教材的 F 位于六、三。横坐标打平归右侧，纵坐标较小归下侧。</p>
+<p>到达深度上限，从叶中心先横后竖接入 F。相交线的连接依父边身份确定。</p>
+<h3>00:01:37.500 · 从 D 回溯每一段</h3>
+<p>回到规则四端点。D 与叶中心重合，接入长度为零，两个节点身份都保留。</p>
+<p>从 D 回溯，先走二到右分叉，再走三到中心。正向传播总长同样是五。</p>
+<p>另外三条路线仅翻转方向。四个到达时间均为五，偏斜为零。</p>
+<h3>00:02:02.933 · 放大一个象限，执行第二次调用</h3>
+<p>设置两层。第一层完成后，把右上象限的边界、中心和减一的深度传给下一次调用。</p>
+<p>放大局部矩形，宽六、高四。从中心横走一点五，再竖走一，就到新的叶中心。</p>
+<p>在其余象限重复。四次调用产生十六个叶，五加二点五，每条路径长七点五。</p>
+<h3>00:02:31.567 · 为什么每加一层总能预测路程？</h3>
+<p>第一层贡献五。每次递归宽和高均减半，下一层贡献也减半，为二点五。</p>
+<p>第三层贡献一点二五。每条路径都取相同的三项，总和为八点七五。</p>
+<p>现在有六十四个叶。每次细分都能预报叶数和路程，也会给空区域增加分支。</p>
+<h3>00:02:57.833 · 对照：让每个端点独立走最短路</h3>
+<p>固定相同的十六个点、源点和单位延迟。各点先横后竖，单独走最短路。</p>
+<p>内侧 F 横向离源点一点五，纵向离一。直达路程和到达时间都是二点五。</p>
+<p>角落 A 横向走四点五，纵向走三，七点五才到，比 F 晚五个时间单位。</p>
+<h3>00:03:24.133 · 用到达时间分布看平衡优势</h3>
+<p>按到达时间分栏。直达路线分成四栏，每栏四个端点，范围从二点五到七点五。</p>
+<p>换成相同输入的两层 H，十六个端点都集中在七点五一栏，偏斜降至零。</p>
+<p>F 从二点五增至七点五，角落 A 却没变。近点增加路程，换得时间平衡。</p>
+<h3>00:03:51.267 · 算的是路径预算，还是物理线长？</h3>
+<p>逐个端点相加，十六条直达路线总长八十，每个端点独立计入自己的路程。</p>
+<p>对 H 也逐点计数，十六乘七点五是一百二十。共享树枝会在多条路径中重复计数。</p>
+<p>这两个数比较逐点行程预算。物理去重线长还需要规定共享、层次和重叠的处理。</p>
+<h3>00:04:18.167 · 长而窄的芯片，也能等长吗？</h3>
+<p>将十二乘八换成十六乘四的扁长芯片。四个规则端点仍在各自象限中心。</p>
+<p>现在水平边为四，竖直边为一。原来的三加二变成四加一，总长仍是五。</p>
+<p>四条路线仍互为镜像。这里宽高之和恰好不变；其他矩形可以改变总长，仍然等长。</p>
+<h3>00:04:43.867 · 移动一个端点，检验优势的条件</h3>
+<p>回到十二乘八芯片。只把 D 从九、六移到十、七，所有骨架分叉保持固定。</p>
+<p>新增的横竖接入线各长一。D 从五增至七，其他三个端点仍在五到达。</p>
+<p>此时偏斜为二。骨架等长、单位延迟相同，时间差就由接入线的长度差决定。</p>
+<h3>00:05:12.233 · 移动时钟源，分离公共影响</h3>
+<p>保留偏移的 D，将源点移到四、四。源点与根之间现在有一段长二的公共引线。</p>
+<p>在每条路径开头加上公共引线。最早从五推迟到七，D 从七推迟到九。</p>
+<p>九减七仍是二。公共延迟在求差时抵消，插入延迟和局部尾段的影响由此分开。</p>
+<h3>00:05:39.000 · 改变单位线延迟，辨认单位</h3>
+<p>固定几何路径，把单位线延迟从一改为四分之一。改变的只是距离到时间的换算系数。</p>
+<p>线长七，对应时间一点七五。D 的线长仍是九，对应时间二点二五。</p>
+<p>新偏斜是零点五，为原来二的四分之一。比较时记得区分线长与到达时间。</p>
+<h3>00:06:05.000 · 真实一点的布局：六个接入尾段</h3>
+<p>载入教材的六个端点，层数取一。B 和 D 的接入均长二，加上骨架五，均在七到达。</p>
+<p>A、C、E 各加三。F 经右下叶接入，三横一竖，尾段最长，为四。</p>
+<p>F 最迟，在九到达；B 和 D 最早，在七到达。不规则布局仍留下二的偏斜。</p>
+<h3>00:06:33.133 · 如何选用这棵树？</h3>
+<p>端点排成规则阵列时，重复矩形分叉便能预测每条骨架路程。十六点的分布展示了收益。</p>
+<p>端点不均匀时，先看尾段和空象限。多加一层会移动接入点，偏斜未必下降。</p>
+<p>到实验台移动一个端点并预测时间差。真实设计还需核查负载、缓冲器和绕障走线。</p><p><a href="../media/lesson.zh.mp4">MP4</a> · <a href="../media/lesson.zh.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="transcript-en"><h2>Four equal paths through an H-tree</h2>
+<h3>00:00:00.000 · One clock edge, several arrivals</h3>
+<p>Follow the clock edge from the diamond to D. Measure each connected wire along its route.</p>
+<p>Take one time unit per unit of wire. When all four sinks arrive together, latest minus earliest is zero.</p>
+<p>Our target is that spread. Build an equal-distance backbone, then vary the attachments and chip dimensions.</p>
+<h3>00:00:23.400 · What does one recursive call receive?</h3>
+<p>Pass the chip rectangle from zero, zero to twelve, eight. Its outline bounds this recursive call.</p>
+<p>Average the bounds to get six, four. The root and source share these coordinates but keep distinct identities.</p>
+<p>Pass the sinks and remaining depth. Depth one builds an H and attaches sinks to its four leaf centers.</p>
+<h3>00:00:48.300 · Level one generates six edges</h3>
+<p>Quarter the width of twelve. Walk three units left and right from the root to create two forks.</p>
+<p>Quarter the height of eight. Walk two units up and down from each fork to reach the quadrant centers.</p>
+<p>Count two horizontal edges and four vertical edges. One root-to-leaf trip uses just two of the six.</p>
+<h3>00:01:12.233 · Assign each sink to a region</h3>
+<p>D lies right of six and above four. Only the upper-right child receives this sink.</p>
+<p>Teaching sink F lies at six, three. Its horizontal tie sends it east, and its lower height sends it south.</p>
+<p>At the limit, attach F horizontally then vertically from its leaf. Parent identities determine connections at crossings.</p>
+<h3>00:01:37.500 · Trace D through its parents</h3>
+<p>Return to the regular sinks. D sits on its leaf, giving zero attachment length and two distinct identities.</p>
+<p>Trace backward from D: two units to the fork, then three to the center. The forward path also totals five.</p>
+<p>Flip the directions for the other three sinks. All four arrivals equal five, so their skew is zero.</p>
+<h3>00:02:02.933 · Zoom into the next recursive call</h3>
+<p>Set depth to two. After the first H, pass the upper-right bounds, center and one less level into the next call.</p>
+<p>Zoom in. The region measures six by four. Go one and a half sideways, then one vertically to reach each new leaf.</p>
+<p>Repeat in the other quadrants. Four calls create sixteen leaves. Five plus two and a half gives seven and a half.</p>
+<h3>00:02:31.567 · Predict the next level before drawing it</h3>
+<p>Level one adds five units. Both dimensions halve in the next call, so its contribution halves to two and a half.</p>
+<p>Level three adds one and a quarter. Each root-to-leaf path takes the same three terms, totaling eight and three quarters.</p>
+<p>The tree now has sixty-four leaves. Each predictable subdivision adds branches, even in regions with no sinks.</p>
+<h3>00:02:57.833 · Baseline: independent shortest routes</h3>
+<p>Keep the same sixteen sinks, source and unit delay. Give each sink its shortest route, horizontal then vertical.</p>
+<p>Inner sink F is one and a half units across and one vertically from the source. Its direct arrival is two and a half.</p>
+<p>Corner sink A is four and a half across and three vertically. Its arrival is seven and a half, five later than F.</p>
+<h3>00:03:24.133 · Compare the distribution of arrivals</h3>
+<p>Group direct arrivals by time. Four bins each hold four sinks, from two and a half to seven and a half.</p>
+<p>Route the same sinks on the two-level H. All sixteen arrivals fill one bin at seven and a half. Their spread is zero.</p>
+<p>F grows from two and a half to seven and a half, while A stays unchanged. The nearby sink pays for balance.</p>
+<h3>00:03:51.267 · What exactly does a path sum measure?</h3>
+<p>Sum the sixteen direct lengths as independent trips. They total eighty, counting each journey once per sink.</p>
+<p>On the H-tree, sixteen times seven and a half gives one hundred twenty. Every user of a shared branch counts it again.</p>
+<p>These are per-sink travel budgets. Unique physical wire length requires rules for sharing, layer use and overlap.</p>
+<h3>00:04:18.167 · What if the chip is long and narrow?</h3>
+<p>Change the chip from twelve by eight to sixteen by four. Keep each of the four sinks at its quadrant center.</p>
+<p>The new horizontal leg measures four and the vertical leg one. Four plus one still totals five.</p>
+<p>Mirroring keeps all four paths equal. Here width plus height stays fixed; other rectangles can change the total.</p>
+<h3>00:04:43.867 · Displace one sink and test the condition</h3>
+<p>Return to twelve by eight. Move only D from nine, six to ten, seven. Keep every backbone fork fixed.</p>
+<p>Add one horizontal and one vertical unit at D. Its arrival grows from five to seven. The other sinks stay at five.</p>
+<p>Skew is now two. With equal backbones and uniform delay, the spread in tail lengths explains the entire skew.</p>
+<h3>00:05:12.233 · Move the source and isolate the common delay</h3>
+<p>Keep D displaced. Move the source to four, four. A shared lead of length two now connects it to the root.</p>
+<p>Prepend the lead to every path. Earliest arrival shifts from five to seven, and D shifts from seven to nine.</p>
+<p>Nine minus seven is still two. The common delay cancels, separating insertion delay from a local tail effect.</p>
+<h3>00:05:39.000 · Change the delay per unit of wire</h3>
+<p>Hold the geometry fixed and change wire delay from one to one quarter. Only the distance-to-time conversion changes.</p>
+<p>Length seven now gives one and three quarters in time. D still measures nine and arrives at two and a quarter.</p>
+<p>The new skew is one half, a quarter of the old skew. Distinguish wire length from arrival time.</p>
+<h3>00:06:05.000 · Six different sink attachments</h3>
+<p>Load the six teaching sinks at depth one. B and D each add two tail units to five, giving arrivals of seven.</p>
+<p>A, C and E each add three. F attaches via the lower-right leaf: three across and one vertically make a tail of four.</p>
+<p>F arrives last at nine; B and D arrive first at seven. The irregular placement leaves a spread of two.</p>
+<h3>00:06:33.133 · When is an H-tree a good fit?</h3>
+<p>On a regular array, one repeated split predicts every backbone length. The sixteen-sink distribution shows the benefit.</p>
+<p>For uneven sinks, inspect tails and empty regions. Another level moves the leaf centers and need not reduce skew.</p>
+<p>Move one sink in the lab and predict the new spread. Physical design also checks loads, buffers and detours.</p><p><a href="../media/lesson.en.mp4">MP4</a> · <a href="../media/lesson.en.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="reproduce"><h2 data-zh="复现与验证" data-en="Reproduce and verify">复现与验证</h2><p data-zh="源码、固定上游、引擎、独立Python、冻结音频与语义分镜都保存在指定GitHub仓库。使用Python媒体依赖环境运行下列命令；只有语音文字改变才需要重新调用TTS。" data-en="Source, pinned upstream references, engine, independent Python, frozen audio and semantic storyboards are in the GitHub repository. Use the media Python environment for the commands below. TTS is needed again only when speech changes."></p><pre tabindex="0"><code>node --test tests/*.test.mjs
 node scripts/export-data.mjs
 python scripts/speech.py
 python scripts/render-film.py --stills
@@ -406,4 +938,4 @@ python scripts/render-film.py
 python scripts/render-film.py --lang en
 python scripts/build_reading.py
 python scripts/check-site.py
-python scripts/verify-media.py</code></pre><p data-zh="影片共141.57秒，8个语义场景，两种语言独立配音，共用经过阅读时间检查的时间轴。自动媒体检查不等于完整人工听审。" data-en="The film has 8 semantic scenes over 141.57 seconds, with separate narration and a shared timeline checked for caption reading time. Automated media checks are not a complete human listening review."></p><a href="https://github.com/FanqinZeng/eda-cts-lesson04">GitHub / source / licenses</a></section><p id="copy-status" role="status"></p></main><footer class="wrap">CLOCK TREE / 04 <a id="footer-back" href="../" data-zh="返回实验" data-en="Back to the lab">返回实验</a></footer><script type="module" src="../assets/reading.mjs"></script></body></html>
+python scripts/verify-media.py</code></pre><p data-zh="影片共421.67秒，16个语义场景，两种语言独立配音，共用经过阅读时间检查的时间轴。自动媒体检查不等于完整人工听审。" data-en="The film has 16 semantic scenes over 421.67 seconds, with separate narration and a shared timeline checked for caption reading time. Automated media checks are not a complete human listening review."></p><a href="https://github.com/FanqinZeng/eda-cts-lesson04">GitHub / source / licenses</a></section><p id="copy-status" role="status"></p></main><footer class="wrap">CLOCK TREE / 04 <a id="footer-back" href="../" data-zh="返回实验" data-en="Back to the lab">返回实验</a></footer><script type="module" src="../assets/reading.mjs"></script></body></html>

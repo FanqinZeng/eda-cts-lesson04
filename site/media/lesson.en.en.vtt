@@ -1,68 +1,195 @@
 WEBVTT
 
 arrival-0
-00:00:00.000 --> 00:00:08.183 line:78% size:92%
-On a twelve by eight chip, four sinks wait for a clock edge launched at the center.
+00:00:00.000 --> 00:00:06.750 size:92%
+Follow the clock edge from the diamond to D. Measure each connected wire along its route.
 
 arrival-1
-00:00:08.233 --> 00:00:15.717 line:78% size:92%
-Measure along the wires. The latest arrival minus the earliest arrival gives the skew.
+00:00:06.800 --> 00:00:15.117 size:92%
+Take one time unit per unit of wire. When all four sinks arrive together, latest minus earliest is zero.
+
+arrival-2
+00:00:15.167 --> 00:00:23.350 size:92%
+Our target is that spread. Build an equal-distance backbone, then vary the attachments and chip dimensions.
+
+arguments-0
+00:00:23.400 --> 00:00:31.550 size:92%
+Pass the chip rectangle from zero, zero to twelve, eight. Its outline bounds this recursive call.
+
+arguments-1
+00:00:31.600 --> 00:00:39.883 size:92%
+Average the bounds to get six, four. The root and source share these coordinates but keep distinct identities.
+
+arguments-2
+00:00:39.933 --> 00:00:48.250 size:92%
+Pass the sinks and remaining depth. Depth one builds an H and attaches sinks to its four leaf centers.
 
 split-0
-00:00:15.767 --> 00:00:22.950 line:78% size:92%
-Extend two horizontal branches. Each fork lies three length units from the center.
+00:00:48.300 --> 00:00:56.017 size:92%
+Quarter the width of twelve. Walk three units left and right from the root to create two forks.
 
 split-1
-00:00:23.000 --> 00:00:30.650 line:78% size:92%
-At each fork, travel two units up and down. The four endpoints are the quadrant centers.
+00:00:56.067 --> 00:01:03.817 size:92%
+Quarter the height of eight. Walk two units up and down from each fork to reach the quadrant centers.
+
+split-2
+00:01:03.867 --> 00:01:12.183 size:92%
+Count two horizontal edges and four vertical edges. One root-to-leaf trip uses just two of the six.
+
+membership-0
+00:01:12.233 --> 00:01:19.883 size:92%
+D lies right of six and above four. Only the upper-right child receives this sink.
+
+membership-1
+00:01:19.933 --> 00:01:28.583 size:92%
+Teaching sink F lies at six, three. Its horizontal tie sends it east, and its lower height sends it south.
+
+membership-2
+00:01:28.633 --> 00:01:37.450 size:92%
+At the limit, attach F horizontally then vertically from its leaf. Parent identities determine connections at crossings.
 
 path-0
-00:00:30.700 --> 00:00:38.550 line:78% size:92%
-Select D in the upper right. Follow the highlighted wire through the right fork to its leaf.
+00:01:37.500 --> 00:01:45.983 size:92%
+Return to the regular sinks. D sits on its leaf, giving zero attachment length and two distinct identities.
 
 path-1
-00:00:38.600 --> 00:00:47.050 line:78% size:92%
-Add the segments. Three plus two gives five. Nodes sharing coordinates retain their own identities.
+00:01:46.033 --> 00:01:54.917 size:92%
+Trace backward from D: two units to the fork, then three to the center. The forward path also totals five.
 
-balance-0
-00:00:47.100 --> 00:00:56.250 line:78% size:92%
-The other quadrants mirror these directions. Every path covers the same horizontal and vertical distances.
-
-balance-1
-00:00:56.300 --> 00:01:03.717 line:78% size:92%
-With one delay unit per length unit, all four arrivals equal five. Their spread is zero.
+path-2
+00:01:54.967 --> 00:02:02.883 size:92%
+Flip the directions for the other three sinks. All four arrivals equal five, so their skew is zero.
 
 recurse-0
-00:01:03.767 --> 00:01:13.183 line:78% size:92%
-Use each leaf as a new origin. Quadrant width and height halve, so each second-level segment halves too.
+00:02:02.933 --> 00:02:12.217 size:92%
+Set depth to two. After the first H, pass the upper-right bounds, center and one less level into the next call.
 
 recurse-1
-00:01:13.233 --> 00:01:23.217 line:78% size:92%
-The new horizontal leg adds one and a half and the vertical leg adds one. All sixteen paths now measure seven and a
-half.
+00:02:12.267 --> 00:02:22.017 size:92%
+Zoom in. The region measures six by four. Go one and a half sideways, then one vertically to reach each new leaf.
+
+recurse-2
+00:02:22.067 --> 00:02:31.517 size:92%
+Repeat in the other quadrants. Four calls create sixteen leaves. Five plus two and a half gives seven and a half.
+
+depth-0
+00:02:31.567 --> 00:02:40.183 size:92%
+Level one adds five units. Both dimensions halve in the next call, so its contribution halves to two and a half.
+
+depth-1
+00:02:40.233 --> 00:02:49.150 size:92%
+Level three adds one and a quarter. Each root-to-leaf path takes the same three terms, totaling eight and three
+quarters.
+
+depth-2
+00:02:49.200 --> 00:02:57.783 size:92%
+The tree now has sixty-four leaves. Each predictable subdivision adds branches, even in regions with no sinks.
+
+direct-0
+00:02:57.833 --> 00:03:06.483 size:92%
+Keep the same sixteen sinks, source and unit delay. Give each sink its shortest route, horizontal then vertical.
+
+direct-1
+00:03:06.533 --> 00:03:15.283 size:92%
+Inner sink F is one and a half units across and one vertically from the source. Its direct arrival is two and a half.
+
+direct-2
+00:03:15.333 --> 00:03:24.083 size:92%
+Corner sink A is four and a half across and three vertically. Its arrival is seven and a half, five later than F.
+
+balance-0
+00:03:24.133 --> 00:03:32.850 size:92%
+Group direct arrivals by time. Four bins each hold four sinks, from two and a half to seven and a half.
+
+balance-1
+00:03:32.900 --> 00:03:42.617 size:92%
+Route the same sinks on the two-level H. All sixteen arrivals fill one bin at seven and a half. Their spread is zero.
+
+balance-2
+00:03:42.667 --> 00:03:51.217 size:92%
+F grows from two and a half to seven and a half, while A stays unchanged. The nearby sink pays for balance.
+
+budget-0
+00:03:51.267 --> 00:03:59.683 size:92%
+Sum the sixteen direct lengths as independent trips. They total eighty, counting each journey once per sink.
+
+budget-1
+00:03:59.733 --> 00:04:08.983 size:92%
+On the H-tree, sixteen times seven and a half gives one hundred twenty. Every user of a shared branch counts it again.
+
+budget-2
+00:04:09.033 --> 00:04:18.117 size:92%
+These are per-sink travel budgets. Unique physical wire length requires rules for sharing, layer use and overlap.
+
+aspect-0
+00:04:18.167 --> 00:04:26.183 size:92%
+Change the chip from twelve by eight to sixteen by four. Keep each of the four sinks at its quadrant center.
+
+aspect-1
+00:04:26.233 --> 00:04:34.517 size:92%
+The new horizontal leg measures four and the vertical leg one. Four plus one still totals five.
+
+aspect-2
+00:04:34.567 --> 00:04:43.817 size:92%
+Mirroring keeps all four paths equal. Here width plus height stays fixed; other rectangles can change the total.
 
 offset-0
-00:01:23.267 --> 00:01:33.750 line:78% size:92%
-Keep the backbone fixed. Move D from nine, six to ten, seven. Its horizontal and vertical attachment adds two units.
+00:04:43.867 --> 00:04:53.483 size:92%
+Return to twelve by eight. Move only D from nine, six to ten, seven. Keep every backbone fork fixed.
 
 offset-1
-00:01:33.800 --> 00:01:42.550 line:78% size:92%
-D now measures seven while the other three still measure five. Its extra attachment creates two delay units of skew.
+00:04:53.533 --> 00:05:03.250 size:92%
+Add one horizontal and one vertical unit at D. Its arrival grows from five to seven. The other sinks stay at five.
+
+offset-2
+00:05:03.300 --> 00:05:12.183 size:92%
+Skew is now two. With equal backbones and uniform delay, the spread in tail lengths explains the entire skew.
 
 source-0
-00:01:42.600 --> 00:01:51.383 line:78% size:92%
-Move the clock source two units left. Every sink now shares a lead into the root.
+00:05:12.233 --> 00:05:21.350 size:92%
+Keep D displaced. Move the source to four, four. A shared lead of length two now connects it to the root.
 
 source-1
-00:01:51.433 --> 00:02:00.183 line:78% size:92%
-Add the same delay to every row. Earliest and latest arrivals both increase, so skew stays at two.
+00:05:21.400 --> 00:05:29.917 size:92%
+Prepend the lead to every path. Earliest arrival shifts from five to seven, and D shifts from seven to nine.
+
+source-2
+00:05:29.967 --> 00:05:38.950 size:92%
+Nine minus seven is still two. The common delay cancels, separating insertion delay from a local tail effect.
+
+scale-0
+00:05:39.000 --> 00:05:48.517 size:92%
+Hold the geometry fixed and change wire delay from one to one quarter. Only the distance-to-time conversion
+changes.
+
+scale-1
+00:05:48.567 --> 00:05:56.650 size:92%
+Length seven now gives one and three quarters in time. D still measures nine and arrives at two and a quarter.
+
+scale-2
+00:05:56.700 --> 00:06:04.950 size:92%
+The new skew is one half, a quarter of the old skew. Distinguish wire length from arrival time.
+
+teacher-0
+00:06:05.000 --> 00:06:14.650 size:92%
+Load the six teaching sinks at depth one. B and D each add two tail units to five, giving arrivals of seven.
+
+teacher-1
+00:06:14.700 --> 00:06:24.050 size:92%
+A, C and E each add three. F attaches via the lower-right leaf: three across and one vertically make a tail of four.
+
+teacher-2
+00:06:24.100 --> 00:06:33.083 size:92%
+F arrives last at nine; B and D arrive first at seven. The irregular placement leaves a spread of two.
 
 limits-0
-00:02:00.233 --> 00:02:10.117 line:78% size:92%
-Load the six sinks from the teaching layout. Their distances to leaf centers differ. Inspect each attachment to explain
-the spread.
+00:06:33.133 --> 00:06:42.983 size:92%
+On a regular array, one repeated split predicts every backbone length. The sixteen-sink distribution shows the benefit.
 
 limits-1
-00:02:10.167 --> 00:02:21.517 line:78% size:92%
-Our delay model measures wire length alone. Real designs also depend on loads, buffers and obstacles. Use the lab to
-find the last arrival.
+00:06:43.033 --> 00:06:52.017 size:92%
+For uneven sinks, inspect tails and empty regions. Another level moves the leaf centers and need not reduce skew.
+
+limits-2
+00:06:52.067 --> 00:07:01.617 size:92%
+Move one sink in the lab and predict the new spread. Physical design also checks loads, buffers and detours.

@@ -1,6 +1,6 @@
 {
-  "digest": "f71d7232b55696427edfa9a72813427582103c9749a97cb2f015cc1c6e74112f",
+  "digest": "5cedcb114ea66d8b73f74ff9e3eb7f09cdab9be29f65e2556846acf15a654db0",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "把时钟源向左移两个单位。所有端点都必须先走这段公共引线，才能到达根节点。",
+  "text": "保留偏移的 D，将源点移到四、四。源点与根之间现在有一段长二的公共引线。",
   "semantic_id": "source-0"
 }

@@ -3,5 +3,6 @@
   "titles": {
     "zh": "一棵 H 树，四条等长路径",
     "en": "Four equal paths through an H-tree"
-  }
+  },
+  "poster_scene": "balance"
 }

@@ -1,6 +1,6 @@
 {
-  "digest": "ed713f0b96373bfc02c237164661ff27727c6f8060d7c6fac20c846c313c1901",
+  "digest": "4e21d91ead4698dae9ebe13667040c0486465e782b23c80a50ff8008fa44efaf",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "每个分叉点再向上下各走两个单位。四个落点恰好是四个象限的中心。",
+  "text": "高八，四分之一是二。从每个分叉点上下各走二，落在四个象限中心。",
   "semantic_id": "split-1"
 }

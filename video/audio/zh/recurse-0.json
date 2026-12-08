@@ -1,6 +1,6 @@
 {
-  "digest": "9ca97a709f5432fbeac610c1104f907a5185dd924e91bea0d8529d9af00f6311",
+  "digest": "16b5c5e95108b16a6bdbd2f58d5276d8add04546cc085e067321d743a3052b9f",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "把每个叶节点当作一个新起点。每个象限的宽和高都减半，所以第二层的每一段也减半。",
+  "text": "设置两层。第一层完成后，把右上象限的边界、中心和减一的深度传给下一次调用。",
   "semantic_id": "recurse-0"
 }

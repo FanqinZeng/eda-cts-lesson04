@@ -1,6 +1,6 @@
 {
-  "digest": "6d4702edcd66fd87f2bb0c4cd0ab0a4a42399f6836b9f1209a6312690aad21c6",
+  "digest": "4e87bc8d09c9967c8eedbe9487debe47c48540d62079e7701e94b1c1dee0aeee",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "其他三个象限仅仅翻转了方向。每条路径在水平方向和垂直方向上走过相同的距离。",
+  "text": "按到达时间分栏。直达路线分成四栏，每栏四个端点，范围从二点五到七点五。",
   "semantic_id": "balance-0"
 }

@@ -1,0 +1,6 @@
+{
+  "digest": "eb588e6e78b18a1e6c53d8cfdc383568cd089e9fc0d1e7763cc4b95caddce33a",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "第一层贡献五。每次递归宽和高均减半，下一层贡献也减半，为二点五。",
+  "semantic_id": "depth-0"
+}

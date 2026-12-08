@@ -1,6 +1,6 @@
 {
-  "digest": "7d4d07823a657fc9abacf415bc07ace078e2f6cb740bc78b0fb815aa6b8b1474",
+  "digest": "57f05c9d14bb5c06a9e29f9f14513180dc9b4c29a012d4fcfdf3dcfda20db854",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "在十二乘八的芯片上，时钟从中心出发。四个端点在等候同一条时钟边沿。",
+  "text": "从菱形的时钟源出发，沿着通往 D 的父边逐段量取路程。",
   "semantic_id": "arrival-0"
 }

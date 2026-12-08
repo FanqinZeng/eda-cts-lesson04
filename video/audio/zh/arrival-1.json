@@ -1,6 +1,6 @@
 {
-  "digest": "c0b51fe4a17798f6af33d5f39b02625146c0845076a75638aeeb46724bf4979e",
+  "digest": "29a28c0ad9e00b5ebf1f6c1e714551a7240024cf9a1b9cccd024cff94a52f6b6",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "沿线量取距离。最迟与最早到达时间之差，就是本课计算的偏斜。",
+  "text": "每单位线长取一单位时间。四个端点同时到达，最迟减最早就为零。",
   "semantic_id": "arrival-1"
 }

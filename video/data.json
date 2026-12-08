@@ -275,7 +275,12 @@
           6
         ],
         "length": 5,
-        "arrival": 5
+        "arrival": 5,
+        "byStage": [
+          0,
+          5,
+          0
+        ]
       },
       {
         "id": "B",
@@ -290,7 +295,12 @@
           13
         ],
         "length": 5,
-        "arrival": 5
+        "arrival": 5,
+        "byStage": [
+          0,
+          5,
+          0
+        ]
       },
       {
         "id": "C",
@@ -305,7 +315,12 @@
           9
         ],
         "length": 5,
-        "arrival": 5
+        "arrival": 5,
+        "byStage": [
+          0,
+          5,
+          0
+        ]
       },
       {
         "id": "D",
@@ -320,12 +335,193 @@
           16
         ],
         "length": 5,
-        "arrival": 5
+        "arrival": 5,
+        "byStage": [
+          0,
+          5,
+          0
+        ]
       }
     ],
     "min": 5,
     "max": 5,
-    "skew": 0
+    "skew": 0,
+    "regions": [
+      {
+        "id": 2,
+        "stage": 0,
+        "remaining": 1,
+        "parent": null,
+        "box": [
+          0,
+          0,
+          12,
+          8
+        ],
+        "children": [
+          4,
+          7,
+          11,
+          14
+        ]
+      },
+      {
+        "id": 4,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          0,
+          6,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 7,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          4,
+          6,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 11,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          6,
+          0,
+          12,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 14,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          6,
+          4,
+          12,
+          8
+        ],
+        "children": []
+      }
+    ],
+    "h": {
+      "bins": [
+        {
+          "time": 5,
+          "count": 4
+        }
+      ],
+      "min": 5,
+      "max": 5,
+      "skew": 0,
+      "budget": 20,
+      "meanLength": 5
+    },
+    "direct": [
+      {
+        "id": "A",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "B",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "C",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "D",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            6
+          ]
+        ]
+      }
+    ],
+    "directStats": {
+      "bins": [
+        {
+          "time": 5,
+          "count": 4
+        }
+      ],
+      "min": 5,
+      "max": 5,
+      "skew": 0,
+      "budget": 20,
+      "meanLength": 5
+    }
   },
   "recursive": {
     "input": {
@@ -1301,7 +1497,13 @@
           8
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "B",
@@ -1318,7 +1520,13 @@
           15
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "C",
@@ -1335,7 +1543,13 @@
           39
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "D",
@@ -1352,7 +1566,13 @@
           46
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "E",
@@ -1369,7 +1589,13 @@
           11
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "F",
@@ -1386,7 +1612,13 @@
           18
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "G",
@@ -1403,7 +1635,13 @@
           42
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "H",
@@ -1420,7 +1658,13 @@
           49
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "I",
@@ -1437,7 +1681,13 @@
           23
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "J",
@@ -1454,7 +1704,13 @@
           30
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "K",
@@ -1471,7 +1727,13 @@
           54
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "L",
@@ -1488,7 +1750,13 @@
           61
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "M",
@@ -1505,7 +1773,13 @@
           26
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "N",
@@ -1522,7 +1796,13 @@
           33
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "O",
@@ -1539,7 +1819,13 @@
           57
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       },
       {
         "id": "P",
@@ -1556,12 +1842,662 @@
           64
         ],
         "length": 7.5,
-        "arrival": 7.5
+        "arrival": 7.5,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          0
+        ]
       }
     ],
     "min": 7.5,
     "max": 7.5,
-    "skew": 0
+    "skew": 0,
+    "regions": [
+      {
+        "id": 2,
+        "stage": 0,
+        "remaining": 2,
+        "parent": null,
+        "box": [
+          0,
+          0,
+          12,
+          8
+        ],
+        "children": [
+          4,
+          19,
+          35,
+          50
+        ]
+      },
+      {
+        "id": 4,
+        "stage": 1,
+        "remaining": 1,
+        "parent": 2,
+        "box": [
+          0,
+          0,
+          6,
+          4
+        ],
+        "children": [
+          6,
+          9,
+          13,
+          16
+        ]
+      },
+      {
+        "id": 6,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 4,
+        "box": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 9,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 4,
+        "box": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 13,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 4,
+        "box": [
+          3,
+          0,
+          6,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 16,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 4,
+        "box": [
+          3,
+          2,
+          6,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 19,
+        "stage": 1,
+        "remaining": 1,
+        "parent": 2,
+        "box": [
+          0,
+          4,
+          6,
+          8
+        ],
+        "children": [
+          21,
+          24,
+          28,
+          31
+        ]
+      },
+      {
+        "id": 21,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 19,
+        "box": [
+          0,
+          4,
+          3,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 24,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 19,
+        "box": [
+          0,
+          6,
+          3,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 28,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 19,
+        "box": [
+          3,
+          4,
+          6,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 31,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 19,
+        "box": [
+          3,
+          6,
+          6,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 35,
+        "stage": 1,
+        "remaining": 1,
+        "parent": 2,
+        "box": [
+          6,
+          0,
+          12,
+          4
+        ],
+        "children": [
+          37,
+          40,
+          44,
+          47
+        ]
+      },
+      {
+        "id": 37,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 35,
+        "box": [
+          6,
+          0,
+          9,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 40,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 35,
+        "box": [
+          6,
+          2,
+          9,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 44,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 35,
+        "box": [
+          9,
+          0,
+          12,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 47,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 35,
+        "box": [
+          9,
+          2,
+          12,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 50,
+        "stage": 1,
+        "remaining": 1,
+        "parent": 2,
+        "box": [
+          6,
+          4,
+          12,
+          8
+        ],
+        "children": [
+          52,
+          55,
+          59,
+          62
+        ]
+      },
+      {
+        "id": 52,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 50,
+        "box": [
+          6,
+          4,
+          9,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 55,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 50,
+        "box": [
+          6,
+          6,
+          9,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 59,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 50,
+        "box": [
+          9,
+          4,
+          12,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 62,
+        "stage": 2,
+        "remaining": 0,
+        "parent": 50,
+        "box": [
+          9,
+          6,
+          12,
+          8
+        ],
+        "children": []
+      }
+    ],
+    "h": {
+      "bins": [
+        {
+          "time": 7.5,
+          "count": 16
+        }
+      ],
+      "min": 7.5,
+      "max": 7.5,
+      "skew": 0,
+      "budget": 120,
+      "meanLength": 7.5
+    },
+    "direct": [
+      {
+        "id": "A",
+        "length": 7.5,
+        "arrival": 7.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            1.5,
+            4
+          ],
+          [
+            1.5,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "B",
+        "length": 4.5,
+        "arrival": 4.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            4.5,
+            4
+          ],
+          [
+            4.5,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "C",
+        "length": 4.5,
+        "arrival": 4.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            7.5,
+            4
+          ],
+          [
+            7.5,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "D",
+        "length": 7.5,
+        "arrival": 7.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            10.5,
+            4
+          ],
+          [
+            10.5,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "E",
+        "length": 5.5,
+        "arrival": 5.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            1.5,
+            4
+          ],
+          [
+            1.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "F",
+        "length": 2.5,
+        "arrival": 2.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            4.5,
+            4
+          ],
+          [
+            4.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "G",
+        "length": 2.5,
+        "arrival": 2.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            7.5,
+            4
+          ],
+          [
+            7.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "H",
+        "length": 5.5,
+        "arrival": 5.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            10.5,
+            4
+          ],
+          [
+            10.5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "I",
+        "length": 5.5,
+        "arrival": 5.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            1.5,
+            4
+          ],
+          [
+            1.5,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "J",
+        "length": 2.5,
+        "arrival": 2.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            4.5,
+            4
+          ],
+          [
+            4.5,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "K",
+        "length": 2.5,
+        "arrival": 2.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            7.5,
+            4
+          ],
+          [
+            7.5,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "L",
+        "length": 5.5,
+        "arrival": 5.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            10.5,
+            4
+          ],
+          [
+            10.5,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "M",
+        "length": 7.5,
+        "arrival": 7.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            1.5,
+            4
+          ],
+          [
+            1.5,
+            7
+          ]
+        ]
+      },
+      {
+        "id": "N",
+        "length": 4.5,
+        "arrival": 4.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            4.5,
+            4
+          ],
+          [
+            4.5,
+            7
+          ]
+        ]
+      },
+      {
+        "id": "O",
+        "length": 4.5,
+        "arrival": 4.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            7.5,
+            4
+          ],
+          [
+            7.5,
+            7
+          ]
+        ]
+      },
+      {
+        "id": "P",
+        "length": 7.5,
+        "arrival": 7.5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            10.5,
+            4
+          ],
+          [
+            10.5,
+            7
+          ]
+        ]
+      }
+    ],
+    "directStats": {
+      "bins": [
+        {
+          "time": 2.5,
+          "count": 4
+        },
+        {
+          "time": 4.5,
+          "count": 4
+        },
+        {
+          "time": 5.5,
+          "count": 4
+        },
+        {
+          "time": 7.5,
+          "count": 4
+        }
+      ],
+      "min": 2.5,
+      "max": 7.5,
+      "skew": 5,
+      "budget": 80,
+      "meanLength": 5
+    }
   },
   "offset": {
     "input": {
@@ -1839,7 +2775,12 @@
           6
         ],
         "length": 5,
-        "arrival": 5
+        "arrival": 5,
+        "byStage": [
+          0,
+          5,
+          0
+        ]
       },
       {
         "id": "B",
@@ -1854,7 +2795,12 @@
           13
         ],
         "length": 5,
-        "arrival": 5
+        "arrival": 5,
+        "byStage": [
+          0,
+          5,
+          0
+        ]
       },
       {
         "id": "C",
@@ -1869,7 +2815,12 @@
           9
         ],
         "length": 5,
-        "arrival": 5
+        "arrival": 5,
+        "byStage": [
+          0,
+          5,
+          0
+        ]
       },
       {
         "id": "D",
@@ -1884,12 +2835,201 @@
           16
         ],
         "length": 7,
-        "arrival": 7
+        "arrival": 7,
+        "byStage": [
+          0,
+          5,
+          2
+        ]
       }
     ],
     "min": 5,
     "max": 7,
-    "skew": 2
+    "skew": 2,
+    "regions": [
+      {
+        "id": 2,
+        "stage": 0,
+        "remaining": 1,
+        "parent": null,
+        "box": [
+          0,
+          0,
+          12,
+          8
+        ],
+        "children": [
+          4,
+          7,
+          11,
+          14
+        ]
+      },
+      {
+        "id": 4,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          0,
+          6,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 7,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          4,
+          6,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 11,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          6,
+          0,
+          12,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 14,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          6,
+          4,
+          12,
+          8
+        ],
+        "children": []
+      }
+    ],
+    "h": {
+      "bins": [
+        {
+          "time": 5,
+          "count": 3
+        },
+        {
+          "time": 7,
+          "count": 1
+        }
+      ],
+      "min": 5,
+      "max": 7,
+      "skew": 2,
+      "budget": 22,
+      "meanLength": 5.5
+    },
+    "direct": [
+      {
+        "id": "A",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "B",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "C",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "D",
+        "length": 7,
+        "arrival": 7,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            7
+          ]
+        ]
+      }
+    ],
+    "directStats": {
+      "bins": [
+        {
+          "time": 5,
+          "count": 3
+        },
+        {
+          "time": 7,
+          "count": 1
+        }
+      ],
+      "min": 5,
+      "max": 7,
+      "skew": 2,
+      "budget": 22,
+      "meanLength": 5.5
+    }
   },
   "lead": {
     "input": {
@@ -2167,7 +3307,12 @@
           6
         ],
         "length": 7,
-        "arrival": 7
+        "arrival": 7,
+        "byStage": [
+          2,
+          5,
+          0
+        ]
       },
       {
         "id": "B",
@@ -2182,7 +3327,12 @@
           13
         ],
         "length": 7,
-        "arrival": 7
+        "arrival": 7,
+        "byStage": [
+          2,
+          5,
+          0
+        ]
       },
       {
         "id": "C",
@@ -2197,7 +3347,12 @@
           9
         ],
         "length": 7,
-        "arrival": 7
+        "arrival": 7,
+        "byStage": [
+          2,
+          5,
+          0
+        ]
       },
       {
         "id": "D",
@@ -2212,12 +3367,205 @@
           16
         ],
         "length": 9,
-        "arrival": 9
+        "arrival": 9,
+        "byStage": [
+          2,
+          5,
+          2
+        ]
       }
     ],
     "min": 7,
     "max": 9,
-    "skew": 2
+    "skew": 2,
+    "regions": [
+      {
+        "id": 2,
+        "stage": 0,
+        "remaining": 1,
+        "parent": null,
+        "box": [
+          0,
+          0,
+          12,
+          8
+        ],
+        "children": [
+          4,
+          7,
+          11,
+          14
+        ]
+      },
+      {
+        "id": 4,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          0,
+          6,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 7,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          4,
+          6,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 11,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          6,
+          0,
+          12,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 14,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          6,
+          4,
+          12,
+          8
+        ],
+        "children": []
+      }
+    ],
+    "h": {
+      "bins": [
+        {
+          "time": 7,
+          "count": 3
+        },
+        {
+          "time": 9,
+          "count": 1
+        }
+      ],
+      "min": 7,
+      "max": 9,
+      "skew": 2,
+      "budget": 30,
+      "meanLength": 7.5
+    },
+    "direct": [
+      {
+        "id": "A",
+        "length": 3,
+        "arrival": 3,
+        "points": [
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "B",
+        "length": 7,
+        "arrival": 7,
+        "points": [
+          [
+            4,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "C",
+        "length": 3,
+        "arrival": 3,
+        "points": [
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "D",
+        "length": 9,
+        "arrival": 9,
+        "points": [
+          [
+            4,
+            4
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            7
+          ]
+        ]
+      }
+    ],
+    "directStats": {
+      "bins": [
+        {
+          "time": 3,
+          "count": 2
+        },
+        {
+          "time": 7,
+          "count": 1
+        },
+        {
+          "time": 9,
+          "count": 1
+        }
+      ],
+      "min": 3,
+      "max": 9,
+      "skew": 6,
+      "budget": 22,
+      "meanLength": 5.5
+    }
   },
   "teacher": {
     "input": {
@@ -2557,7 +3905,12 @@
           6
         ],
         "length": 8,
-        "arrival": 8
+        "arrival": 8,
+        "byStage": [
+          0,
+          5,
+          3
+        ]
       },
       {
         "id": "B",
@@ -2572,7 +3925,12 @@
           15
         ],
         "length": 7,
-        "arrival": 7
+        "arrival": 7,
+        "byStage": [
+          0,
+          5,
+          2
+        ]
       },
       {
         "id": "C",
@@ -2587,7 +3945,12 @@
           11
         ],
         "length": 8,
-        "arrival": 8
+        "arrival": 8,
+        "byStage": [
+          0,
+          5,
+          3
+        ]
       },
       {
         "id": "D",
@@ -2602,7 +3965,12 @@
           20
         ],
         "length": 7,
-        "arrival": 7
+        "arrival": 7,
+        "byStage": [
+          0,
+          5,
+          2
+        ]
       },
       {
         "id": "E",
@@ -2617,7 +3985,12 @@
           8
         ],
         "length": 8,
-        "arrival": 8
+        "arrival": 8,
+        "byStage": [
+          0,
+          5,
+          3
+        ]
       },
       {
         "id": "F",
@@ -2632,11 +4005,9238 @@
           17
         ],
         "length": 9,
-        "arrival": 9
+        "arrival": 9,
+        "byStage": [
+          0,
+          5,
+          4
+        ]
       }
     ],
     "min": 7,
     "max": 9,
-    "skew": 2
+    "skew": 2,
+    "regions": [
+      {
+        "id": 2,
+        "stage": 0,
+        "remaining": 1,
+        "parent": null,
+        "box": [
+          0,
+          0,
+          12,
+          8
+        ],
+        "children": [
+          4,
+          9,
+          13,
+          18
+        ]
+      },
+      {
+        "id": 4,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          0,
+          6,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 9,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          4,
+          6,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 13,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          6,
+          0,
+          12,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 18,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          6,
+          4,
+          12,
+          8
+        ],
+        "children": []
+      }
+    ],
+    "h": {
+      "bins": [
+        {
+          "time": 7,
+          "count": 2
+        },
+        {
+          "time": 8,
+          "count": 3
+        },
+        {
+          "time": 9,
+          "count": 1
+        }
+      ],
+      "min": 7,
+      "max": 9,
+      "skew": 2,
+      "budget": 47,
+      "meanLength": 7.833333333333333
+    },
+    "direct": [
+      {
+        "id": "A",
+        "length": 8,
+        "arrival": 8,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "B",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "C",
+        "length": 6,
+        "arrival": 6,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            1,
+            4
+          ],
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "D",
+        "length": 3,
+        "arrival": 3,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            8,
+            4
+          ],
+          [
+            8,
+            5
+          ]
+        ]
+      },
+      {
+        "id": "E",
+        "length": 2,
+        "arrival": 2,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            5,
+            4
+          ],
+          [
+            5,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "F",
+        "length": 1,
+        "arrival": 1,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            4
+          ],
+          [
+            6,
+            3
+          ]
+        ]
+      }
+    ],
+    "directStats": {
+      "bins": [
+        {
+          "time": 1,
+          "count": 1
+        },
+        {
+          "time": 2,
+          "count": 1
+        },
+        {
+          "time": 3,
+          "count": 1
+        },
+        {
+          "time": 5,
+          "count": 1
+        },
+        {
+          "time": 6,
+          "count": 1
+        },
+        {
+          "time": 8,
+          "count": 1
+        }
+      ],
+      "min": 1,
+      "max": 8,
+      "skew": 7,
+      "budget": 25,
+      "meanLength": 4.166666666666667
+    }
+  },
+  "aspect": {
+    "input": {
+      "box": [
+        0,
+        0,
+        16,
+        4
+      ],
+      "depth": 1,
+      "delay": 1,
+      "source": [
+        8,
+        2
+      ],
+      "sinks": [
+        {
+          "id": "A",
+          "x": 4,
+          "y": 1
+        },
+        {
+          "id": "B",
+          "x": 12,
+          "y": 1
+        },
+        {
+          "id": "C",
+          "x": 4,
+          "y": 3
+        },
+        {
+          "id": "D",
+          "x": 12,
+          "y": 3
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": 0,
+        "parent": null,
+        "x": 8,
+        "y": 2,
+        "kind": "clock"
+      },
+      {
+        "id": 1,
+        "parent": 0,
+        "x": 8,
+        "y": 2,
+        "kind": "bend"
+      },
+      {
+        "id": 2,
+        "parent": 1,
+        "x": 8,
+        "y": 2,
+        "kind": "root"
+      },
+      {
+        "id": 3,
+        "parent": 2,
+        "x": 4,
+        "y": 2,
+        "kind": "fork"
+      },
+      {
+        "id": 4,
+        "parent": 3,
+        "x": 4,
+        "y": 1,
+        "kind": "leaf"
+      },
+      {
+        "id": 5,
+        "parent": 4,
+        "x": 4,
+        "y": 1,
+        "kind": "bend"
+      },
+      {
+        "id": 6,
+        "parent": 5,
+        "x": 4,
+        "y": 1,
+        "kind": "sink"
+      },
+      {
+        "id": 7,
+        "parent": 3,
+        "x": 4,
+        "y": 3,
+        "kind": "leaf"
+      },
+      {
+        "id": 8,
+        "parent": 7,
+        "x": 4,
+        "y": 3,
+        "kind": "bend"
+      },
+      {
+        "id": 9,
+        "parent": 8,
+        "x": 4,
+        "y": 3,
+        "kind": "sink"
+      },
+      {
+        "id": 10,
+        "parent": 2,
+        "x": 12,
+        "y": 2,
+        "kind": "fork"
+      },
+      {
+        "id": 11,
+        "parent": 10,
+        "x": 12,
+        "y": 1,
+        "kind": "leaf"
+      },
+      {
+        "id": 12,
+        "parent": 11,
+        "x": 12,
+        "y": 1,
+        "kind": "bend"
+      },
+      {
+        "id": 13,
+        "parent": 12,
+        "x": 12,
+        "y": 1,
+        "kind": "sink"
+      },
+      {
+        "id": 14,
+        "parent": 10,
+        "x": 12,
+        "y": 3,
+        "kind": "leaf"
+      },
+      {
+        "id": 15,
+        "parent": 14,
+        "x": 12,
+        "y": 3,
+        "kind": "bend"
+      },
+      {
+        "id": 16,
+        "parent": 15,
+        "x": 12,
+        "y": 3,
+        "kind": "sink"
+      }
+    ],
+    "edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "length": 0,
+        "stage": 0
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "length": 0,
+        "stage": 0
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "length": 4,
+        "stage": 1
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "length": 1,
+        "stage": 1
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 3,
+        "to": 7,
+        "length": 1,
+        "stage": 1
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 2,
+        "to": 10,
+        "length": 4,
+        "stage": 1
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "length": 1,
+        "stage": 1
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 10,
+        "to": 14,
+        "length": 1,
+        "stage": 1
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 15,
+        "to": 16,
+        "length": 0,
+        "stage": 2
+      }
+    ],
+    "leaves": [
+      4,
+      7,
+      11,
+      14
+    ],
+    "paths": [
+      {
+        "id": "A",
+        "leaf": 4,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "length": 5,
+        "arrival": 5,
+        "byStage": [
+          0,
+          5,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "leaf": 11,
+        "route": [
+          0,
+          1,
+          2,
+          10,
+          11,
+          12,
+          13
+        ],
+        "length": 5,
+        "arrival": 5,
+        "byStage": [
+          0,
+          5,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "leaf": 7,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9
+        ],
+        "length": 5,
+        "arrival": 5,
+        "byStage": [
+          0,
+          5,
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "leaf": 14,
+        "route": [
+          0,
+          1,
+          2,
+          10,
+          14,
+          15,
+          16
+        ],
+        "length": 5,
+        "arrival": 5,
+        "byStage": [
+          0,
+          5,
+          0
+        ]
+      }
+    ],
+    "min": 5,
+    "max": 5,
+    "skew": 0,
+    "regions": [
+      {
+        "id": 2,
+        "stage": 0,
+        "remaining": 1,
+        "parent": null,
+        "box": [
+          0,
+          0,
+          16,
+          4
+        ],
+        "children": [
+          4,
+          7,
+          11,
+          14
+        ]
+      },
+      {
+        "id": 4,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          0,
+          8,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 7,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          2,
+          8,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 11,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          8,
+          0,
+          16,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 14,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          8,
+          2,
+          16,
+          4
+        ],
+        "children": []
+      }
+    ],
+    "h": {
+      "bins": [
+        {
+          "time": 5,
+          "count": 4
+        }
+      ],
+      "min": 5,
+      "max": 5,
+      "skew": 0,
+      "budget": 20,
+      "meanLength": 5
+    },
+    "direct": [
+      {
+        "id": "A",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            8,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "B",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            8,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            12,
+            1
+          ]
+        ]
+      },
+      {
+        "id": "C",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            8,
+            2
+          ],
+          [
+            4,
+            2
+          ],
+          [
+            4,
+            3
+          ]
+        ]
+      },
+      {
+        "id": "D",
+        "length": 5,
+        "arrival": 5,
+        "points": [
+          [
+            8,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            12,
+            3
+          ]
+        ]
+      }
+    ],
+    "directStats": {
+      "bins": [
+        {
+          "time": 5,
+          "count": 4
+        }
+      ],
+      "min": 5,
+      "max": 5,
+      "skew": 0,
+      "budget": 20,
+      "meanLength": 5
+    }
+  },
+  "third": {
+    "input": {
+      "box": [
+        0,
+        0,
+        12,
+        8
+      ],
+      "depth": 3,
+      "delay": 1,
+      "source": [
+        6,
+        4
+      ],
+      "sinks": [
+        {
+          "id": "S01",
+          "x": 0.75,
+          "y": 0.5
+        },
+        {
+          "id": "S02",
+          "x": 2.25,
+          "y": 0.5
+        },
+        {
+          "id": "S03",
+          "x": 3.75,
+          "y": 0.5
+        },
+        {
+          "id": "S04",
+          "x": 5.25,
+          "y": 0.5
+        },
+        {
+          "id": "S05",
+          "x": 6.75,
+          "y": 0.5
+        },
+        {
+          "id": "S06",
+          "x": 8.25,
+          "y": 0.5
+        },
+        {
+          "id": "S07",
+          "x": 9.75,
+          "y": 0.5
+        },
+        {
+          "id": "S08",
+          "x": 11.25,
+          "y": 0.5
+        },
+        {
+          "id": "S09",
+          "x": 0.75,
+          "y": 1.5
+        },
+        {
+          "id": "S10",
+          "x": 2.25,
+          "y": 1.5
+        },
+        {
+          "id": "S11",
+          "x": 3.75,
+          "y": 1.5
+        },
+        {
+          "id": "S12",
+          "x": 5.25,
+          "y": 1.5
+        },
+        {
+          "id": "S13",
+          "x": 6.75,
+          "y": 1.5
+        },
+        {
+          "id": "S14",
+          "x": 8.25,
+          "y": 1.5
+        },
+        {
+          "id": "S15",
+          "x": 9.75,
+          "y": 1.5
+        },
+        {
+          "id": "S16",
+          "x": 11.25,
+          "y": 1.5
+        },
+        {
+          "id": "S17",
+          "x": 0.75,
+          "y": 2.5
+        },
+        {
+          "id": "S18",
+          "x": 2.25,
+          "y": 2.5
+        },
+        {
+          "id": "S19",
+          "x": 3.75,
+          "y": 2.5
+        },
+        {
+          "id": "S20",
+          "x": 5.25,
+          "y": 2.5
+        },
+        {
+          "id": "S21",
+          "x": 6.75,
+          "y": 2.5
+        },
+        {
+          "id": "S22",
+          "x": 8.25,
+          "y": 2.5
+        },
+        {
+          "id": "S23",
+          "x": 9.75,
+          "y": 2.5
+        },
+        {
+          "id": "S24",
+          "x": 11.25,
+          "y": 2.5
+        },
+        {
+          "id": "S25",
+          "x": 0.75,
+          "y": 3.5
+        },
+        {
+          "id": "S26",
+          "x": 2.25,
+          "y": 3.5
+        },
+        {
+          "id": "S27",
+          "x": 3.75,
+          "y": 3.5
+        },
+        {
+          "id": "S28",
+          "x": 5.25,
+          "y": 3.5
+        },
+        {
+          "id": "S29",
+          "x": 6.75,
+          "y": 3.5
+        },
+        {
+          "id": "S30",
+          "x": 8.25,
+          "y": 3.5
+        },
+        {
+          "id": "S31",
+          "x": 9.75,
+          "y": 3.5
+        },
+        {
+          "id": "S32",
+          "x": 11.25,
+          "y": 3.5
+        },
+        {
+          "id": "S33",
+          "x": 0.75,
+          "y": 4.5
+        },
+        {
+          "id": "S34",
+          "x": 2.25,
+          "y": 4.5
+        },
+        {
+          "id": "S35",
+          "x": 3.75,
+          "y": 4.5
+        },
+        {
+          "id": "S36",
+          "x": 5.25,
+          "y": 4.5
+        },
+        {
+          "id": "S37",
+          "x": 6.75,
+          "y": 4.5
+        },
+        {
+          "id": "S38",
+          "x": 8.25,
+          "y": 4.5
+        },
+        {
+          "id": "S39",
+          "x": 9.75,
+          "y": 4.5
+        },
+        {
+          "id": "S40",
+          "x": 11.25,
+          "y": 4.5
+        },
+        {
+          "id": "S41",
+          "x": 0.75,
+          "y": 5.5
+        },
+        {
+          "id": "S42",
+          "x": 2.25,
+          "y": 5.5
+        },
+        {
+          "id": "S43",
+          "x": 3.75,
+          "y": 5.5
+        },
+        {
+          "id": "S44",
+          "x": 5.25,
+          "y": 5.5
+        },
+        {
+          "id": "S45",
+          "x": 6.75,
+          "y": 5.5
+        },
+        {
+          "id": "S46",
+          "x": 8.25,
+          "y": 5.5
+        },
+        {
+          "id": "S47",
+          "x": 9.75,
+          "y": 5.5
+        },
+        {
+          "id": "S48",
+          "x": 11.25,
+          "y": 5.5
+        },
+        {
+          "id": "S49",
+          "x": 0.75,
+          "y": 6.5
+        },
+        {
+          "id": "S50",
+          "x": 2.25,
+          "y": 6.5
+        },
+        {
+          "id": "S51",
+          "x": 3.75,
+          "y": 6.5
+        },
+        {
+          "id": "S52",
+          "x": 5.25,
+          "y": 6.5
+        },
+        {
+          "id": "S53",
+          "x": 6.75,
+          "y": 6.5
+        },
+        {
+          "id": "S54",
+          "x": 8.25,
+          "y": 6.5
+        },
+        {
+          "id": "S55",
+          "x": 9.75,
+          "y": 6.5
+        },
+        {
+          "id": "S56",
+          "x": 11.25,
+          "y": 6.5
+        },
+        {
+          "id": "S57",
+          "x": 0.75,
+          "y": 7.5
+        },
+        {
+          "id": "S58",
+          "x": 2.25,
+          "y": 7.5
+        },
+        {
+          "id": "S59",
+          "x": 3.75,
+          "y": 7.5
+        },
+        {
+          "id": "S60",
+          "x": 5.25,
+          "y": 7.5
+        },
+        {
+          "id": "S61",
+          "x": 6.75,
+          "y": 7.5
+        },
+        {
+          "id": "S62",
+          "x": 8.25,
+          "y": 7.5
+        },
+        {
+          "id": "S63",
+          "x": 9.75,
+          "y": 7.5
+        },
+        {
+          "id": "S64",
+          "x": 11.25,
+          "y": 7.5
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": 0,
+        "parent": null,
+        "x": 6,
+        "y": 4,
+        "kind": "clock"
+      },
+      {
+        "id": 1,
+        "parent": 0,
+        "x": 6,
+        "y": 4,
+        "kind": "bend"
+      },
+      {
+        "id": 2,
+        "parent": 1,
+        "x": 6,
+        "y": 4,
+        "kind": "root"
+      },
+      {
+        "id": 3,
+        "parent": 2,
+        "x": 3,
+        "y": 4,
+        "kind": "fork"
+      },
+      {
+        "id": 4,
+        "parent": 3,
+        "x": 3,
+        "y": 2,
+        "kind": "center"
+      },
+      {
+        "id": 5,
+        "parent": 4,
+        "x": 1.5,
+        "y": 2,
+        "kind": "fork"
+      },
+      {
+        "id": 6,
+        "parent": 5,
+        "x": 1.5,
+        "y": 1,
+        "kind": "center"
+      },
+      {
+        "id": 7,
+        "parent": 6,
+        "x": 0.75,
+        "y": 1,
+        "kind": "fork"
+      },
+      {
+        "id": 8,
+        "parent": 7,
+        "x": 0.75,
+        "y": 0.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 9,
+        "parent": 8,
+        "x": 0.75,
+        "y": 0.5,
+        "kind": "bend"
+      },
+      {
+        "id": 10,
+        "parent": 9,
+        "x": 0.75,
+        "y": 0.5,
+        "kind": "sink"
+      },
+      {
+        "id": 11,
+        "parent": 7,
+        "x": 0.75,
+        "y": 1.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 12,
+        "parent": 11,
+        "x": 0.75,
+        "y": 1.5,
+        "kind": "bend"
+      },
+      {
+        "id": 13,
+        "parent": 12,
+        "x": 0.75,
+        "y": 1.5,
+        "kind": "sink"
+      },
+      {
+        "id": 14,
+        "parent": 6,
+        "x": 2.25,
+        "y": 1,
+        "kind": "fork"
+      },
+      {
+        "id": 15,
+        "parent": 14,
+        "x": 2.25,
+        "y": 0.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 16,
+        "parent": 15,
+        "x": 2.25,
+        "y": 0.5,
+        "kind": "bend"
+      },
+      {
+        "id": 17,
+        "parent": 16,
+        "x": 2.25,
+        "y": 0.5,
+        "kind": "sink"
+      },
+      {
+        "id": 18,
+        "parent": 14,
+        "x": 2.25,
+        "y": 1.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 19,
+        "parent": 18,
+        "x": 2.25,
+        "y": 1.5,
+        "kind": "bend"
+      },
+      {
+        "id": 20,
+        "parent": 19,
+        "x": 2.25,
+        "y": 1.5,
+        "kind": "sink"
+      },
+      {
+        "id": 21,
+        "parent": 5,
+        "x": 1.5,
+        "y": 3,
+        "kind": "center"
+      },
+      {
+        "id": 22,
+        "parent": 21,
+        "x": 0.75,
+        "y": 3,
+        "kind": "fork"
+      },
+      {
+        "id": 23,
+        "parent": 22,
+        "x": 0.75,
+        "y": 2.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 24,
+        "parent": 23,
+        "x": 0.75,
+        "y": 2.5,
+        "kind": "bend"
+      },
+      {
+        "id": 25,
+        "parent": 24,
+        "x": 0.75,
+        "y": 2.5,
+        "kind": "sink"
+      },
+      {
+        "id": 26,
+        "parent": 22,
+        "x": 0.75,
+        "y": 3.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 27,
+        "parent": 26,
+        "x": 0.75,
+        "y": 3.5,
+        "kind": "bend"
+      },
+      {
+        "id": 28,
+        "parent": 27,
+        "x": 0.75,
+        "y": 3.5,
+        "kind": "sink"
+      },
+      {
+        "id": 29,
+        "parent": 21,
+        "x": 2.25,
+        "y": 3,
+        "kind": "fork"
+      },
+      {
+        "id": 30,
+        "parent": 29,
+        "x": 2.25,
+        "y": 2.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 31,
+        "parent": 30,
+        "x": 2.25,
+        "y": 2.5,
+        "kind": "bend"
+      },
+      {
+        "id": 32,
+        "parent": 31,
+        "x": 2.25,
+        "y": 2.5,
+        "kind": "sink"
+      },
+      {
+        "id": 33,
+        "parent": 29,
+        "x": 2.25,
+        "y": 3.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 34,
+        "parent": 33,
+        "x": 2.25,
+        "y": 3.5,
+        "kind": "bend"
+      },
+      {
+        "id": 35,
+        "parent": 34,
+        "x": 2.25,
+        "y": 3.5,
+        "kind": "sink"
+      },
+      {
+        "id": 36,
+        "parent": 4,
+        "x": 4.5,
+        "y": 2,
+        "kind": "fork"
+      },
+      {
+        "id": 37,
+        "parent": 36,
+        "x": 4.5,
+        "y": 1,
+        "kind": "center"
+      },
+      {
+        "id": 38,
+        "parent": 37,
+        "x": 3.75,
+        "y": 1,
+        "kind": "fork"
+      },
+      {
+        "id": 39,
+        "parent": 38,
+        "x": 3.75,
+        "y": 0.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 40,
+        "parent": 39,
+        "x": 3.75,
+        "y": 0.5,
+        "kind": "bend"
+      },
+      {
+        "id": 41,
+        "parent": 40,
+        "x": 3.75,
+        "y": 0.5,
+        "kind": "sink"
+      },
+      {
+        "id": 42,
+        "parent": 38,
+        "x": 3.75,
+        "y": 1.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 43,
+        "parent": 42,
+        "x": 3.75,
+        "y": 1.5,
+        "kind": "bend"
+      },
+      {
+        "id": 44,
+        "parent": 43,
+        "x": 3.75,
+        "y": 1.5,
+        "kind": "sink"
+      },
+      {
+        "id": 45,
+        "parent": 37,
+        "x": 5.25,
+        "y": 1,
+        "kind": "fork"
+      },
+      {
+        "id": 46,
+        "parent": 45,
+        "x": 5.25,
+        "y": 0.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 47,
+        "parent": 46,
+        "x": 5.25,
+        "y": 0.5,
+        "kind": "bend"
+      },
+      {
+        "id": 48,
+        "parent": 47,
+        "x": 5.25,
+        "y": 0.5,
+        "kind": "sink"
+      },
+      {
+        "id": 49,
+        "parent": 45,
+        "x": 5.25,
+        "y": 1.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 50,
+        "parent": 49,
+        "x": 5.25,
+        "y": 1.5,
+        "kind": "bend"
+      },
+      {
+        "id": 51,
+        "parent": 50,
+        "x": 5.25,
+        "y": 1.5,
+        "kind": "sink"
+      },
+      {
+        "id": 52,
+        "parent": 36,
+        "x": 4.5,
+        "y": 3,
+        "kind": "center"
+      },
+      {
+        "id": 53,
+        "parent": 52,
+        "x": 3.75,
+        "y": 3,
+        "kind": "fork"
+      },
+      {
+        "id": 54,
+        "parent": 53,
+        "x": 3.75,
+        "y": 2.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 55,
+        "parent": 54,
+        "x": 3.75,
+        "y": 2.5,
+        "kind": "bend"
+      },
+      {
+        "id": 56,
+        "parent": 55,
+        "x": 3.75,
+        "y": 2.5,
+        "kind": "sink"
+      },
+      {
+        "id": 57,
+        "parent": 53,
+        "x": 3.75,
+        "y": 3.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 58,
+        "parent": 57,
+        "x": 3.75,
+        "y": 3.5,
+        "kind": "bend"
+      },
+      {
+        "id": 59,
+        "parent": 58,
+        "x": 3.75,
+        "y": 3.5,
+        "kind": "sink"
+      },
+      {
+        "id": 60,
+        "parent": 52,
+        "x": 5.25,
+        "y": 3,
+        "kind": "fork"
+      },
+      {
+        "id": 61,
+        "parent": 60,
+        "x": 5.25,
+        "y": 2.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 62,
+        "parent": 61,
+        "x": 5.25,
+        "y": 2.5,
+        "kind": "bend"
+      },
+      {
+        "id": 63,
+        "parent": 62,
+        "x": 5.25,
+        "y": 2.5,
+        "kind": "sink"
+      },
+      {
+        "id": 64,
+        "parent": 60,
+        "x": 5.25,
+        "y": 3.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 65,
+        "parent": 64,
+        "x": 5.25,
+        "y": 3.5,
+        "kind": "bend"
+      },
+      {
+        "id": 66,
+        "parent": 65,
+        "x": 5.25,
+        "y": 3.5,
+        "kind": "sink"
+      },
+      {
+        "id": 67,
+        "parent": 3,
+        "x": 3,
+        "y": 6,
+        "kind": "center"
+      },
+      {
+        "id": 68,
+        "parent": 67,
+        "x": 1.5,
+        "y": 6,
+        "kind": "fork"
+      },
+      {
+        "id": 69,
+        "parent": 68,
+        "x": 1.5,
+        "y": 5,
+        "kind": "center"
+      },
+      {
+        "id": 70,
+        "parent": 69,
+        "x": 0.75,
+        "y": 5,
+        "kind": "fork"
+      },
+      {
+        "id": 71,
+        "parent": 70,
+        "x": 0.75,
+        "y": 4.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 72,
+        "parent": 71,
+        "x": 0.75,
+        "y": 4.5,
+        "kind": "bend"
+      },
+      {
+        "id": 73,
+        "parent": 72,
+        "x": 0.75,
+        "y": 4.5,
+        "kind": "sink"
+      },
+      {
+        "id": 74,
+        "parent": 70,
+        "x": 0.75,
+        "y": 5.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 75,
+        "parent": 74,
+        "x": 0.75,
+        "y": 5.5,
+        "kind": "bend"
+      },
+      {
+        "id": 76,
+        "parent": 75,
+        "x": 0.75,
+        "y": 5.5,
+        "kind": "sink"
+      },
+      {
+        "id": 77,
+        "parent": 69,
+        "x": 2.25,
+        "y": 5,
+        "kind": "fork"
+      },
+      {
+        "id": 78,
+        "parent": 77,
+        "x": 2.25,
+        "y": 4.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 79,
+        "parent": 78,
+        "x": 2.25,
+        "y": 4.5,
+        "kind": "bend"
+      },
+      {
+        "id": 80,
+        "parent": 79,
+        "x": 2.25,
+        "y": 4.5,
+        "kind": "sink"
+      },
+      {
+        "id": 81,
+        "parent": 77,
+        "x": 2.25,
+        "y": 5.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 82,
+        "parent": 81,
+        "x": 2.25,
+        "y": 5.5,
+        "kind": "bend"
+      },
+      {
+        "id": 83,
+        "parent": 82,
+        "x": 2.25,
+        "y": 5.5,
+        "kind": "sink"
+      },
+      {
+        "id": 84,
+        "parent": 68,
+        "x": 1.5,
+        "y": 7,
+        "kind": "center"
+      },
+      {
+        "id": 85,
+        "parent": 84,
+        "x": 0.75,
+        "y": 7,
+        "kind": "fork"
+      },
+      {
+        "id": 86,
+        "parent": 85,
+        "x": 0.75,
+        "y": 6.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 87,
+        "parent": 86,
+        "x": 0.75,
+        "y": 6.5,
+        "kind": "bend"
+      },
+      {
+        "id": 88,
+        "parent": 87,
+        "x": 0.75,
+        "y": 6.5,
+        "kind": "sink"
+      },
+      {
+        "id": 89,
+        "parent": 85,
+        "x": 0.75,
+        "y": 7.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 90,
+        "parent": 89,
+        "x": 0.75,
+        "y": 7.5,
+        "kind": "bend"
+      },
+      {
+        "id": 91,
+        "parent": 90,
+        "x": 0.75,
+        "y": 7.5,
+        "kind": "sink"
+      },
+      {
+        "id": 92,
+        "parent": 84,
+        "x": 2.25,
+        "y": 7,
+        "kind": "fork"
+      },
+      {
+        "id": 93,
+        "parent": 92,
+        "x": 2.25,
+        "y": 6.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 94,
+        "parent": 93,
+        "x": 2.25,
+        "y": 6.5,
+        "kind": "bend"
+      },
+      {
+        "id": 95,
+        "parent": 94,
+        "x": 2.25,
+        "y": 6.5,
+        "kind": "sink"
+      },
+      {
+        "id": 96,
+        "parent": 92,
+        "x": 2.25,
+        "y": 7.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 97,
+        "parent": 96,
+        "x": 2.25,
+        "y": 7.5,
+        "kind": "bend"
+      },
+      {
+        "id": 98,
+        "parent": 97,
+        "x": 2.25,
+        "y": 7.5,
+        "kind": "sink"
+      },
+      {
+        "id": 99,
+        "parent": 67,
+        "x": 4.5,
+        "y": 6,
+        "kind": "fork"
+      },
+      {
+        "id": 100,
+        "parent": 99,
+        "x": 4.5,
+        "y": 5,
+        "kind": "center"
+      },
+      {
+        "id": 101,
+        "parent": 100,
+        "x": 3.75,
+        "y": 5,
+        "kind": "fork"
+      },
+      {
+        "id": 102,
+        "parent": 101,
+        "x": 3.75,
+        "y": 4.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 103,
+        "parent": 102,
+        "x": 3.75,
+        "y": 4.5,
+        "kind": "bend"
+      },
+      {
+        "id": 104,
+        "parent": 103,
+        "x": 3.75,
+        "y": 4.5,
+        "kind": "sink"
+      },
+      {
+        "id": 105,
+        "parent": 101,
+        "x": 3.75,
+        "y": 5.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 106,
+        "parent": 105,
+        "x": 3.75,
+        "y": 5.5,
+        "kind": "bend"
+      },
+      {
+        "id": 107,
+        "parent": 106,
+        "x": 3.75,
+        "y": 5.5,
+        "kind": "sink"
+      },
+      {
+        "id": 108,
+        "parent": 100,
+        "x": 5.25,
+        "y": 5,
+        "kind": "fork"
+      },
+      {
+        "id": 109,
+        "parent": 108,
+        "x": 5.25,
+        "y": 4.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 110,
+        "parent": 109,
+        "x": 5.25,
+        "y": 4.5,
+        "kind": "bend"
+      },
+      {
+        "id": 111,
+        "parent": 110,
+        "x": 5.25,
+        "y": 4.5,
+        "kind": "sink"
+      },
+      {
+        "id": 112,
+        "parent": 108,
+        "x": 5.25,
+        "y": 5.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 113,
+        "parent": 112,
+        "x": 5.25,
+        "y": 5.5,
+        "kind": "bend"
+      },
+      {
+        "id": 114,
+        "parent": 113,
+        "x": 5.25,
+        "y": 5.5,
+        "kind": "sink"
+      },
+      {
+        "id": 115,
+        "parent": 99,
+        "x": 4.5,
+        "y": 7,
+        "kind": "center"
+      },
+      {
+        "id": 116,
+        "parent": 115,
+        "x": 3.75,
+        "y": 7,
+        "kind": "fork"
+      },
+      {
+        "id": 117,
+        "parent": 116,
+        "x": 3.75,
+        "y": 6.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 118,
+        "parent": 117,
+        "x": 3.75,
+        "y": 6.5,
+        "kind": "bend"
+      },
+      {
+        "id": 119,
+        "parent": 118,
+        "x": 3.75,
+        "y": 6.5,
+        "kind": "sink"
+      },
+      {
+        "id": 120,
+        "parent": 116,
+        "x": 3.75,
+        "y": 7.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 121,
+        "parent": 120,
+        "x": 3.75,
+        "y": 7.5,
+        "kind": "bend"
+      },
+      {
+        "id": 122,
+        "parent": 121,
+        "x": 3.75,
+        "y": 7.5,
+        "kind": "sink"
+      },
+      {
+        "id": 123,
+        "parent": 115,
+        "x": 5.25,
+        "y": 7,
+        "kind": "fork"
+      },
+      {
+        "id": 124,
+        "parent": 123,
+        "x": 5.25,
+        "y": 6.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 125,
+        "parent": 124,
+        "x": 5.25,
+        "y": 6.5,
+        "kind": "bend"
+      },
+      {
+        "id": 126,
+        "parent": 125,
+        "x": 5.25,
+        "y": 6.5,
+        "kind": "sink"
+      },
+      {
+        "id": 127,
+        "parent": 123,
+        "x": 5.25,
+        "y": 7.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 128,
+        "parent": 127,
+        "x": 5.25,
+        "y": 7.5,
+        "kind": "bend"
+      },
+      {
+        "id": 129,
+        "parent": 128,
+        "x": 5.25,
+        "y": 7.5,
+        "kind": "sink"
+      },
+      {
+        "id": 130,
+        "parent": 2,
+        "x": 9,
+        "y": 4,
+        "kind": "fork"
+      },
+      {
+        "id": 131,
+        "parent": 130,
+        "x": 9,
+        "y": 2,
+        "kind": "center"
+      },
+      {
+        "id": 132,
+        "parent": 131,
+        "x": 7.5,
+        "y": 2,
+        "kind": "fork"
+      },
+      {
+        "id": 133,
+        "parent": 132,
+        "x": 7.5,
+        "y": 1,
+        "kind": "center"
+      },
+      {
+        "id": 134,
+        "parent": 133,
+        "x": 6.75,
+        "y": 1,
+        "kind": "fork"
+      },
+      {
+        "id": 135,
+        "parent": 134,
+        "x": 6.75,
+        "y": 0.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 136,
+        "parent": 135,
+        "x": 6.75,
+        "y": 0.5,
+        "kind": "bend"
+      },
+      {
+        "id": 137,
+        "parent": 136,
+        "x": 6.75,
+        "y": 0.5,
+        "kind": "sink"
+      },
+      {
+        "id": 138,
+        "parent": 134,
+        "x": 6.75,
+        "y": 1.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 139,
+        "parent": 138,
+        "x": 6.75,
+        "y": 1.5,
+        "kind": "bend"
+      },
+      {
+        "id": 140,
+        "parent": 139,
+        "x": 6.75,
+        "y": 1.5,
+        "kind": "sink"
+      },
+      {
+        "id": 141,
+        "parent": 133,
+        "x": 8.25,
+        "y": 1,
+        "kind": "fork"
+      },
+      {
+        "id": 142,
+        "parent": 141,
+        "x": 8.25,
+        "y": 0.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 143,
+        "parent": 142,
+        "x": 8.25,
+        "y": 0.5,
+        "kind": "bend"
+      },
+      {
+        "id": 144,
+        "parent": 143,
+        "x": 8.25,
+        "y": 0.5,
+        "kind": "sink"
+      },
+      {
+        "id": 145,
+        "parent": 141,
+        "x": 8.25,
+        "y": 1.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 146,
+        "parent": 145,
+        "x": 8.25,
+        "y": 1.5,
+        "kind": "bend"
+      },
+      {
+        "id": 147,
+        "parent": 146,
+        "x": 8.25,
+        "y": 1.5,
+        "kind": "sink"
+      },
+      {
+        "id": 148,
+        "parent": 132,
+        "x": 7.5,
+        "y": 3,
+        "kind": "center"
+      },
+      {
+        "id": 149,
+        "parent": 148,
+        "x": 6.75,
+        "y": 3,
+        "kind": "fork"
+      },
+      {
+        "id": 150,
+        "parent": 149,
+        "x": 6.75,
+        "y": 2.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 151,
+        "parent": 150,
+        "x": 6.75,
+        "y": 2.5,
+        "kind": "bend"
+      },
+      {
+        "id": 152,
+        "parent": 151,
+        "x": 6.75,
+        "y": 2.5,
+        "kind": "sink"
+      },
+      {
+        "id": 153,
+        "parent": 149,
+        "x": 6.75,
+        "y": 3.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 154,
+        "parent": 153,
+        "x": 6.75,
+        "y": 3.5,
+        "kind": "bend"
+      },
+      {
+        "id": 155,
+        "parent": 154,
+        "x": 6.75,
+        "y": 3.5,
+        "kind": "sink"
+      },
+      {
+        "id": 156,
+        "parent": 148,
+        "x": 8.25,
+        "y": 3,
+        "kind": "fork"
+      },
+      {
+        "id": 157,
+        "parent": 156,
+        "x": 8.25,
+        "y": 2.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 158,
+        "parent": 157,
+        "x": 8.25,
+        "y": 2.5,
+        "kind": "bend"
+      },
+      {
+        "id": 159,
+        "parent": 158,
+        "x": 8.25,
+        "y": 2.5,
+        "kind": "sink"
+      },
+      {
+        "id": 160,
+        "parent": 156,
+        "x": 8.25,
+        "y": 3.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 161,
+        "parent": 160,
+        "x": 8.25,
+        "y": 3.5,
+        "kind": "bend"
+      },
+      {
+        "id": 162,
+        "parent": 161,
+        "x": 8.25,
+        "y": 3.5,
+        "kind": "sink"
+      },
+      {
+        "id": 163,
+        "parent": 131,
+        "x": 10.5,
+        "y": 2,
+        "kind": "fork"
+      },
+      {
+        "id": 164,
+        "parent": 163,
+        "x": 10.5,
+        "y": 1,
+        "kind": "center"
+      },
+      {
+        "id": 165,
+        "parent": 164,
+        "x": 9.75,
+        "y": 1,
+        "kind": "fork"
+      },
+      {
+        "id": 166,
+        "parent": 165,
+        "x": 9.75,
+        "y": 0.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 167,
+        "parent": 166,
+        "x": 9.75,
+        "y": 0.5,
+        "kind": "bend"
+      },
+      {
+        "id": 168,
+        "parent": 167,
+        "x": 9.75,
+        "y": 0.5,
+        "kind": "sink"
+      },
+      {
+        "id": 169,
+        "parent": 165,
+        "x": 9.75,
+        "y": 1.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 170,
+        "parent": 169,
+        "x": 9.75,
+        "y": 1.5,
+        "kind": "bend"
+      },
+      {
+        "id": 171,
+        "parent": 170,
+        "x": 9.75,
+        "y": 1.5,
+        "kind": "sink"
+      },
+      {
+        "id": 172,
+        "parent": 164,
+        "x": 11.25,
+        "y": 1,
+        "kind": "fork"
+      },
+      {
+        "id": 173,
+        "parent": 172,
+        "x": 11.25,
+        "y": 0.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 174,
+        "parent": 173,
+        "x": 11.25,
+        "y": 0.5,
+        "kind": "bend"
+      },
+      {
+        "id": 175,
+        "parent": 174,
+        "x": 11.25,
+        "y": 0.5,
+        "kind": "sink"
+      },
+      {
+        "id": 176,
+        "parent": 172,
+        "x": 11.25,
+        "y": 1.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 177,
+        "parent": 176,
+        "x": 11.25,
+        "y": 1.5,
+        "kind": "bend"
+      },
+      {
+        "id": 178,
+        "parent": 177,
+        "x": 11.25,
+        "y": 1.5,
+        "kind": "sink"
+      },
+      {
+        "id": 179,
+        "parent": 163,
+        "x": 10.5,
+        "y": 3,
+        "kind": "center"
+      },
+      {
+        "id": 180,
+        "parent": 179,
+        "x": 9.75,
+        "y": 3,
+        "kind": "fork"
+      },
+      {
+        "id": 181,
+        "parent": 180,
+        "x": 9.75,
+        "y": 2.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 182,
+        "parent": 181,
+        "x": 9.75,
+        "y": 2.5,
+        "kind": "bend"
+      },
+      {
+        "id": 183,
+        "parent": 182,
+        "x": 9.75,
+        "y": 2.5,
+        "kind": "sink"
+      },
+      {
+        "id": 184,
+        "parent": 180,
+        "x": 9.75,
+        "y": 3.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 185,
+        "parent": 184,
+        "x": 9.75,
+        "y": 3.5,
+        "kind": "bend"
+      },
+      {
+        "id": 186,
+        "parent": 185,
+        "x": 9.75,
+        "y": 3.5,
+        "kind": "sink"
+      },
+      {
+        "id": 187,
+        "parent": 179,
+        "x": 11.25,
+        "y": 3,
+        "kind": "fork"
+      },
+      {
+        "id": 188,
+        "parent": 187,
+        "x": 11.25,
+        "y": 2.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 189,
+        "parent": 188,
+        "x": 11.25,
+        "y": 2.5,
+        "kind": "bend"
+      },
+      {
+        "id": 190,
+        "parent": 189,
+        "x": 11.25,
+        "y": 2.5,
+        "kind": "sink"
+      },
+      {
+        "id": 191,
+        "parent": 187,
+        "x": 11.25,
+        "y": 3.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 192,
+        "parent": 191,
+        "x": 11.25,
+        "y": 3.5,
+        "kind": "bend"
+      },
+      {
+        "id": 193,
+        "parent": 192,
+        "x": 11.25,
+        "y": 3.5,
+        "kind": "sink"
+      },
+      {
+        "id": 194,
+        "parent": 130,
+        "x": 9,
+        "y": 6,
+        "kind": "center"
+      },
+      {
+        "id": 195,
+        "parent": 194,
+        "x": 7.5,
+        "y": 6,
+        "kind": "fork"
+      },
+      {
+        "id": 196,
+        "parent": 195,
+        "x": 7.5,
+        "y": 5,
+        "kind": "center"
+      },
+      {
+        "id": 197,
+        "parent": 196,
+        "x": 6.75,
+        "y": 5,
+        "kind": "fork"
+      },
+      {
+        "id": 198,
+        "parent": 197,
+        "x": 6.75,
+        "y": 4.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 199,
+        "parent": 198,
+        "x": 6.75,
+        "y": 4.5,
+        "kind": "bend"
+      },
+      {
+        "id": 200,
+        "parent": 199,
+        "x": 6.75,
+        "y": 4.5,
+        "kind": "sink"
+      },
+      {
+        "id": 201,
+        "parent": 197,
+        "x": 6.75,
+        "y": 5.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 202,
+        "parent": 201,
+        "x": 6.75,
+        "y": 5.5,
+        "kind": "bend"
+      },
+      {
+        "id": 203,
+        "parent": 202,
+        "x": 6.75,
+        "y": 5.5,
+        "kind": "sink"
+      },
+      {
+        "id": 204,
+        "parent": 196,
+        "x": 8.25,
+        "y": 5,
+        "kind": "fork"
+      },
+      {
+        "id": 205,
+        "parent": 204,
+        "x": 8.25,
+        "y": 4.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 206,
+        "parent": 205,
+        "x": 8.25,
+        "y": 4.5,
+        "kind": "bend"
+      },
+      {
+        "id": 207,
+        "parent": 206,
+        "x": 8.25,
+        "y": 4.5,
+        "kind": "sink"
+      },
+      {
+        "id": 208,
+        "parent": 204,
+        "x": 8.25,
+        "y": 5.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 209,
+        "parent": 208,
+        "x": 8.25,
+        "y": 5.5,
+        "kind": "bend"
+      },
+      {
+        "id": 210,
+        "parent": 209,
+        "x": 8.25,
+        "y": 5.5,
+        "kind": "sink"
+      },
+      {
+        "id": 211,
+        "parent": 195,
+        "x": 7.5,
+        "y": 7,
+        "kind": "center"
+      },
+      {
+        "id": 212,
+        "parent": 211,
+        "x": 6.75,
+        "y": 7,
+        "kind": "fork"
+      },
+      {
+        "id": 213,
+        "parent": 212,
+        "x": 6.75,
+        "y": 6.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 214,
+        "parent": 213,
+        "x": 6.75,
+        "y": 6.5,
+        "kind": "bend"
+      },
+      {
+        "id": 215,
+        "parent": 214,
+        "x": 6.75,
+        "y": 6.5,
+        "kind": "sink"
+      },
+      {
+        "id": 216,
+        "parent": 212,
+        "x": 6.75,
+        "y": 7.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 217,
+        "parent": 216,
+        "x": 6.75,
+        "y": 7.5,
+        "kind": "bend"
+      },
+      {
+        "id": 218,
+        "parent": 217,
+        "x": 6.75,
+        "y": 7.5,
+        "kind": "sink"
+      },
+      {
+        "id": 219,
+        "parent": 211,
+        "x": 8.25,
+        "y": 7,
+        "kind": "fork"
+      },
+      {
+        "id": 220,
+        "parent": 219,
+        "x": 8.25,
+        "y": 6.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 221,
+        "parent": 220,
+        "x": 8.25,
+        "y": 6.5,
+        "kind": "bend"
+      },
+      {
+        "id": 222,
+        "parent": 221,
+        "x": 8.25,
+        "y": 6.5,
+        "kind": "sink"
+      },
+      {
+        "id": 223,
+        "parent": 219,
+        "x": 8.25,
+        "y": 7.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 224,
+        "parent": 223,
+        "x": 8.25,
+        "y": 7.5,
+        "kind": "bend"
+      },
+      {
+        "id": 225,
+        "parent": 224,
+        "x": 8.25,
+        "y": 7.5,
+        "kind": "sink"
+      },
+      {
+        "id": 226,
+        "parent": 194,
+        "x": 10.5,
+        "y": 6,
+        "kind": "fork"
+      },
+      {
+        "id": 227,
+        "parent": 226,
+        "x": 10.5,
+        "y": 5,
+        "kind": "center"
+      },
+      {
+        "id": 228,
+        "parent": 227,
+        "x": 9.75,
+        "y": 5,
+        "kind": "fork"
+      },
+      {
+        "id": 229,
+        "parent": 228,
+        "x": 9.75,
+        "y": 4.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 230,
+        "parent": 229,
+        "x": 9.75,
+        "y": 4.5,
+        "kind": "bend"
+      },
+      {
+        "id": 231,
+        "parent": 230,
+        "x": 9.75,
+        "y": 4.5,
+        "kind": "sink"
+      },
+      {
+        "id": 232,
+        "parent": 228,
+        "x": 9.75,
+        "y": 5.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 233,
+        "parent": 232,
+        "x": 9.75,
+        "y": 5.5,
+        "kind": "bend"
+      },
+      {
+        "id": 234,
+        "parent": 233,
+        "x": 9.75,
+        "y": 5.5,
+        "kind": "sink"
+      },
+      {
+        "id": 235,
+        "parent": 227,
+        "x": 11.25,
+        "y": 5,
+        "kind": "fork"
+      },
+      {
+        "id": 236,
+        "parent": 235,
+        "x": 11.25,
+        "y": 4.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 237,
+        "parent": 236,
+        "x": 11.25,
+        "y": 4.5,
+        "kind": "bend"
+      },
+      {
+        "id": 238,
+        "parent": 237,
+        "x": 11.25,
+        "y": 4.5,
+        "kind": "sink"
+      },
+      {
+        "id": 239,
+        "parent": 235,
+        "x": 11.25,
+        "y": 5.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 240,
+        "parent": 239,
+        "x": 11.25,
+        "y": 5.5,
+        "kind": "bend"
+      },
+      {
+        "id": 241,
+        "parent": 240,
+        "x": 11.25,
+        "y": 5.5,
+        "kind": "sink"
+      },
+      {
+        "id": 242,
+        "parent": 226,
+        "x": 10.5,
+        "y": 7,
+        "kind": "center"
+      },
+      {
+        "id": 243,
+        "parent": 242,
+        "x": 9.75,
+        "y": 7,
+        "kind": "fork"
+      },
+      {
+        "id": 244,
+        "parent": 243,
+        "x": 9.75,
+        "y": 6.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 245,
+        "parent": 244,
+        "x": 9.75,
+        "y": 6.5,
+        "kind": "bend"
+      },
+      {
+        "id": 246,
+        "parent": 245,
+        "x": 9.75,
+        "y": 6.5,
+        "kind": "sink"
+      },
+      {
+        "id": 247,
+        "parent": 243,
+        "x": 9.75,
+        "y": 7.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 248,
+        "parent": 247,
+        "x": 9.75,
+        "y": 7.5,
+        "kind": "bend"
+      },
+      {
+        "id": 249,
+        "parent": 248,
+        "x": 9.75,
+        "y": 7.5,
+        "kind": "sink"
+      },
+      {
+        "id": 250,
+        "parent": 242,
+        "x": 11.25,
+        "y": 7,
+        "kind": "fork"
+      },
+      {
+        "id": 251,
+        "parent": 250,
+        "x": 11.25,
+        "y": 6.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 252,
+        "parent": 251,
+        "x": 11.25,
+        "y": 6.5,
+        "kind": "bend"
+      },
+      {
+        "id": 253,
+        "parent": 252,
+        "x": 11.25,
+        "y": 6.5,
+        "kind": "sink"
+      },
+      {
+        "id": 254,
+        "parent": 250,
+        "x": 11.25,
+        "y": 7.5,
+        "kind": "leaf"
+      },
+      {
+        "id": 255,
+        "parent": 254,
+        "x": 11.25,
+        "y": 7.5,
+        "kind": "bend"
+      },
+      {
+        "id": 256,
+        "parent": 255,
+        "x": 11.25,
+        "y": 7.5,
+        "kind": "sink"
+      }
+    ],
+    "edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "length": 0,
+        "stage": 0
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "length": 0,
+        "stage": 0
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "length": 3,
+        "stage": 1
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "length": 2,
+        "stage": 1
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "length": 1.5,
+        "stage": 2
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 6,
+        "to": 7,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 9,
+        "to": 10,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 7,
+        "to": 11,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 6,
+        "to": 14,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 15,
+        "to": 16,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 16,
+        "to": 17,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 14,
+        "to": 18,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 18,
+        "to": 19,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 19,
+        "to": 20,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 5,
+        "to": 21,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 21,
+        "to": 22,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 22,
+        "to": 23,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 23,
+        "to": 24,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 24,
+        "to": 25,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 22,
+        "to": 26,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 26,
+        "to": 27,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 27,
+        "to": 28,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 21,
+        "to": 29,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 29,
+        "to": 30,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 30,
+        "to": 31,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 31,
+        "to": 32,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 29,
+        "to": 33,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 33,
+        "to": 34,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 34,
+        "to": 35,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 4,
+        "to": 36,
+        "length": 1.5,
+        "stage": 2
+      },
+      {
+        "from": 36,
+        "to": 37,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 37,
+        "to": 38,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 38,
+        "to": 39,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 39,
+        "to": 40,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 40,
+        "to": 41,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 38,
+        "to": 42,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 42,
+        "to": 43,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 43,
+        "to": 44,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 37,
+        "to": 45,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 45,
+        "to": 46,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 46,
+        "to": 47,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 47,
+        "to": 48,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 45,
+        "to": 49,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 49,
+        "to": 50,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 50,
+        "to": 51,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 36,
+        "to": 52,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 52,
+        "to": 53,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 53,
+        "to": 54,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 54,
+        "to": 55,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 55,
+        "to": 56,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 53,
+        "to": 57,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 57,
+        "to": 58,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 58,
+        "to": 59,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 52,
+        "to": 60,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 60,
+        "to": 61,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 61,
+        "to": 62,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 62,
+        "to": 63,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 60,
+        "to": 64,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 64,
+        "to": 65,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 65,
+        "to": 66,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 3,
+        "to": 67,
+        "length": 2,
+        "stage": 1
+      },
+      {
+        "from": 67,
+        "to": 68,
+        "length": 1.5,
+        "stage": 2
+      },
+      {
+        "from": 68,
+        "to": 69,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 69,
+        "to": 70,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 70,
+        "to": 71,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 71,
+        "to": 72,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 72,
+        "to": 73,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 70,
+        "to": 74,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 74,
+        "to": 75,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 75,
+        "to": 76,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 69,
+        "to": 77,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 77,
+        "to": 78,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 78,
+        "to": 79,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 79,
+        "to": 80,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 77,
+        "to": 81,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 81,
+        "to": 82,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 82,
+        "to": 83,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 68,
+        "to": 84,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 84,
+        "to": 85,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 85,
+        "to": 86,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 86,
+        "to": 87,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 87,
+        "to": 88,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 85,
+        "to": 89,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 89,
+        "to": 90,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 90,
+        "to": 91,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 84,
+        "to": 92,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 92,
+        "to": 93,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 93,
+        "to": 94,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 94,
+        "to": 95,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 92,
+        "to": 96,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 96,
+        "to": 97,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 97,
+        "to": 98,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 67,
+        "to": 99,
+        "length": 1.5,
+        "stage": 2
+      },
+      {
+        "from": 99,
+        "to": 100,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 100,
+        "to": 101,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 101,
+        "to": 102,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 102,
+        "to": 103,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 103,
+        "to": 104,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 101,
+        "to": 105,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 105,
+        "to": 106,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 106,
+        "to": 107,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 100,
+        "to": 108,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 108,
+        "to": 109,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 109,
+        "to": 110,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 110,
+        "to": 111,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 108,
+        "to": 112,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 112,
+        "to": 113,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 113,
+        "to": 114,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 99,
+        "to": 115,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 115,
+        "to": 116,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 116,
+        "to": 117,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 117,
+        "to": 118,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 118,
+        "to": 119,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 116,
+        "to": 120,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 120,
+        "to": 121,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 121,
+        "to": 122,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 115,
+        "to": 123,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 123,
+        "to": 124,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 124,
+        "to": 125,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 125,
+        "to": 126,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 123,
+        "to": 127,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 127,
+        "to": 128,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 128,
+        "to": 129,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 2,
+        "to": 130,
+        "length": 3,
+        "stage": 1
+      },
+      {
+        "from": 130,
+        "to": 131,
+        "length": 2,
+        "stage": 1
+      },
+      {
+        "from": 131,
+        "to": 132,
+        "length": 1.5,
+        "stage": 2
+      },
+      {
+        "from": 132,
+        "to": 133,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 133,
+        "to": 134,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 134,
+        "to": 135,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 135,
+        "to": 136,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 136,
+        "to": 137,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 134,
+        "to": 138,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 138,
+        "to": 139,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 139,
+        "to": 140,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 133,
+        "to": 141,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 141,
+        "to": 142,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 142,
+        "to": 143,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 143,
+        "to": 144,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 141,
+        "to": 145,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 145,
+        "to": 146,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 146,
+        "to": 147,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 132,
+        "to": 148,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 148,
+        "to": 149,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 149,
+        "to": 150,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 150,
+        "to": 151,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 151,
+        "to": 152,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 149,
+        "to": 153,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 153,
+        "to": 154,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 154,
+        "to": 155,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 148,
+        "to": 156,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 156,
+        "to": 157,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 157,
+        "to": 158,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 158,
+        "to": 159,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 156,
+        "to": 160,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 160,
+        "to": 161,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 161,
+        "to": 162,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 131,
+        "to": 163,
+        "length": 1.5,
+        "stage": 2
+      },
+      {
+        "from": 163,
+        "to": 164,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 164,
+        "to": 165,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 165,
+        "to": 166,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 166,
+        "to": 167,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 167,
+        "to": 168,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 165,
+        "to": 169,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 169,
+        "to": 170,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 170,
+        "to": 171,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 164,
+        "to": 172,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 172,
+        "to": 173,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 173,
+        "to": 174,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 174,
+        "to": 175,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 172,
+        "to": 176,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 176,
+        "to": 177,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 177,
+        "to": 178,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 163,
+        "to": 179,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 179,
+        "to": 180,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 180,
+        "to": 181,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 181,
+        "to": 182,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 182,
+        "to": 183,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 180,
+        "to": 184,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 184,
+        "to": 185,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 185,
+        "to": 186,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 179,
+        "to": 187,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 187,
+        "to": 188,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 188,
+        "to": 189,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 189,
+        "to": 190,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 187,
+        "to": 191,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 191,
+        "to": 192,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 192,
+        "to": 193,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 130,
+        "to": 194,
+        "length": 2,
+        "stage": 1
+      },
+      {
+        "from": 194,
+        "to": 195,
+        "length": 1.5,
+        "stage": 2
+      },
+      {
+        "from": 195,
+        "to": 196,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 196,
+        "to": 197,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 197,
+        "to": 198,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 198,
+        "to": 199,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 199,
+        "to": 200,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 197,
+        "to": 201,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 201,
+        "to": 202,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 202,
+        "to": 203,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 196,
+        "to": 204,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 204,
+        "to": 205,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 205,
+        "to": 206,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 206,
+        "to": 207,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 204,
+        "to": 208,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 208,
+        "to": 209,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 209,
+        "to": 210,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 195,
+        "to": 211,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 211,
+        "to": 212,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 212,
+        "to": 213,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 213,
+        "to": 214,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 214,
+        "to": 215,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 212,
+        "to": 216,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 216,
+        "to": 217,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 217,
+        "to": 218,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 211,
+        "to": 219,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 219,
+        "to": 220,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 220,
+        "to": 221,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 221,
+        "to": 222,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 219,
+        "to": 223,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 223,
+        "to": 224,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 224,
+        "to": 225,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 194,
+        "to": 226,
+        "length": 1.5,
+        "stage": 2
+      },
+      {
+        "from": 226,
+        "to": 227,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 227,
+        "to": 228,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 228,
+        "to": 229,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 229,
+        "to": 230,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 230,
+        "to": 231,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 228,
+        "to": 232,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 232,
+        "to": 233,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 233,
+        "to": 234,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 227,
+        "to": 235,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 235,
+        "to": 236,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 236,
+        "to": 237,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 237,
+        "to": 238,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 235,
+        "to": 239,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 239,
+        "to": 240,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 240,
+        "to": 241,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 226,
+        "to": 242,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 242,
+        "to": 243,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 243,
+        "to": 244,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 244,
+        "to": 245,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 245,
+        "to": 246,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 243,
+        "to": 247,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 247,
+        "to": 248,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 248,
+        "to": 249,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 242,
+        "to": 250,
+        "length": 0.75,
+        "stage": 3
+      },
+      {
+        "from": 250,
+        "to": 251,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 251,
+        "to": 252,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 252,
+        "to": 253,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 250,
+        "to": 254,
+        "length": 0.5,
+        "stage": 3
+      },
+      {
+        "from": 254,
+        "to": 255,
+        "length": 0,
+        "stage": 4
+      },
+      {
+        "from": 255,
+        "to": 256,
+        "length": 0,
+        "stage": 4
+      }
+    ],
+    "leaves": [
+      8,
+      11,
+      15,
+      18,
+      23,
+      26,
+      30,
+      33,
+      39,
+      42,
+      46,
+      49,
+      54,
+      57,
+      61,
+      64,
+      71,
+      74,
+      78,
+      81,
+      86,
+      89,
+      93,
+      96,
+      102,
+      105,
+      109,
+      112,
+      117,
+      120,
+      124,
+      127,
+      135,
+      138,
+      142,
+      145,
+      150,
+      153,
+      157,
+      160,
+      166,
+      169,
+      173,
+      176,
+      181,
+      184,
+      188,
+      191,
+      198,
+      201,
+      205,
+      208,
+      213,
+      216,
+      220,
+      223,
+      229,
+      232,
+      236,
+      239,
+      244,
+      247,
+      251,
+      254
+    ],
+    "paths": [
+      {
+        "id": "S01",
+        "leaf": 8,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S02",
+        "leaf": 15,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          14,
+          15,
+          16,
+          17
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S03",
+        "leaf": 39,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S04",
+        "leaf": 46,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          36,
+          37,
+          45,
+          46,
+          47,
+          48
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S05",
+        "leaf": 135,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S06",
+        "leaf": 142,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          132,
+          133,
+          141,
+          142,
+          143,
+          144
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S07",
+        "leaf": 166,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S08",
+        "leaf": 173,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          163,
+          164,
+          172,
+          173,
+          174,
+          175
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S09",
+        "leaf": 11,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          11,
+          12,
+          13
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S10",
+        "leaf": 18,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          14,
+          18,
+          19,
+          20
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S11",
+        "leaf": 42,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          36,
+          37,
+          38,
+          42,
+          43,
+          44
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S12",
+        "leaf": 49,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          36,
+          37,
+          45,
+          49,
+          50,
+          51
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S13",
+        "leaf": 138,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          132,
+          133,
+          134,
+          138,
+          139,
+          140
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S14",
+        "leaf": 145,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          132,
+          133,
+          141,
+          145,
+          146,
+          147
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S15",
+        "leaf": 169,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          163,
+          164,
+          165,
+          169,
+          170,
+          171
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S16",
+        "leaf": 176,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          163,
+          164,
+          172,
+          176,
+          177,
+          178
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S17",
+        "leaf": 23,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          21,
+          22,
+          23,
+          24,
+          25
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S18",
+        "leaf": 30,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          21,
+          29,
+          30,
+          31,
+          32
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S19",
+        "leaf": 54,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          36,
+          52,
+          53,
+          54,
+          55,
+          56
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S20",
+        "leaf": 61,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          36,
+          52,
+          60,
+          61,
+          62,
+          63
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S21",
+        "leaf": 150,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          132,
+          148,
+          149,
+          150,
+          151,
+          152
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S22",
+        "leaf": 157,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          132,
+          148,
+          156,
+          157,
+          158,
+          159
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S23",
+        "leaf": 181,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          163,
+          179,
+          180,
+          181,
+          182,
+          183
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S24",
+        "leaf": 188,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          163,
+          179,
+          187,
+          188,
+          189,
+          190
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S25",
+        "leaf": 26,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          21,
+          22,
+          26,
+          27,
+          28
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S26",
+        "leaf": 33,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          21,
+          29,
+          33,
+          34,
+          35
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S27",
+        "leaf": 57,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          36,
+          52,
+          53,
+          57,
+          58,
+          59
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S28",
+        "leaf": 64,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          36,
+          52,
+          60,
+          64,
+          65,
+          66
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S29",
+        "leaf": 153,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          132,
+          148,
+          149,
+          153,
+          154,
+          155
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S30",
+        "leaf": 160,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          132,
+          148,
+          156,
+          160,
+          161,
+          162
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S31",
+        "leaf": 184,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          163,
+          179,
+          180,
+          184,
+          185,
+          186
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S32",
+        "leaf": 191,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          131,
+          163,
+          179,
+          187,
+          191,
+          192,
+          193
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S33",
+        "leaf": 71,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S34",
+        "leaf": 78,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          68,
+          69,
+          77,
+          78,
+          79,
+          80
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S35",
+        "leaf": 102,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S36",
+        "leaf": 109,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          99,
+          100,
+          108,
+          109,
+          110,
+          111
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S37",
+        "leaf": 198,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199,
+          200
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S38",
+        "leaf": 205,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          195,
+          196,
+          204,
+          205,
+          206,
+          207
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S39",
+        "leaf": 229,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          226,
+          227,
+          228,
+          229,
+          230,
+          231
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S40",
+        "leaf": 236,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          226,
+          227,
+          235,
+          236,
+          237,
+          238
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S41",
+        "leaf": 74,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          68,
+          69,
+          70,
+          74,
+          75,
+          76
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S42",
+        "leaf": 81,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          68,
+          69,
+          77,
+          81,
+          82,
+          83
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S43",
+        "leaf": 105,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          99,
+          100,
+          101,
+          105,
+          106,
+          107
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S44",
+        "leaf": 112,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          99,
+          100,
+          108,
+          112,
+          113,
+          114
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S45",
+        "leaf": 201,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          195,
+          196,
+          197,
+          201,
+          202,
+          203
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S46",
+        "leaf": 208,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          195,
+          196,
+          204,
+          208,
+          209,
+          210
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S47",
+        "leaf": 232,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          226,
+          227,
+          228,
+          232,
+          233,
+          234
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S48",
+        "leaf": 239,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          226,
+          227,
+          235,
+          239,
+          240,
+          241
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S49",
+        "leaf": 86,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          68,
+          84,
+          85,
+          86,
+          87,
+          88
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S50",
+        "leaf": 93,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          68,
+          84,
+          92,
+          93,
+          94,
+          95
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S51",
+        "leaf": 117,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          99,
+          115,
+          116,
+          117,
+          118,
+          119
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S52",
+        "leaf": 124,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          99,
+          115,
+          123,
+          124,
+          125,
+          126
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S53",
+        "leaf": 213,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          195,
+          211,
+          212,
+          213,
+          214,
+          215
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S54",
+        "leaf": 220,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          195,
+          211,
+          219,
+          220,
+          221,
+          222
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S55",
+        "leaf": 244,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          226,
+          242,
+          243,
+          244,
+          245,
+          246
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S56",
+        "leaf": 251,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          226,
+          242,
+          250,
+          251,
+          252,
+          253
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S57",
+        "leaf": 89,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          68,
+          84,
+          85,
+          89,
+          90,
+          91
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S58",
+        "leaf": 96,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          68,
+          84,
+          92,
+          96,
+          97,
+          98
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S59",
+        "leaf": 120,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          99,
+          115,
+          116,
+          120,
+          121,
+          122
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S60",
+        "leaf": 127,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          67,
+          99,
+          115,
+          123,
+          127,
+          128,
+          129
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S61",
+        "leaf": 216,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          195,
+          211,
+          212,
+          216,
+          217,
+          218
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S62",
+        "leaf": 223,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          195,
+          211,
+          219,
+          223,
+          224,
+          225
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S63",
+        "leaf": 247,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          226,
+          242,
+          243,
+          247,
+          248,
+          249
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      },
+      {
+        "id": "S64",
+        "leaf": 254,
+        "route": [
+          0,
+          1,
+          2,
+          130,
+          194,
+          226,
+          242,
+          250,
+          254,
+          255,
+          256
+        ],
+        "length": 8.75,
+        "arrival": 8.75,
+        "byStage": [
+          0,
+          5,
+          2.5,
+          1.25,
+          0
+        ]
+      }
+    ],
+    "min": 8.75,
+    "max": 8.75,
+    "skew": 0,
+    "regions": [
+      {
+        "id": 2,
+        "stage": 0,
+        "remaining": 3,
+        "parent": null,
+        "box": [
+          0,
+          0,
+          12,
+          8
+        ],
+        "children": [
+          4,
+          67,
+          131,
+          194
+        ]
+      },
+      {
+        "id": 4,
+        "stage": 1,
+        "remaining": 2,
+        "parent": 2,
+        "box": [
+          0,
+          0,
+          6,
+          4
+        ],
+        "children": [
+          6,
+          21,
+          37,
+          52
+        ]
+      },
+      {
+        "id": 6,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 4,
+        "box": [
+          0,
+          0,
+          3,
+          2
+        ],
+        "children": [
+          8,
+          11,
+          15,
+          18
+        ]
+      },
+      {
+        "id": 8,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 6,
+        "box": [
+          0,
+          0,
+          1.5,
+          1
+        ],
+        "children": []
+      },
+      {
+        "id": 11,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 6,
+        "box": [
+          0,
+          1,
+          1.5,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 15,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 6,
+        "box": [
+          1.5,
+          0,
+          3,
+          1
+        ],
+        "children": []
+      },
+      {
+        "id": 18,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 6,
+        "box": [
+          1.5,
+          1,
+          3,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 21,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 4,
+        "box": [
+          0,
+          2,
+          3,
+          4
+        ],
+        "children": [
+          23,
+          26,
+          30,
+          33
+        ]
+      },
+      {
+        "id": 23,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 21,
+        "box": [
+          0,
+          2,
+          1.5,
+          3
+        ],
+        "children": []
+      },
+      {
+        "id": 26,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 21,
+        "box": [
+          0,
+          3,
+          1.5,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 30,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 21,
+        "box": [
+          1.5,
+          2,
+          3,
+          3
+        ],
+        "children": []
+      },
+      {
+        "id": 33,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 21,
+        "box": [
+          1.5,
+          3,
+          3,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 37,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 4,
+        "box": [
+          3,
+          0,
+          6,
+          2
+        ],
+        "children": [
+          39,
+          42,
+          46,
+          49
+        ]
+      },
+      {
+        "id": 39,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 37,
+        "box": [
+          3,
+          0,
+          4.5,
+          1
+        ],
+        "children": []
+      },
+      {
+        "id": 42,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 37,
+        "box": [
+          3,
+          1,
+          4.5,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 46,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 37,
+        "box": [
+          4.5,
+          0,
+          6,
+          1
+        ],
+        "children": []
+      },
+      {
+        "id": 49,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 37,
+        "box": [
+          4.5,
+          1,
+          6,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 52,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 4,
+        "box": [
+          3,
+          2,
+          6,
+          4
+        ],
+        "children": [
+          54,
+          57,
+          61,
+          64
+        ]
+      },
+      {
+        "id": 54,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 52,
+        "box": [
+          3,
+          2,
+          4.5,
+          3
+        ],
+        "children": []
+      },
+      {
+        "id": 57,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 52,
+        "box": [
+          3,
+          3,
+          4.5,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 61,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 52,
+        "box": [
+          4.5,
+          2,
+          6,
+          3
+        ],
+        "children": []
+      },
+      {
+        "id": 64,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 52,
+        "box": [
+          4.5,
+          3,
+          6,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 67,
+        "stage": 1,
+        "remaining": 2,
+        "parent": 2,
+        "box": [
+          0,
+          4,
+          6,
+          8
+        ],
+        "children": [
+          69,
+          84,
+          100,
+          115
+        ]
+      },
+      {
+        "id": 69,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 67,
+        "box": [
+          0,
+          4,
+          3,
+          6
+        ],
+        "children": [
+          71,
+          74,
+          78,
+          81
+        ]
+      },
+      {
+        "id": 71,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 69,
+        "box": [
+          0,
+          4,
+          1.5,
+          5
+        ],
+        "children": []
+      },
+      {
+        "id": 74,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 69,
+        "box": [
+          0,
+          5,
+          1.5,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 78,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 69,
+        "box": [
+          1.5,
+          4,
+          3,
+          5
+        ],
+        "children": []
+      },
+      {
+        "id": 81,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 69,
+        "box": [
+          1.5,
+          5,
+          3,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 84,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 67,
+        "box": [
+          0,
+          6,
+          3,
+          8
+        ],
+        "children": [
+          86,
+          89,
+          93,
+          96
+        ]
+      },
+      {
+        "id": 86,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 84,
+        "box": [
+          0,
+          6,
+          1.5,
+          7
+        ],
+        "children": []
+      },
+      {
+        "id": 89,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 84,
+        "box": [
+          0,
+          7,
+          1.5,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 93,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 84,
+        "box": [
+          1.5,
+          6,
+          3,
+          7
+        ],
+        "children": []
+      },
+      {
+        "id": 96,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 84,
+        "box": [
+          1.5,
+          7,
+          3,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 100,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 67,
+        "box": [
+          3,
+          4,
+          6,
+          6
+        ],
+        "children": [
+          102,
+          105,
+          109,
+          112
+        ]
+      },
+      {
+        "id": 102,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 100,
+        "box": [
+          3,
+          4,
+          4.5,
+          5
+        ],
+        "children": []
+      },
+      {
+        "id": 105,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 100,
+        "box": [
+          3,
+          5,
+          4.5,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 109,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 100,
+        "box": [
+          4.5,
+          4,
+          6,
+          5
+        ],
+        "children": []
+      },
+      {
+        "id": 112,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 100,
+        "box": [
+          4.5,
+          5,
+          6,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 115,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 67,
+        "box": [
+          3,
+          6,
+          6,
+          8
+        ],
+        "children": [
+          117,
+          120,
+          124,
+          127
+        ]
+      },
+      {
+        "id": 117,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 115,
+        "box": [
+          3,
+          6,
+          4.5,
+          7
+        ],
+        "children": []
+      },
+      {
+        "id": 120,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 115,
+        "box": [
+          3,
+          7,
+          4.5,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 124,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 115,
+        "box": [
+          4.5,
+          6,
+          6,
+          7
+        ],
+        "children": []
+      },
+      {
+        "id": 127,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 115,
+        "box": [
+          4.5,
+          7,
+          6,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 131,
+        "stage": 1,
+        "remaining": 2,
+        "parent": 2,
+        "box": [
+          6,
+          0,
+          12,
+          4
+        ],
+        "children": [
+          133,
+          148,
+          164,
+          179
+        ]
+      },
+      {
+        "id": 133,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 131,
+        "box": [
+          6,
+          0,
+          9,
+          2
+        ],
+        "children": [
+          135,
+          138,
+          142,
+          145
+        ]
+      },
+      {
+        "id": 135,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 133,
+        "box": [
+          6,
+          0,
+          7.5,
+          1
+        ],
+        "children": []
+      },
+      {
+        "id": 138,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 133,
+        "box": [
+          6,
+          1,
+          7.5,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 142,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 133,
+        "box": [
+          7.5,
+          0,
+          9,
+          1
+        ],
+        "children": []
+      },
+      {
+        "id": 145,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 133,
+        "box": [
+          7.5,
+          1,
+          9,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 148,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 131,
+        "box": [
+          6,
+          2,
+          9,
+          4
+        ],
+        "children": [
+          150,
+          153,
+          157,
+          160
+        ]
+      },
+      {
+        "id": 150,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 148,
+        "box": [
+          6,
+          2,
+          7.5,
+          3
+        ],
+        "children": []
+      },
+      {
+        "id": 153,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 148,
+        "box": [
+          6,
+          3,
+          7.5,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 157,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 148,
+        "box": [
+          7.5,
+          2,
+          9,
+          3
+        ],
+        "children": []
+      },
+      {
+        "id": 160,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 148,
+        "box": [
+          7.5,
+          3,
+          9,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 164,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 131,
+        "box": [
+          9,
+          0,
+          12,
+          2
+        ],
+        "children": [
+          166,
+          169,
+          173,
+          176
+        ]
+      },
+      {
+        "id": 166,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 164,
+        "box": [
+          9,
+          0,
+          10.5,
+          1
+        ],
+        "children": []
+      },
+      {
+        "id": 169,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 164,
+        "box": [
+          9,
+          1,
+          10.5,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 173,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 164,
+        "box": [
+          10.5,
+          0,
+          12,
+          1
+        ],
+        "children": []
+      },
+      {
+        "id": 176,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 164,
+        "box": [
+          10.5,
+          1,
+          12,
+          2
+        ],
+        "children": []
+      },
+      {
+        "id": 179,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 131,
+        "box": [
+          9,
+          2,
+          12,
+          4
+        ],
+        "children": [
+          181,
+          184,
+          188,
+          191
+        ]
+      },
+      {
+        "id": 181,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 179,
+        "box": [
+          9,
+          2,
+          10.5,
+          3
+        ],
+        "children": []
+      },
+      {
+        "id": 184,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 179,
+        "box": [
+          9,
+          3,
+          10.5,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 188,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 179,
+        "box": [
+          10.5,
+          2,
+          12,
+          3
+        ],
+        "children": []
+      },
+      {
+        "id": 191,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 179,
+        "box": [
+          10.5,
+          3,
+          12,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 194,
+        "stage": 1,
+        "remaining": 2,
+        "parent": 2,
+        "box": [
+          6,
+          4,
+          12,
+          8
+        ],
+        "children": [
+          196,
+          211,
+          227,
+          242
+        ]
+      },
+      {
+        "id": 196,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 194,
+        "box": [
+          6,
+          4,
+          9,
+          6
+        ],
+        "children": [
+          198,
+          201,
+          205,
+          208
+        ]
+      },
+      {
+        "id": 198,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 196,
+        "box": [
+          6,
+          4,
+          7.5,
+          5
+        ],
+        "children": []
+      },
+      {
+        "id": 201,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 196,
+        "box": [
+          6,
+          5,
+          7.5,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 205,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 196,
+        "box": [
+          7.5,
+          4,
+          9,
+          5
+        ],
+        "children": []
+      },
+      {
+        "id": 208,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 196,
+        "box": [
+          7.5,
+          5,
+          9,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 211,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 194,
+        "box": [
+          6,
+          6,
+          9,
+          8
+        ],
+        "children": [
+          213,
+          216,
+          220,
+          223
+        ]
+      },
+      {
+        "id": 213,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 211,
+        "box": [
+          6,
+          6,
+          7.5,
+          7
+        ],
+        "children": []
+      },
+      {
+        "id": 216,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 211,
+        "box": [
+          6,
+          7,
+          7.5,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 220,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 211,
+        "box": [
+          7.5,
+          6,
+          9,
+          7
+        ],
+        "children": []
+      },
+      {
+        "id": 223,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 211,
+        "box": [
+          7.5,
+          7,
+          9,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 227,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 194,
+        "box": [
+          9,
+          4,
+          12,
+          6
+        ],
+        "children": [
+          229,
+          232,
+          236,
+          239
+        ]
+      },
+      {
+        "id": 229,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 227,
+        "box": [
+          9,
+          4,
+          10.5,
+          5
+        ],
+        "children": []
+      },
+      {
+        "id": 232,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 227,
+        "box": [
+          9,
+          5,
+          10.5,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 236,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 227,
+        "box": [
+          10.5,
+          4,
+          12,
+          5
+        ],
+        "children": []
+      },
+      {
+        "id": 239,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 227,
+        "box": [
+          10.5,
+          5,
+          12,
+          6
+        ],
+        "children": []
+      },
+      {
+        "id": 242,
+        "stage": 2,
+        "remaining": 1,
+        "parent": 194,
+        "box": [
+          9,
+          6,
+          12,
+          8
+        ],
+        "children": [
+          244,
+          247,
+          251,
+          254
+        ]
+      },
+      {
+        "id": 244,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 242,
+        "box": [
+          9,
+          6,
+          10.5,
+          7
+        ],
+        "children": []
+      },
+      {
+        "id": 247,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 242,
+        "box": [
+          9,
+          7,
+          10.5,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 251,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 242,
+        "box": [
+          10.5,
+          6,
+          12,
+          7
+        ],
+        "children": []
+      },
+      {
+        "id": 254,
+        "stage": 3,
+        "remaining": 0,
+        "parent": 242,
+        "box": [
+          10.5,
+          7,
+          12,
+          8
+        ],
+        "children": []
+      }
+    ],
+    "h": {
+      "bins": [
+        {
+          "time": 8.75,
+          "count": 64
+        }
+      ],
+      "min": 8.75,
+      "max": 8.75,
+      "skew": 0,
+      "budget": 560,
+      "meanLength": 8.75
+    },
+    "direct": [
+      {
+        "id": "S01",
+        "length": 8.75,
+        "arrival": 8.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            0.75,
+            4
+          ],
+          [
+            0.75,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "S02",
+        "length": 7.25,
+        "arrival": 7.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            2.25,
+            4
+          ],
+          [
+            2.25,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "S03",
+        "length": 5.75,
+        "arrival": 5.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3.75,
+            4
+          ],
+          [
+            3.75,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "S04",
+        "length": 4.25,
+        "arrival": 4.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            5.25,
+            4
+          ],
+          [
+            5.25,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "S05",
+        "length": 4.25,
+        "arrival": 4.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            6.75,
+            4
+          ],
+          [
+            6.75,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "S06",
+        "length": 5.75,
+        "arrival": 5.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            8.25,
+            4
+          ],
+          [
+            8.25,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "S07",
+        "length": 7.25,
+        "arrival": 7.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            9.75,
+            4
+          ],
+          [
+            9.75,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "S08",
+        "length": 8.75,
+        "arrival": 8.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            11.25,
+            4
+          ],
+          [
+            11.25,
+            0.5
+          ]
+        ]
+      },
+      {
+        "id": "S09",
+        "length": 7.75,
+        "arrival": 7.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            0.75,
+            4
+          ],
+          [
+            0.75,
+            1.5
+          ]
+        ]
+      },
+      {
+        "id": "S10",
+        "length": 6.25,
+        "arrival": 6.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            2.25,
+            4
+          ],
+          [
+            2.25,
+            1.5
+          ]
+        ]
+      },
+      {
+        "id": "S11",
+        "length": 4.75,
+        "arrival": 4.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3.75,
+            4
+          ],
+          [
+            3.75,
+            1.5
+          ]
+        ]
+      },
+      {
+        "id": "S12",
+        "length": 3.25,
+        "arrival": 3.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            5.25,
+            4
+          ],
+          [
+            5.25,
+            1.5
+          ]
+        ]
+      },
+      {
+        "id": "S13",
+        "length": 3.25,
+        "arrival": 3.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            6.75,
+            4
+          ],
+          [
+            6.75,
+            1.5
+          ]
+        ]
+      },
+      {
+        "id": "S14",
+        "length": 4.75,
+        "arrival": 4.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            8.25,
+            4
+          ],
+          [
+            8.25,
+            1.5
+          ]
+        ]
+      },
+      {
+        "id": "S15",
+        "length": 6.25,
+        "arrival": 6.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            9.75,
+            4
+          ],
+          [
+            9.75,
+            1.5
+          ]
+        ]
+      },
+      {
+        "id": "S16",
+        "length": 7.75,
+        "arrival": 7.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            11.25,
+            4
+          ],
+          [
+            11.25,
+            1.5
+          ]
+        ]
+      },
+      {
+        "id": "S17",
+        "length": 6.75,
+        "arrival": 6.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            0.75,
+            4
+          ],
+          [
+            0.75,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "S18",
+        "length": 5.25,
+        "arrival": 5.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            2.25,
+            4
+          ],
+          [
+            2.25,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "S19",
+        "length": 3.75,
+        "arrival": 3.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3.75,
+            4
+          ],
+          [
+            3.75,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "S20",
+        "length": 2.25,
+        "arrival": 2.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            5.25,
+            4
+          ],
+          [
+            5.25,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "S21",
+        "length": 2.25,
+        "arrival": 2.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            6.75,
+            4
+          ],
+          [
+            6.75,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "S22",
+        "length": 3.75,
+        "arrival": 3.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            8.25,
+            4
+          ],
+          [
+            8.25,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "S23",
+        "length": 5.25,
+        "arrival": 5.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            9.75,
+            4
+          ],
+          [
+            9.75,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "S24",
+        "length": 6.75,
+        "arrival": 6.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            11.25,
+            4
+          ],
+          [
+            11.25,
+            2.5
+          ]
+        ]
+      },
+      {
+        "id": "S25",
+        "length": 5.75,
+        "arrival": 5.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            0.75,
+            4
+          ],
+          [
+            0.75,
+            3.5
+          ]
+        ]
+      },
+      {
+        "id": "S26",
+        "length": 4.25,
+        "arrival": 4.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            2.25,
+            4
+          ],
+          [
+            2.25,
+            3.5
+          ]
+        ]
+      },
+      {
+        "id": "S27",
+        "length": 2.75,
+        "arrival": 2.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3.75,
+            4
+          ],
+          [
+            3.75,
+            3.5
+          ]
+        ]
+      },
+      {
+        "id": "S28",
+        "length": 1.25,
+        "arrival": 1.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            5.25,
+            4
+          ],
+          [
+            5.25,
+            3.5
+          ]
+        ]
+      },
+      {
+        "id": "S29",
+        "length": 1.25,
+        "arrival": 1.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            6.75,
+            4
+          ],
+          [
+            6.75,
+            3.5
+          ]
+        ]
+      },
+      {
+        "id": "S30",
+        "length": 2.75,
+        "arrival": 2.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            8.25,
+            4
+          ],
+          [
+            8.25,
+            3.5
+          ]
+        ]
+      },
+      {
+        "id": "S31",
+        "length": 4.25,
+        "arrival": 4.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            9.75,
+            4
+          ],
+          [
+            9.75,
+            3.5
+          ]
+        ]
+      },
+      {
+        "id": "S32",
+        "length": 5.75,
+        "arrival": 5.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            11.25,
+            4
+          ],
+          [
+            11.25,
+            3.5
+          ]
+        ]
+      },
+      {
+        "id": "S33",
+        "length": 5.75,
+        "arrival": 5.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            0.75,
+            4
+          ],
+          [
+            0.75,
+            4.5
+          ]
+        ]
+      },
+      {
+        "id": "S34",
+        "length": 4.25,
+        "arrival": 4.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            2.25,
+            4
+          ],
+          [
+            2.25,
+            4.5
+          ]
+        ]
+      },
+      {
+        "id": "S35",
+        "length": 2.75,
+        "arrival": 2.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3.75,
+            4
+          ],
+          [
+            3.75,
+            4.5
+          ]
+        ]
+      },
+      {
+        "id": "S36",
+        "length": 1.25,
+        "arrival": 1.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            5.25,
+            4
+          ],
+          [
+            5.25,
+            4.5
+          ]
+        ]
+      },
+      {
+        "id": "S37",
+        "length": 1.25,
+        "arrival": 1.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            6.75,
+            4
+          ],
+          [
+            6.75,
+            4.5
+          ]
+        ]
+      },
+      {
+        "id": "S38",
+        "length": 2.75,
+        "arrival": 2.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            8.25,
+            4
+          ],
+          [
+            8.25,
+            4.5
+          ]
+        ]
+      },
+      {
+        "id": "S39",
+        "length": 4.25,
+        "arrival": 4.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            9.75,
+            4
+          ],
+          [
+            9.75,
+            4.5
+          ]
+        ]
+      },
+      {
+        "id": "S40",
+        "length": 5.75,
+        "arrival": 5.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            11.25,
+            4
+          ],
+          [
+            11.25,
+            4.5
+          ]
+        ]
+      },
+      {
+        "id": "S41",
+        "length": 6.75,
+        "arrival": 6.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            0.75,
+            4
+          ],
+          [
+            0.75,
+            5.5
+          ]
+        ]
+      },
+      {
+        "id": "S42",
+        "length": 5.25,
+        "arrival": 5.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            2.25,
+            4
+          ],
+          [
+            2.25,
+            5.5
+          ]
+        ]
+      },
+      {
+        "id": "S43",
+        "length": 3.75,
+        "arrival": 3.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3.75,
+            4
+          ],
+          [
+            3.75,
+            5.5
+          ]
+        ]
+      },
+      {
+        "id": "S44",
+        "length": 2.25,
+        "arrival": 2.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            5.25,
+            4
+          ],
+          [
+            5.25,
+            5.5
+          ]
+        ]
+      },
+      {
+        "id": "S45",
+        "length": 2.25,
+        "arrival": 2.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            6.75,
+            4
+          ],
+          [
+            6.75,
+            5.5
+          ]
+        ]
+      },
+      {
+        "id": "S46",
+        "length": 3.75,
+        "arrival": 3.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            8.25,
+            4
+          ],
+          [
+            8.25,
+            5.5
+          ]
+        ]
+      },
+      {
+        "id": "S47",
+        "length": 5.25,
+        "arrival": 5.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            9.75,
+            4
+          ],
+          [
+            9.75,
+            5.5
+          ]
+        ]
+      },
+      {
+        "id": "S48",
+        "length": 6.75,
+        "arrival": 6.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            11.25,
+            4
+          ],
+          [
+            11.25,
+            5.5
+          ]
+        ]
+      },
+      {
+        "id": "S49",
+        "length": 7.75,
+        "arrival": 7.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            0.75,
+            4
+          ],
+          [
+            0.75,
+            6.5
+          ]
+        ]
+      },
+      {
+        "id": "S50",
+        "length": 6.25,
+        "arrival": 6.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            2.25,
+            4
+          ],
+          [
+            2.25,
+            6.5
+          ]
+        ]
+      },
+      {
+        "id": "S51",
+        "length": 4.75,
+        "arrival": 4.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3.75,
+            4
+          ],
+          [
+            3.75,
+            6.5
+          ]
+        ]
+      },
+      {
+        "id": "S52",
+        "length": 3.25,
+        "arrival": 3.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            5.25,
+            4
+          ],
+          [
+            5.25,
+            6.5
+          ]
+        ]
+      },
+      {
+        "id": "S53",
+        "length": 3.25,
+        "arrival": 3.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            6.75,
+            4
+          ],
+          [
+            6.75,
+            6.5
+          ]
+        ]
+      },
+      {
+        "id": "S54",
+        "length": 4.75,
+        "arrival": 4.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            8.25,
+            4
+          ],
+          [
+            8.25,
+            6.5
+          ]
+        ]
+      },
+      {
+        "id": "S55",
+        "length": 6.25,
+        "arrival": 6.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            9.75,
+            4
+          ],
+          [
+            9.75,
+            6.5
+          ]
+        ]
+      },
+      {
+        "id": "S56",
+        "length": 7.75,
+        "arrival": 7.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            11.25,
+            4
+          ],
+          [
+            11.25,
+            6.5
+          ]
+        ]
+      },
+      {
+        "id": "S57",
+        "length": 8.75,
+        "arrival": 8.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            0.75,
+            4
+          ],
+          [
+            0.75,
+            7.5
+          ]
+        ]
+      },
+      {
+        "id": "S58",
+        "length": 7.25,
+        "arrival": 7.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            2.25,
+            4
+          ],
+          [
+            2.25,
+            7.5
+          ]
+        ]
+      },
+      {
+        "id": "S59",
+        "length": 5.75,
+        "arrival": 5.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            3.75,
+            4
+          ],
+          [
+            3.75,
+            7.5
+          ]
+        ]
+      },
+      {
+        "id": "S60",
+        "length": 4.25,
+        "arrival": 4.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            5.25,
+            4
+          ],
+          [
+            5.25,
+            7.5
+          ]
+        ]
+      },
+      {
+        "id": "S61",
+        "length": 4.25,
+        "arrival": 4.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            6.75,
+            4
+          ],
+          [
+            6.75,
+            7.5
+          ]
+        ]
+      },
+      {
+        "id": "S62",
+        "length": 5.75,
+        "arrival": 5.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            8.25,
+            4
+          ],
+          [
+            8.25,
+            7.5
+          ]
+        ]
+      },
+      {
+        "id": "S63",
+        "length": 7.25,
+        "arrival": 7.25,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            9.75,
+            4
+          ],
+          [
+            9.75,
+            7.5
+          ]
+        ]
+      },
+      {
+        "id": "S64",
+        "length": 8.75,
+        "arrival": 8.75,
+        "points": [
+          [
+            6,
+            4
+          ],
+          [
+            11.25,
+            4
+          ],
+          [
+            11.25,
+            7.5
+          ]
+        ]
+      }
+    ],
+    "directStats": {
+      "bins": [
+        {
+          "time": 1.25,
+          "count": 4
+        },
+        {
+          "time": 2.25,
+          "count": 4
+        },
+        {
+          "time": 2.75,
+          "count": 4
+        },
+        {
+          "time": 3.25,
+          "count": 4
+        },
+        {
+          "time": 3.75,
+          "count": 4
+        },
+        {
+          "time": 4.25,
+          "count": 8
+        },
+        {
+          "time": 4.75,
+          "count": 4
+        },
+        {
+          "time": 5.25,
+          "count": 4
+        },
+        {
+          "time": 5.75,
+          "count": 8
+        },
+        {
+          "time": 6.25,
+          "count": 4
+        },
+        {
+          "time": 6.75,
+          "count": 4
+        },
+        {
+          "time": 7.25,
+          "count": 4
+        },
+        {
+          "time": 7.75,
+          "count": 4
+        },
+        {
+          "time": 8.75,
+          "count": 4
+        }
+      ],
+      "min": 1.25,
+      "max": 8.75,
+      "skew": 7.5,
+      "budget": 320,
+      "meanLength": 5
+    }
+  },
+  "scale": {
+    "input": {
+      "box": [
+        0,
+        0,
+        12,
+        8
+      ],
+      "depth": 1,
+      "delay": 0.25,
+      "source": [
+        4,
+        4
+      ],
+      "sinks": [
+        {
+          "id": "A",
+          "x": 3,
+          "y": 2
+        },
+        {
+          "id": "B",
+          "x": 9,
+          "y": 2
+        },
+        {
+          "id": "C",
+          "x": 3,
+          "y": 6
+        },
+        {
+          "id": "D",
+          "x": 10,
+          "y": 7
+        }
+      ]
+    },
+    "nodes": [
+      {
+        "id": 0,
+        "parent": null,
+        "x": 4,
+        "y": 4,
+        "kind": "clock"
+      },
+      {
+        "id": 1,
+        "parent": 0,
+        "x": 6,
+        "y": 4,
+        "kind": "bend"
+      },
+      {
+        "id": 2,
+        "parent": 1,
+        "x": 6,
+        "y": 4,
+        "kind": "root"
+      },
+      {
+        "id": 3,
+        "parent": 2,
+        "x": 3,
+        "y": 4,
+        "kind": "fork"
+      },
+      {
+        "id": 4,
+        "parent": 3,
+        "x": 3,
+        "y": 2,
+        "kind": "leaf"
+      },
+      {
+        "id": 5,
+        "parent": 4,
+        "x": 3,
+        "y": 2,
+        "kind": "bend"
+      },
+      {
+        "id": 6,
+        "parent": 5,
+        "x": 3,
+        "y": 2,
+        "kind": "sink"
+      },
+      {
+        "id": 7,
+        "parent": 3,
+        "x": 3,
+        "y": 6,
+        "kind": "leaf"
+      },
+      {
+        "id": 8,
+        "parent": 7,
+        "x": 3,
+        "y": 6,
+        "kind": "bend"
+      },
+      {
+        "id": 9,
+        "parent": 8,
+        "x": 3,
+        "y": 6,
+        "kind": "sink"
+      },
+      {
+        "id": 10,
+        "parent": 2,
+        "x": 9,
+        "y": 4,
+        "kind": "fork"
+      },
+      {
+        "id": 11,
+        "parent": 10,
+        "x": 9,
+        "y": 2,
+        "kind": "leaf"
+      },
+      {
+        "id": 12,
+        "parent": 11,
+        "x": 9,
+        "y": 2,
+        "kind": "bend"
+      },
+      {
+        "id": 13,
+        "parent": 12,
+        "x": 9,
+        "y": 2,
+        "kind": "sink"
+      },
+      {
+        "id": 14,
+        "parent": 10,
+        "x": 9,
+        "y": 6,
+        "kind": "leaf"
+      },
+      {
+        "id": 15,
+        "parent": 14,
+        "x": 10,
+        "y": 6,
+        "kind": "bend"
+      },
+      {
+        "id": 16,
+        "parent": 15,
+        "x": 10,
+        "y": 7,
+        "kind": "sink"
+      }
+    ],
+    "edges": [
+      {
+        "from": 0,
+        "to": 1,
+        "length": 2,
+        "stage": 0
+      },
+      {
+        "from": 1,
+        "to": 2,
+        "length": 0,
+        "stage": 0
+      },
+      {
+        "from": 2,
+        "to": 3,
+        "length": 3,
+        "stage": 1
+      },
+      {
+        "from": 3,
+        "to": 4,
+        "length": 2,
+        "stage": 1
+      },
+      {
+        "from": 4,
+        "to": 5,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 5,
+        "to": 6,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 3,
+        "to": 7,
+        "length": 2,
+        "stage": 1
+      },
+      {
+        "from": 7,
+        "to": 8,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 8,
+        "to": 9,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 2,
+        "to": 10,
+        "length": 3,
+        "stage": 1
+      },
+      {
+        "from": 10,
+        "to": 11,
+        "length": 2,
+        "stage": 1
+      },
+      {
+        "from": 11,
+        "to": 12,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 12,
+        "to": 13,
+        "length": 0,
+        "stage": 2
+      },
+      {
+        "from": 10,
+        "to": 14,
+        "length": 2,
+        "stage": 1
+      },
+      {
+        "from": 14,
+        "to": 15,
+        "length": 1,
+        "stage": 2
+      },
+      {
+        "from": 15,
+        "to": 16,
+        "length": 1,
+        "stage": 2
+      }
+    ],
+    "leaves": [
+      4,
+      7,
+      11,
+      14
+    ],
+    "paths": [
+      {
+        "id": "A",
+        "leaf": 4,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "length": 7,
+        "arrival": 1.75,
+        "byStage": [
+          2,
+          5,
+          0
+        ]
+      },
+      {
+        "id": "B",
+        "leaf": 11,
+        "route": [
+          0,
+          1,
+          2,
+          10,
+          11,
+          12,
+          13
+        ],
+        "length": 7,
+        "arrival": 1.75,
+        "byStage": [
+          2,
+          5,
+          0
+        ]
+      },
+      {
+        "id": "C",
+        "leaf": 7,
+        "route": [
+          0,
+          1,
+          2,
+          3,
+          7,
+          8,
+          9
+        ],
+        "length": 7,
+        "arrival": 1.75,
+        "byStage": [
+          2,
+          5,
+          0
+        ]
+      },
+      {
+        "id": "D",
+        "leaf": 14,
+        "route": [
+          0,
+          1,
+          2,
+          10,
+          14,
+          15,
+          16
+        ],
+        "length": 9,
+        "arrival": 2.25,
+        "byStage": [
+          2,
+          5,
+          2
+        ]
+      }
+    ],
+    "min": 1.75,
+    "max": 2.25,
+    "skew": 0.5,
+    "regions": [
+      {
+        "id": 2,
+        "stage": 0,
+        "remaining": 1,
+        "parent": null,
+        "box": [
+          0,
+          0,
+          12,
+          8
+        ],
+        "children": [
+          4,
+          7,
+          11,
+          14
+        ]
+      },
+      {
+        "id": 4,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          0,
+          6,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 7,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          0,
+          4,
+          6,
+          8
+        ],
+        "children": []
+      },
+      {
+        "id": 11,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          6,
+          0,
+          12,
+          4
+        ],
+        "children": []
+      },
+      {
+        "id": 14,
+        "stage": 1,
+        "remaining": 0,
+        "parent": 2,
+        "box": [
+          6,
+          4,
+          12,
+          8
+        ],
+        "children": []
+      }
+    ],
+    "h": {
+      "bins": [
+        {
+          "time": 1.75,
+          "count": 3
+        },
+        {
+          "time": 2.25,
+          "count": 1
+        }
+      ],
+      "min": 1.75,
+      "max": 2.25,
+      "skew": 0.5,
+      "budget": 30,
+      "meanLength": 7.5
+    },
+    "direct": [
+      {
+        "id": "A",
+        "length": 3,
+        "arrival": 0.75,
+        "points": [
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "B",
+        "length": 7,
+        "arrival": 1.75,
+        "points": [
+          [
+            4,
+            4
+          ],
+          [
+            9,
+            4
+          ],
+          [
+            9,
+            2
+          ]
+        ]
+      },
+      {
+        "id": "C",
+        "length": 3,
+        "arrival": 0.75,
+        "points": [
+          [
+            4,
+            4
+          ],
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            6
+          ]
+        ]
+      },
+      {
+        "id": "D",
+        "length": 9,
+        "arrival": 2.25,
+        "points": [
+          [
+            4,
+            4
+          ],
+          [
+            10,
+            4
+          ],
+          [
+            10,
+            7
+          ]
+        ]
+      }
+    ],
+    "directStats": {
+      "bins": [
+        {
+          "time": 0.75,
+          "count": 2
+        },
+        {
+          "time": 1.75,
+          "count": 1
+        },
+        {
+          "time": 2.25,
+          "count": 1
+        }
+      ],
+      "min": 0.75,
+      "max": 2.25,
+      "skew": 1.5,
+      "budget": 22,
+      "meanLength": 5.5
+    }
   }
 }

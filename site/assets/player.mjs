@@ -11,11 +11,28 @@ export async function initLessonPlayer(root=document){
  const tr=(zh,en)=>root.documentElement.lang.startsWith('en')?en:zh;
  let versions,active='zh',request=0,pending=null,captionChoice='bilingual';
  const captionSelect=$('#caption-mode');
+ const inline=root.createElement('div');inline.id='inline-captions';inline.className='inline-captions';inline.hidden=true;
+ inline.setAttribute('aria-live','off');video.after(inline);
+ const narrow=matchMedia('(max-width:620px)');
+ const full=()=>!!root.fullscreenElement||!!video.webkitDisplayingFullscreen;
+ function updateInline(){
+  const below=narrow.matches&&!full()&&captionChoice!=='off';
+  inline.textContent=below?[...(track.track.activeCues||[])].map(c=>c.text).join('\n'):'';
+  inline.hidden=!below||!inline.textContent;
+  inline.setAttribute('aria-label',tr('当前视频字幕','Current video captions'));
+ }
+ function presentCaptions(){
+  track.track.mode=captionChoice==='off'?'disabled':narrow.matches&&!full()?'hidden':'showing';updateInline();
+ }
+ track.track.addEventListener('cuechange',updateInline);video.addEventListener('timeupdate',updateInline);
+ narrow.addEventListener('change',presentCaptions);root.addEventListener('fullscreenchange',presentCaptions);
+ video.addEventListener('webkitbeginfullscreen',presentCaptions);video.addEventListener('webkitendfullscreen',presentCaptions);
+
  function captionSource(lang){return versions[lang].captionTracks[captionChoice==='off'?'bilingual':captionChoice];}
  function applyCaption(lang){
   track.src=captionSource(lang);track.srclang=captionChoice==='bilingual'?'mul':captionChoice==='en'?'en-US':'zh-CN';
   track.label=captionChoice==='bilingual'?'中英双语 / Chinese + English':captionChoice==='en'?'English captions':'中文字幕';
-  track.track.mode=captionChoice==='off'?'disabled':'showing';
+  presentCaptions();
  }
  const status=$('#video-language-status');select.disabled=true;
  $('#video-speed').onchange=e=>{video.playbackRate=Number(e.target.value);if(pending)pending.speed=video.playbackRate;};
@@ -33,7 +50,7 @@ export async function initLessonPlayer(root=document){
  function switchVoice(lang){
   if(!versions[lang])return;
   const token=++request,from=pending?.lang||active,time=pending?.time??video.currentTime;
-  const state={lang,time:mapPlaybackTime(time,versions[from].scenes,versions[lang].scenes),resume:pending?.resume??!video.paused,speed:pending?.speed??video.playbackRate,captionMode:pending?.captionMode??track.track?.mode??'showing'};
+  const state={lang,time:mapPlaybackTime(time,versions[from].scenes,versions[lang].scenes),resume:pending?.resume??!video.paused,speed:pending?.speed??video.playbackRate};
   pending=state;video.pause();resources(lang);status.textContent=tr('正在载入配音：','Loading voice: ')+versions[lang].label;$('#video-status').textContent='';
   for(const t of video.textTracks)t.mode='disabled';
   applyCaption(lang);
@@ -41,7 +58,7 @@ export async function initLessonPlayer(root=document){
   video.addEventListener('loadedmetadata',()=>{
    if(token!==request)return;
    active=lang;video.dataset.language=lang;video.currentTime=Math.min(state.time,Math.max(0,video.duration-.01));video.playbackRate=state.speed;
-   if(track.track)track.track.mode=state.captionMode;select.value=lang;status.textContent=tr('当前配音：','Current voice: ')+`${versions[lang].label} · ${versions[lang].voice}`;pending=null;
+   presentCaptions();select.value=lang;status.textContent=tr('当前配音：','Current voice: ')+`${versions[lang].label} · ${versions[lang].voice}`;pending=null;
    if(state.resume)video.play().catch(()=>{if(token!==request)return;$('#video-status').textContent=tr('语言已切换，点击播放器继续播放。','Voice changed. Press play to continue.');});
   },{once:true});
   video.src=versions[lang].video;video.load();
@@ -54,7 +71,7 @@ export async function initLessonPlayer(root=document){
   const r=await fetch('media/versions.json');if(!r.ok)throw Error('versions');versions=await r.json();
   initializeVoice(root.documentElement.lang.startsWith('en')?'en':'zh');select.disabled=false;
   select.onchange=e=>switchVoice(e.target.value);
-  if(captionSelect)captionSelect.onchange=e=>{captionChoice=e.target.value;applyCaption(pending?.lang||active);resources(pending?.lang||active);if(pending)pending.captionMode=captionChoice==='off'?'disabled':'showing';};
+  if(captionSelect)captionSelect.onchange=e=>{captionChoice=e.target.value;applyCaption(pending?.lang||active);resources(pending?.lang||active);};
   // Interface changes select the matching rendered film, including its pictures.
   // The voice picker can still override that choice independently afterwards.
   root.addEventListener('lessonlanguagechange',e=>{

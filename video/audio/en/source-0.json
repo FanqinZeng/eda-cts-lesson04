@@ -1,6 +1,6 @@
 {
-  "digest": "44da466b687c54f543607573ad06661b0a7a805d32ec4411cb09b0820857cc4b",
+  "digest": "2955413989199ca44467b44f95f45d0dddf500bcb466cc25346140835694e1ec",
   "voice": "en-US-JennyNeural",
-  "text": "Move the clock source two units left. Every sink now shares a lead into the root.",
+  "text": "Keep D displaced. Move the source to four, four. A shared lead of length two now connects it to the root.",
   "semantic_id": "source-0"
 }

@@ -1,6 +1,6 @@
 {
-  "digest": "1518654dae6e3983b9d20c7890be19d8201a9e58b302fce052b73c5735116a96",
+  "digest": "371cb6a251a4ddbcde8310a39d0bd9099aee2be1d7cdd223c519b669344bcdce",
   "voice": "en-US-JennyNeural",
-  "text": "Measure along the wires. The latest arrival minus the earliest arrival gives the skew.",
+  "text": "Take one time unit per unit of wire. When all four sinks arrive together, latest minus earliest is zero.",
   "semantic_id": "arrival-1"
 }

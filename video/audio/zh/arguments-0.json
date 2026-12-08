@@ -1,0 +1,6 @@
+{
+  "digest": "c063767fd06ec0fc3e5e52a7165a34d6a0869f1bd6b41b01336704e482a74335",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "传入左下角零、零，右上角十二、八的矩形。边框就是本次调用的范围。",
+  "semantic_id": "arguments-0"
+}

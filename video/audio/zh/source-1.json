@@ -1,6 +1,6 @@
 {
-  "digest": "48255247578836d11fc9de3ad9f375de61fc665449fa52cf22fb74930cd5b1ed",
+  "digest": "bc96fbdee41fc7465bb1d28dcbde1a61ab19524f80576805e3be59a4f3cb7b36",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "把额外时间加到每一行，最迟和最早时间同时增加。两者相减，偏斜保持为二。",
+  "text": "在每条路径开头加上公共引线。最早从五推迟到七，D 从七推迟到九。",
   "semantic_id": "source-1"
 }

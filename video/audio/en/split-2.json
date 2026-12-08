@@ -1,0 +1,6 @@
+{
+  "digest": "1734ab9e7eb1e0e43fb232c0d28139ec67fc71e7cc1500bffc9a419109dc0999",
+  "voice": "en-US-JennyNeural",
+  "text": "Count two horizontal edges and four vertical edges. One root-to-leaf trip uses just two of the six.",
+  "semantic_id": "split-2"
+}

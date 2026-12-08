@@ -1,6 +1,6 @@
 {
-  "digest": "c92de9d3d4339a7746640f7104cf0cee19a2cd4e078ff5ebf7dd8e0d9e01efda",
+  "digest": "ac893e011a17f2979722f5bbd839d4f8a1994753d0d7064cc5beed2f1be2c830",
   "voice": "en-US-JennyNeural",
-  "text": "Use each leaf as a new origin. Quadrant width and height halve, so each second-level segment halves too.",
+  "text": "Set depth to two. After the first H, pass the upper-right bounds, center and one less level into the next call.",
   "semantic_id": "recurse-0"
 }

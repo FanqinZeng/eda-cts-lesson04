@@ -1,6 +1,6 @@
 {
-  "digest": "960e1915e94b00c73d5ce9858b047ba3d1cdd79f7aedb59098dfc2db60e8439f",
+  "digest": "ee0793b6ee5c0fa63dc3180703f16e37e7b7d28d0a682f85d1029d1989dfdb77",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "这里仅按线长估算延迟。真实设计还要考虑负载、缓冲器和障碍。到实验台检查哪一条支路最后到达。",
+  "text": "端点不均匀时，先看尾段和空象限。多加一层会移动接入点，偏斜未必下降。",
   "semantic_id": "limits-1"
 }

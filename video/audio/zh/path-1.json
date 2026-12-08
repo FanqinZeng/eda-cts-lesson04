@@ -1,6 +1,6 @@
 {
-  "digest": "e40550116f9939d52e9644aa316eb3db20da4dfa9726b454373a2164b241414f",
+  "digest": "ba6934c714616607d0015352bfe7e17e37331bc62f5a16834d06c78006c250c2",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "逐段相加，三加二等于五。节点即使同坐标，也保留各自的连接身份。",
+  "text": "从 D 回溯，先走二到右分叉，再走三到中心。正向传播总长同样是五。",
   "semantic_id": "path-1"
 }

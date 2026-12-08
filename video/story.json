@@ -3,17 +3,43 @@
     "id": "arrival",
     "kind": "arrival",
     "title": {
-      "zh": "同一拍，何时到达？",
-      "en": "When does the clock arrive?"
+      "zh": "同一时钟边沿，几次到达？",
+      "en": "One clock edge, several arrivals"
     },
     "units": [
       {
-        "zh": "在十二乘八的芯片上，时钟从中心出发。四个端点在等候同一条时钟边沿。",
-        "en": "On a twelve by eight chip, four sinks wait for a clock edge launched at the center."
+        "zh": "从菱形的时钟源出发，沿着通往 D 的父边逐段量取路程。",
+        "en": "Follow the clock edge from the diamond to D. Measure each connected wire along its route."
       },
       {
-        "zh": "沿线量取距离。最迟与最早到达时间之差，就是本课计算的偏斜。",
-        "en": "Measure along the wires. The latest arrival minus the earliest arrival gives the skew."
+        "zh": "每单位线长取一单位时间。四个端点同时到达，最迟减最早就为零。",
+        "en": "Take one time unit per unit of wire. When all four sinks arrive together, latest minus earliest is zero."
+      },
+      {
+        "zh": "目标是控制这个时间差。先构造等距骨架，再改变接入线和芯片形状。",
+        "en": "Our target is that spread. Build an equal-distance backbone, then vary the attachments and chip dimensions."
+      }
+    ]
+  },
+  {
+    "id": "arguments",
+    "kind": "arguments",
+    "title": {
+      "zh": "递归调用需要哪些输入？",
+      "en": "What does one recursive call receive?"
+    },
+    "units": [
+      {
+        "zh": "传入左下角零、零，右上角十二、八的矩形。边框就是本次调用的范围。",
+        "en": "Pass the chip rectangle from zero, zero to twelve, eight. Its outline bounds this recursive call."
+      },
+      {
+        "zh": "取两轴中点得到六、四。根与源点暂时重合，各自保留独立的节点身份。",
+        "en": "Average the bounds to get six, four. The root and source share these coordinates but keep distinct identities."
+      },
+      {
+        "zh": "再传入端点和剩余层数。一层表示画一个 H，然后把端点接到四个叶中心。",
+        "en": "Pass the sinks and remaining depth. Depth one builds an H and attaches sinks to its four leaf centers."
       }
     ]
   },
@@ -21,17 +47,43 @@
     "id": "split",
     "kind": "split",
     "title": {
-      "zh": "先把距离分给左右两侧",
-      "en": "Split toward the two sides"
+      "zh": "第一层：从中心生成六条边",
+      "en": "Level one generates six edges"
     },
     "units": [
       {
-        "zh": "从中心横向伸出两条线。左右分叉点各距中心三个长度单位。",
-        "en": "Extend two horizontal branches. Each fork lies three length units from the center."
+        "zh": "宽十二，四分之一是三。从根向两侧各走三，生成左右两个分叉点。",
+        "en": "Quarter the width of twelve. Walk three units left and right from the root to create two forks."
       },
       {
-        "zh": "每个分叉点再向上下各走两个单位。四个落点恰好是四个象限的中心。",
-        "en": "At each fork, travel two units up and down. The four endpoints are the quadrant centers."
+        "zh": "高八，四分之一是二。从每个分叉点上下各走二，落在四个象限中心。",
+        "en": "Quarter the height of eight. Walk two units up and down from each fork to reach the quadrant centers."
+      },
+      {
+        "zh": "数一遍父边，两条水平、四条竖直，共六条。根到一个叶只用其中两条。",
+        "en": "Count two horizontal edges and four vertical edges. One root-to-leaf trip uses just two of the six."
+      }
+    ]
+  },
+  {
+    "id": "membership",
+    "kind": "membership",
+    "title": {
+      "zh": "按几何位置分配端点",
+      "en": "Assign each sink to a region"
+    },
+    "units": [
+      {
+        "zh": "D 在六的右边、四的上方。因此只有右上方的子矩形接收这个端点。",
+        "en": "D lies right of six and above four. Only the upper-right child receives this sink."
+      },
+      {
+        "zh": "教材的 F 位于六、三。横坐标打平归右侧，纵坐标较小归下侧。",
+        "en": "Teaching sink F lies at six, three. Its horizontal tie sends it east, and its lower height sends it south."
+      },
+      {
+        "zh": "到达深度上限，从叶中心先横后竖接入 F。相交线的连接依父边身份确定。",
+        "en": "At the limit, attach F horizontally then vertically from its leaf. Parent identities determine connections at crossings."
       }
     ]
   },
@@ -39,35 +91,21 @@
     "id": "path",
     "kind": "path",
     "title": {
-      "zh": "沿父边追踪一个端点",
-      "en": "Trace one sink through its parents"
+      "zh": "从 D 回溯每一段",
+      "en": "Trace D through its parents"
     },
     "units": [
       {
-        "zh": "选择右上方的 D。跟随高亮线，先经过右侧分叉点，再到达叶节点。",
-        "en": "Select D in the upper right. Follow the highlighted wire through the right fork to its leaf."
+        "zh": "回到规则四端点。D 与叶中心重合，接入长度为零，两个节点身份都保留。",
+        "en": "Return to the regular sinks. D sits on its leaf, giving zero attachment length and two distinct identities."
       },
       {
-        "zh": "逐段相加，三加二等于五。节点即使同坐标，也保留各自的连接身份。",
-        "en": "Add the segments. Three plus two gives five. Nodes sharing coordinates retain their own identities."
-      }
-    ]
-  },
-  {
-    "id": "balance",
-    "kind": "balance",
-    "title": {
-      "zh": "比较四条传播路径",
-      "en": "Compare four arrival times"
-    },
-    "units": [
-      {
-        "zh": "其他三个象限仅仅翻转了方向。每条路径在水平方向和垂直方向上走过相同的距离。",
-        "en": "The other quadrants mirror these directions. Every path covers the same horizontal and vertical distances."
+        "zh": "从 D 回溯，先走二到右分叉，再走三到中心。正向传播总长同样是五。",
+        "en": "Trace backward from D: two units to the fork, then three to the center. The forward path also totals five."
       },
       {
-        "zh": "每单位线延迟取一，四个到达时间都是五。最大值减最小值等于零。",
-        "en": "With one delay unit per length unit, all four arrivals equal five. Their spread is zero."
+        "zh": "另外三条路线仅翻转方向。四个到达时间均为五，偏斜为零。",
+        "en": "Flip the directions for the other three sinks. All four arrivals equal five, so their skew is zero."
       }
     ]
   },
@@ -75,17 +113,131 @@
     "id": "recurse",
     "kind": "recurse",
     "title": {
-      "zh": "在每个象限再造一个 H",
-      "en": "Build a smaller H in every quadrant"
+      "zh": "放大一个象限，执行第二次调用",
+      "en": "Zoom into the next recursive call"
     },
     "units": [
       {
-        "zh": "把每个叶节点当作一个新起点。每个象限的宽和高都减半，所以第二层的每一段也减半。",
-        "en": "Use each leaf as a new origin. Quadrant width and height halve, so each second-level segment halves too."
+        "zh": "设置两层。第一层完成后，把右上象限的边界、中心和减一的深度传给下一次调用。",
+        "en": "Set depth to two. After the first H, pass the upper-right bounds, center and one less level into the next call."
       },
       {
-        "zh": "新增的一段水平线长一点五，垂直线长一。沿两层到达十六个叶节点，每条路径都是七点五。",
-        "en": "The new horizontal leg adds one and a half and the vertical leg adds one. All sixteen paths now measure seven and a half."
+        "zh": "放大局部矩形，宽六、高四。从中心横走一点五，再竖走一，就到新的叶中心。",
+        "en": "Zoom in. The region measures six by four. Go one and a half sideways, then one vertically to reach each new leaf."
+      },
+      {
+        "zh": "在其余象限重复。四次调用产生十六个叶，五加二点五，每条路径长七点五。",
+        "en": "Repeat in the other quadrants. Four calls create sixteen leaves. Five plus two and a half gives seven and a half."
+      }
+    ]
+  },
+  {
+    "id": "depth",
+    "kind": "depth",
+    "title": {
+      "zh": "为什么每加一层总能预测路程？",
+      "en": "Predict the next level before drawing it"
+    },
+    "units": [
+      {
+        "zh": "第一层贡献五。每次递归宽和高均减半，下一层贡献也减半，为二点五。",
+        "en": "Level one adds five units. Both dimensions halve in the next call, so its contribution halves to two and a half."
+      },
+      {
+        "zh": "第三层贡献一点二五。每条路径都取相同的三项，总和为八点七五。",
+        "en": "Level three adds one and a quarter. Each root-to-leaf path takes the same three terms, totaling eight and three quarters."
+      },
+      {
+        "zh": "现在有六十四个叶。每次细分都能预报叶数和路程，也会给空区域增加分支。",
+        "en": "The tree now has sixty-four leaves. Each predictable subdivision adds branches, even in regions with no sinks."
+      }
+    ]
+  },
+  {
+    "id": "direct",
+    "kind": "direct",
+    "title": {
+      "zh": "对照：让每个端点独立走最短路",
+      "en": "Baseline: independent shortest routes"
+    },
+    "units": [
+      {
+        "zh": "固定相同的十六个点、源点和单位延迟。各点先横后竖，单独走最短路。",
+        "en": "Keep the same sixteen sinks, source and unit delay. Give each sink its shortest route, horizontal then vertical."
+      },
+      {
+        "zh": "内侧 F 横向离源点一点五，纵向离一。直达路程和到达时间都是二点五。",
+        "en": "Inner sink F is one and a half units across and one vertically from the source. Its direct arrival is two and a half."
+      },
+      {
+        "zh": "角落 A 横向走四点五，纵向走三，七点五才到，比 F 晚五个时间单位。",
+        "en": "Corner sink A is four and a half across and three vertically. Its arrival is seven and a half, five later than F."
+      }
+    ]
+  },
+  {
+    "id": "balance",
+    "kind": "balance",
+    "title": {
+      "zh": "用到达时间分布看平衡优势",
+      "en": "Compare the distribution of arrivals"
+    },
+    "units": [
+      {
+        "zh": "按到达时间分栏。直达路线分成四栏，每栏四个端点，范围从二点五到七点五。",
+        "en": "Group direct arrivals by time. Four bins each hold four sinks, from two and a half to seven and a half."
+      },
+      {
+        "zh": "换成相同输入的两层 H，十六个端点都集中在七点五一栏，偏斜降至零。",
+        "en": "Route the same sinks on the two-level H. All sixteen arrivals fill one bin at seven and a half. Their spread is zero."
+      },
+      {
+        "zh": "F 从二点五增至七点五，角落 A 却没变。近点增加路程，换得时间平衡。",
+        "en": "F grows from two and a half to seven and a half, while A stays unchanged. The nearby sink pays for balance."
+      }
+    ]
+  },
+  {
+    "id": "budget",
+    "kind": "budget",
+    "title": {
+      "zh": "算的是路径预算，还是物理线长？",
+      "en": "What exactly does a path sum measure?"
+    },
+    "units": [
+      {
+        "zh": "逐个端点相加，十六条直达路线总长八十，每个端点独立计入自己的路程。",
+        "en": "Sum the sixteen direct lengths as independent trips. They total eighty, counting each journey once per sink."
+      },
+      {
+        "zh": "对 H 也逐点计数，十六乘七点五是一百二十。共享树枝会在多条路径中重复计数。",
+        "en": "On the H-tree, sixteen times seven and a half gives one hundred twenty. Every user of a shared branch counts it again."
+      },
+      {
+        "zh": "这两个数比较逐点行程预算。物理去重线长还需要规定共享、层次和重叠的处理。",
+        "en": "These are per-sink travel budgets. Unique physical wire length requires rules for sharing, layer use and overlap."
+      }
+    ]
+  },
+  {
+    "id": "aspect",
+    "kind": "aspect",
+    "title": {
+      "zh": "长而窄的芯片，也能等长吗？",
+      "en": "What if the chip is long and narrow?"
+    },
+    "units": [
+      {
+        "zh": "将十二乘八换成十六乘四的扁长芯片。四个规则端点仍在各自象限中心。",
+        "en": "Change the chip from twelve by eight to sixteen by four. Keep each of the four sinks at its quadrant center."
+      },
+      {
+        "zh": "现在水平边为四，竖直边为一。原来的三加二变成四加一，总长仍是五。",
+        "en": "The new horizontal leg measures four and the vertical leg one. Four plus one still totals five."
+      },
+      {
+        "zh": "四条路线仍互为镜像。这里宽高之和恰好不变；其他矩形可以改变总长，仍然等长。",
+        "en": "Mirroring keeps all four paths equal. Here width plus height stays fixed; other rectangles can change the total."
       }
     ]
   },
@@ -93,17 +245,21 @@
     "id": "offset",
     "kind": "offset",
     "title": {
-      "zh": "偏离叶中心会怎样？",
-      "en": "Move a sink off its leaf"
+      "zh": "移动一个端点，检验优势的条件",
+      "en": "Displace one sink and test the condition"
     },
     "units": [
       {
-        "zh": "保持主干不动，把 D 从九、六移到十、七。先水平再垂直接入，新增两个单位。",
-        "en": "Keep the backbone fixed. Move D from nine, six to ten, seven. Its horizontal and vertical attachment adds two units."
+        "zh": "回到十二乘八芯片。只把 D 从九、六移到十、七，所有骨架分叉保持固定。",
+        "en": "Return to twelve by eight. Move only D from nine, six to ten, seven. Keep every backbone fork fixed."
       },
       {
-        "zh": "现在 D 的路径是七，其他三条仍是五。额外接入线造成两个时间单位的偏斜。",
-        "en": "D now measures seven while the other three still measure five. Its extra attachment creates two delay units of skew."
+        "zh": "新增的横竖接入线各长一。D 从五增至七，其他三个端点仍在五到达。",
+        "en": "Add one horizontal and one vertical unit at D. Its arrival grows from five to seven. The other sinks stay at five."
+      },
+      {
+        "zh": "此时偏斜为二。骨架等长、单位延迟相同，时间差就由接入线的长度差决定。",
+        "en": "Skew is now two. With equal backbones and uniform delay, the spread in tail lengths explains the entire skew."
       }
     ]
   },
@@ -111,17 +267,65 @@
     "id": "source",
     "kind": "source",
     "title": {
-      "zh": "公共引线改变谁的延迟？",
-      "en": "Add a common source lead"
+      "zh": "移动时钟源，分离公共影响",
+      "en": "Move the source and isolate the common delay"
     },
     "units": [
       {
-        "zh": "把时钟源向左移两个单位。所有端点都必须先走这段公共引线，才能到达根节点。",
-        "en": "Move the clock source two units left. Every sink now shares a lead into the root."
+        "zh": "保留偏移的 D，将源点移到四、四。源点与根之间现在有一段长二的公共引线。",
+        "en": "Keep D displaced. Move the source to four, four. A shared lead of length two now connects it to the root."
       },
       {
-        "zh": "把额外时间加到每一行，最迟和最早时间同时增加。两者相减，偏斜保持为二。",
-        "en": "Add the same delay to every row. Earliest and latest arrivals both increase, so skew stays at two."
+        "zh": "在每条路径开头加上公共引线。最早从五推迟到七，D 从七推迟到九。",
+        "en": "Prepend the lead to every path. Earliest arrival shifts from five to seven, and D shifts from seven to nine."
+      },
+      {
+        "zh": "九减七仍是二。公共延迟在求差时抵消，插入延迟和局部尾段的影响由此分开。",
+        "en": "Nine minus seven is still two. The common delay cancels, separating insertion delay from a local tail effect."
+      }
+    ]
+  },
+  {
+    "id": "scale",
+    "kind": "scale",
+    "title": {
+      "zh": "改变单位线延迟，辨认单位",
+      "en": "Change the delay per unit of wire"
+    },
+    "units": [
+      {
+        "zh": "固定几何路径，把单位线延迟从一改为四分之一。改变的只是距离到时间的换算系数。",
+        "en": "Hold the geometry fixed and change wire delay from one to one quarter. Only the distance-to-time conversion changes."
+      },
+      {
+        "zh": "线长七，对应时间一点七五。D 的线长仍是九，对应时间二点二五。",
+        "en": "Length seven now gives one and three quarters in time. D still measures nine and arrives at two and a quarter."
+      },
+      {
+        "zh": "新偏斜是零点五，为原来二的四分之一。比较时记得区分线长与到达时间。",
+        "en": "The new skew is one half, a quarter of the old skew. Distinguish wire length from arrival time."
+      }
+    ]
+  },
+  {
+    "id": "teacher",
+    "kind": "teacher",
+    "title": {
+      "zh": "真实一点的布局：六个接入尾段",
+      "en": "Six different sink attachments"
+    },
+    "units": [
+      {
+        "zh": "载入教材的六个端点，层数取一。B 和 D 的接入均长二，加上骨架五，均在七到达。",
+        "en": "Load the six teaching sinks at depth one. B and D each add two tail units to five, giving arrivals of seven."
+      },
+      {
+        "zh": "A、C、E 各加三。F 经右下叶接入，三横一竖，尾段最长，为四。",
+        "en": "A, C and E each add three. F attaches via the lower-right leaf: three across and one vertically make a tail of four."
+      },
+      {
+        "zh": "F 最迟，在九到达；B 和 D 最早，在七到达。不规则布局仍留下二的偏斜。",
+        "en": "F arrives last at nine; B and D arrive first at seven. The irregular placement leaves a spread of two."
       }
     ]
   },
@@ -129,17 +333,21 @@
     "id": "limits",
     "kind": "limits",
     "title": {
-      "zh": "从教学模型走向真实时钟树",
-      "en": "Read the model against a real layout"
+      "zh": "如何选用这棵树？",
+      "en": "When is an H-tree a good fit?"
     },
     "units": [
       {
-        "zh": "换成教材里的六个端点。它们与叶中心的距离不同。逐个检查接入线，就能解释时间差。",
-        "en": "Load the six sinks from the teaching layout. Their distances to leaf centers differ. Inspect each attachment to explain the spread."
+        "zh": "端点排成规则阵列时，重复矩形分叉便能预测每条骨架路程。十六点的分布展示了收益。",
+        "en": "On a regular array, one repeated split predicts every backbone length. The sixteen-sink distribution shows the benefit."
       },
       {
-        "zh": "这里仅按线长估算延迟。真实设计还要考虑负载、缓冲器和障碍。到实验台检查哪一条支路最后到达。",
-        "en": "Our delay model measures wire length alone. Real designs also depend on loads, buffers and obstacles. Use the lab to find the last arrival."
+        "zh": "端点不均匀时，先看尾段和空象限。多加一层会移动接入点，偏斜未必下降。",
+        "en": "For uneven sinks, inspect tails and empty regions. Another level moves the leaf centers and need not reduce skew."
+      },
+      {
+        "zh": "到实验台移动一个端点并预测时间差。真实设计还需核查负载、缓冲器和绕障走线。",
+        "en": "Move one sink in the lab and predict the new spread. Physical design also checks loads, buffers and detours."
       }
     ]
   }

@@ -1,3 +1,11 @@
+# 算法深讲版：本地验收完成，正在更新公开站点
+
+2026-12-08 / Asia/Shanghai。本轮按用户反馈重制双语算法视频：16个语义场景，48个中英配对讲解单元，每种配音421.67秒。增加同步伪代码、逐步数值、多角度控制变量案例和优势/代价对照。
+
+新增数值对照、完整成片解码、桌面及手机真实Edge、长字幕与全屏切换均通过；讲义、章节和全文稿已同步生成。当前新版本正在发布，尚未以旧线上报告冒充新版验收。原版证据在docs/qa/releases/initial-20261208。
+
+## 前序发布记录
+
 # 公开发布已验收
 
 2026-12-08 / Asia/Shanghai。课程已公开发布：[打开课程](https://fanqinzeng.github.io/eda-cts-lesson04/) · [English](https://fanqinzeng.github.io/eda-cts-lesson04/?lang=en) · [源码仓库](https://github.com/FanqinZeng/eda-cts-lesson04)。

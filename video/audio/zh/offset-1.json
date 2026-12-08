@@ -1,6 +1,6 @@
 {
-  "digest": "5b37e651453274a82d87cf40c796456195105580f47ccbcabc4d22ca7b58e9fd",
+  "digest": "23cc184c00c66156b40daad12f0263ec38f35587b64a7cf5abf848ee9685eb83",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "现在 D 的路径是七，其他三条仍是五。额外接入线造成两个时间单位的偏斜。",
+  "text": "新增的横竖接入线各长一。D 从五增至七，其他三个端点仍在五到达。",
   "semantic_id": "offset-1"
 }

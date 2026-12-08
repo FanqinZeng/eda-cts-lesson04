@@ -1,6 +1,6 @@
 {
-  "digest": "4601f9fd8ab1390b939f31b42dd2ba43bb7fbed96a9456b3f8fe44d030df1ac6",
+  "digest": "119009875f859a8e2e2622090c29103f0471a1920e7a6d5a31c87016184e9f39",
   "voice": "en-US-JennyNeural",
-  "text": "Add the segments. Three plus two gives five. Nodes sharing coordinates retain their own identities.",
+  "text": "Trace backward from D: two units to the fork, then three to the center. The forward path also totals five.",
   "semantic_id": "path-1"
 }

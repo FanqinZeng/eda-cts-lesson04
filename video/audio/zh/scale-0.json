@@ -1,0 +1,6 @@
+{
+  "digest": "9b5e4a9f3455a8dc99f2c157e48c96d2fdaae334bc31c2f80ca286c21ce2ff7b",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "固定几何路径，把单位线延迟从一改为四分之一。改变的只是距离到时间的换算系数。",
+  "semantic_id": "scale-0"
+}

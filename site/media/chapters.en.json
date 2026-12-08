@@ -2,41 +2,81 @@
   {
     "id": "arrival",
     "start": 0,
-    "title": "When does the clock arrive?"
+    "title": "One clock edge, several arrivals"
+  },
+  {
+    "id": "arguments",
+    "start": 23.4,
+    "title": "What does one recursive call receive?"
   },
   {
     "id": "split",
-    "start": 15.766666666666666,
-    "title": "Split toward the two sides"
+    "start": 48.3,
+    "title": "Level one generates six edges"
+  },
+  {
+    "id": "membership",
+    "start": 72.23333333333332,
+    "title": "Assign each sink to a region"
   },
   {
     "id": "path",
-    "start": 30.7,
-    "title": "Trace one sink through its parents"
-  },
-  {
-    "id": "balance",
-    "start": 47.1,
-    "title": "Compare four arrival times"
+    "start": 97.5,
+    "title": "Trace D through its parents"
   },
   {
     "id": "recurse",
-    "start": 63.766666666666666,
-    "title": "Build a smaller H in every quadrant"
+    "start": 122.93333333333334,
+    "title": "Zoom into the next recursive call"
+  },
+  {
+    "id": "depth",
+    "start": 151.5666666666667,
+    "title": "Predict the next level before drawing it"
+  },
+  {
+    "id": "direct",
+    "start": 177.83333333333334,
+    "title": "Baseline: independent shortest routes"
+  },
+  {
+    "id": "balance",
+    "start": 204.13333333333335,
+    "title": "Compare the distribution of arrivals"
+  },
+  {
+    "id": "budget",
+    "start": 231.2666666666667,
+    "title": "What exactly does a path sum measure?"
+  },
+  {
+    "id": "aspect",
+    "start": 258.16666666666674,
+    "title": "What if the chip is long and narrow?"
   },
   {
     "id": "offset",
-    "start": 83.26666666666667,
-    "title": "Move a sink off its leaf"
+    "start": 283.86666666666673,
+    "title": "Displace one sink and test the condition"
   },
   {
     "id": "source",
-    "start": 102.6,
-    "title": "Add a common source lead"
+    "start": 312.2333333333334,
+    "title": "Move the source and isolate the common delay"
+  },
+  {
+    "id": "scale",
+    "start": 339.0000000000001,
+    "title": "Change the delay per unit of wire"
+  },
+  {
+    "id": "teacher",
+    "start": 365.0000000000001,
+    "title": "Six different sink attachments"
   },
   {
     "id": "limits",
-    "start": 120.23333333333332,
-    "title": "Read the model against a real layout"
+    "start": 393.13333333333344,
+    "title": "When is an H-tree a good fit?"
   }
 ]

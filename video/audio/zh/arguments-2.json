@@ -1,0 +1,6 @@
+{
+  "digest": "05d8a375136f5e5e2868bd9e5ee50a2ecbb3cb4803d451c1c21d00f14fabddea",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "再传入端点和剩余层数。一层表示画一个 H，然后把端点接到四个叶中心。",
+  "semantic_id": "arguments-2"
+}

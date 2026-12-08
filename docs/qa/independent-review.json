@@ -1,13 +1,15 @@
 {
   "status": "passed",
-  "method": "Independent code and real Edge reproduction, followed by independent retest",
-  "resolved": [
-    "CTS candidate overflow and translated diagnostics",
-    "Buffer round-trip threshold decision operands",
-    "Buffer boundary keyboard focus",
-    "CTS active path and chart identity",
-    "CTS causal narration for added sink attachment",
-    "Buffer coincident-site edge labels"
+  "revision": "algorithm-depth-20261208",
+  "scene_count": 16,
+  "paired_semantic_units": 48,
+  "checks": [
+    "controlled comparisons and numerical claims",
+    "cue-synchronized code, edge and queue identities",
+    "numeric time-axis spacing and recursive drawing phases",
+    "supported font glyphs and representative final encoded frames",
+    "actual375px bilingual captions for both voices",
+    "caption off, restore, native fullscreen and return"
   ],
   "remaining_critical_or_important": [],
   "full_human_listening": "not performed",

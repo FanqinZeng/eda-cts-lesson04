@@ -1,6 +1,6 @@
 {
-  "digest": "b4bcba557a039c06358a9571aca981c0e830605bf4874973be77b2897b3cad38",
+  "digest": "b89e1197aeb803be7ddbf651eee89e327edd3be97ac725167c02c00409382ea2",
   "voice": "zh-CN-XiaoxiaoNeural",
-  "text": "从中心横向伸出两条线。左右分叉点各距中心三个长度单位。",
+  "text": "宽十二，四分之一是三。从根向两侧各走三，生成左右两个分叉点。",
   "semantic_id": "split-0"
 }

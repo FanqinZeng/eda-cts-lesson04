@@ -10,6 +10,7 @@ parser.add_argument('--browser',default='/Applications/Microsoft Edge.app/Conten
 args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
 checks=[]
+scene_count=len(json.loads((root/'video/story.json').read_text()))
 def passed(name):
     checks.append(name)
     print('PASS',name,flush=True)
@@ -23,7 +24,7 @@ with sync_playwright() as tool:
     page.on('request',lambda r:requests.append(r.url))
     page.goto(args.url+'?lang=en',wait_until='networkidle')
     assert 'Skew = 5 − 5 = 0'==page.locator('#skew').inner_text()
-    assert len(page.locator('#chapters button').all())==8
+    assert len(page.locator('#chapters button').all())==scene_count
     assert not any('.mp4' in r or '.wasm' in r for r in requests)
     assert page.locator('#lesson-video').get_attribute('data-language')=='en'
     passed('English first visit selects localized film and defers video and Python bytes')
@@ -77,7 +78,7 @@ with sync_playwright() as tool:
     passed('375 / 390 / 768 / 1440 layouts keep chapters accessible')
     page.goto(args.url+'reading/?lang=en')
     assert page.locator('[data-reading-lang="en"]').is_visible() and 'def solve' in page.inner_text('#code-reference')
-    assert 'When does the clock arrive?' in page.inner_text('#transcript-en')
+    assert json.loads((root/'video/story.json').read_text())[0]['title']['en'] in page.inner_text('#transcript-en')
     page.select_option('#language','zh')
     assert page.locator('[data-reading-lang="zh"]').is_visible()
     passed('bilingual reading room with reference, fixtures and transcripts')

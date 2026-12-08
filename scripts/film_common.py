@@ -80,12 +80,13 @@ class Film:
                 for s in self.scenes:
                     for u in s['units']:
                         text='\n'.join(self.wrap(u['text']['zh'],30,1670,'zh')+self.wrap(u['text']['en'],30,1670,'en')) if mode=='bilingual' else '\n'.join(self.wrap(u['text'][mode],30,1670,mode))
-                        lines += [u['id'],f'{ts(u["start"])} --> {ts(u["end"]-.05)} line:78% size:92%',text,'']
+                        lines += [u['id'],f'{ts(u["start"])} --> {ts(u["end"]-.05)} size:92%',text,'']
                 (self.media/f'lesson.{lang}.{mode}.vtt').write_text('\n'.join(lines))
             (self.media/f'lesson.{lang}.vtt').write_text((self.media/f'lesson.{lang}.{lang}.vtt').read_text())
         versions={lang:{'label':'中文' if lang=='zh' else 'English','voice':'zh-CN-XiaoxiaoNeural' if lang=='zh' else 'en-US-JennyNeural','video':f'media/lesson.{lang}.mp4','poster':'media/poster.jpg' if lang=='zh' else 'media/poster.en.jpg','transcript':f'reading/#transcript-{lang}','trackLabel':'中文 + English','captionTracks':{mode:f'media/lesson.{lang}.{mode}.vtt' for mode in ['bilingual','zh','en']},'chapters':json.loads((self.media/f'chapters.{lang}.json').read_text()),'scenes':[{'id':s['id'],'start':s['start'],'end':s['end']} for s in self.scenes]} for lang in ['zh','en']}
         (self.media/'versions.json').write_text(json.dumps(versions,ensure_ascii=False,indent=2)+'\n')
-        frame(self.scenes[3]['start']+5).save(self.media/('poster.jpg' if self.lang=='zh' else 'poster.en.jpg'),quality=92)
+        poster_scene=next((s for s in self.scenes if s['id']==self.metadata.get('poster_scene')),self.scenes[min(3,len(self.scenes)-1)])
+        frame(poster_scene['start']+poster_scene['duration']*.72).save(self.media/('poster.jpg' if self.lang=='zh' else 'poster.en.jpg'),quality=92)
     def stills(self,frame):
         out=self.root/'.qa'/self.lang;out.mkdir(parents=True,exist_ok=True);contact=Image.new('RGB',(960*2,540*math.ceil(len(self.scenes)/2)),BG)
         for i,s in enumerate(self.scenes):

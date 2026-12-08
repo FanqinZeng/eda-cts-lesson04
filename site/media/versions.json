@@ -15,84 +15,164 @@
       {
         "id": "arrival",
         "start": 0,
-        "title": "同一拍，何时到达？"
+        "title": "同一时钟边沿，几次到达？"
+      },
+      {
+        "id": "arguments",
+        "start": 23.4,
+        "title": "递归调用需要哪些输入？"
       },
       {
         "id": "split",
-        "start": 15.766666666666666,
-        "title": "先把距离分给左右两侧"
+        "start": 48.3,
+        "title": "第一层：从中心生成六条边"
+      },
+      {
+        "id": "membership",
+        "start": 72.23333333333332,
+        "title": "按几何位置分配端点"
       },
       {
         "id": "path",
-        "start": 30.7,
-        "title": "沿父边追踪一个端点"
-      },
-      {
-        "id": "balance",
-        "start": 47.1,
-        "title": "比较四条传播路径"
+        "start": 97.5,
+        "title": "从 D 回溯每一段"
       },
       {
         "id": "recurse",
-        "start": 63.766666666666666,
-        "title": "在每个象限再造一个 H"
+        "start": 122.93333333333334,
+        "title": "放大一个象限，执行第二次调用"
+      },
+      {
+        "id": "depth",
+        "start": 151.5666666666667,
+        "title": "为什么每加一层总能预测路程？"
+      },
+      {
+        "id": "direct",
+        "start": 177.83333333333334,
+        "title": "对照：让每个端点独立走最短路"
+      },
+      {
+        "id": "balance",
+        "start": 204.13333333333335,
+        "title": "用到达时间分布看平衡优势"
+      },
+      {
+        "id": "budget",
+        "start": 231.2666666666667,
+        "title": "算的是路径预算，还是物理线长？"
+      },
+      {
+        "id": "aspect",
+        "start": 258.16666666666674,
+        "title": "长而窄的芯片，也能等长吗？"
       },
       {
         "id": "offset",
-        "start": 83.26666666666667,
-        "title": "偏离叶中心会怎样？"
+        "start": 283.86666666666673,
+        "title": "移动一个端点，检验优势的条件"
       },
       {
         "id": "source",
-        "start": 102.6,
-        "title": "公共引线改变谁的延迟？"
+        "start": 312.2333333333334,
+        "title": "移动时钟源，分离公共影响"
+      },
+      {
+        "id": "scale",
+        "start": 339.0000000000001,
+        "title": "改变单位线延迟，辨认单位"
+      },
+      {
+        "id": "teacher",
+        "start": 365.0000000000001,
+        "title": "真实一点的布局：六个接入尾段"
       },
       {
         "id": "limits",
-        "start": 120.23333333333332,
-        "title": "从教学模型走向真实时钟树"
+        "start": 393.13333333333344,
+        "title": "如何选用这棵树？"
       }
     ],
     "scenes": [
       {
         "id": "arrival",
         "start": 0,
-        "end": 15.766666666666666
+        "end": 23.4
+      },
+      {
+        "id": "arguments",
+        "start": 23.4,
+        "end": 48.3
       },
       {
         "id": "split",
-        "start": 15.766666666666666,
-        "end": 30.7
+        "start": 48.3,
+        "end": 72.23333333333332
+      },
+      {
+        "id": "membership",
+        "start": 72.23333333333332,
+        "end": 97.5
       },
       {
         "id": "path",
-        "start": 30.7,
-        "end": 47.1
-      },
-      {
-        "id": "balance",
-        "start": 47.1,
-        "end": 63.766666666666666
+        "start": 97.5,
+        "end": 122.93333333333334
       },
       {
         "id": "recurse",
-        "start": 63.766666666666666,
-        "end": 83.26666666666667
+        "start": 122.93333333333334,
+        "end": 151.5666666666667
+      },
+      {
+        "id": "depth",
+        "start": 151.5666666666667,
+        "end": 177.83333333333334
+      },
+      {
+        "id": "direct",
+        "start": 177.83333333333334,
+        "end": 204.13333333333335
+      },
+      {
+        "id": "balance",
+        "start": 204.13333333333335,
+        "end": 231.2666666666667
+      },
+      {
+        "id": "budget",
+        "start": 231.2666666666667,
+        "end": 258.16666666666674
+      },
+      {
+        "id": "aspect",
+        "start": 258.16666666666674,
+        "end": 283.86666666666673
       },
       {
         "id": "offset",
-        "start": 83.26666666666667,
-        "end": 102.6
+        "start": 283.86666666666673,
+        "end": 312.2333333333334
       },
       {
         "id": "source",
-        "start": 102.6,
-        "end": 120.23333333333332
+        "start": 312.2333333333334,
+        "end": 339.0000000000001
+      },
+      {
+        "id": "scale",
+        "start": 339.0000000000001,
+        "end": 365.0000000000001
+      },
+      {
+        "id": "teacher",
+        "start": 365.0000000000001,
+        "end": 393.13333333333344
       },
       {
         "id": "limits",
-        "start": 120.23333333333332,
-        "end": 141.56666666666666
+        "start": 393.13333333333344,
+        "end": 421.6666666666668
       }
     ]
   },
@@ -112,84 +192,164 @@
       {
         "id": "arrival",
         "start": 0,
-        "title": "When does the clock arrive?"
+        "title": "One clock edge, several arrivals"
+      },
+      {
+        "id": "arguments",
+        "start": 23.4,
+        "title": "What does one recursive call receive?"
       },
       {
         "id": "split",
-        "start": 15.766666666666666,
-        "title": "Split toward the two sides"
+        "start": 48.3,
+        "title": "Level one generates six edges"
+      },
+      {
+        "id": "membership",
+        "start": 72.23333333333332,
+        "title": "Assign each sink to a region"
       },
       {
         "id": "path",
-        "start": 30.7,
-        "title": "Trace one sink through its parents"
-      },
-      {
-        "id": "balance",
-        "start": 47.1,
-        "title": "Compare four arrival times"
+        "start": 97.5,
+        "title": "Trace D through its parents"
       },
       {
         "id": "recurse",
-        "start": 63.766666666666666,
-        "title": "Build a smaller H in every quadrant"
+        "start": 122.93333333333334,
+        "title": "Zoom into the next recursive call"
+      },
+      {
+        "id": "depth",
+        "start": 151.5666666666667,
+        "title": "Predict the next level before drawing it"
+      },
+      {
+        "id": "direct",
+        "start": 177.83333333333334,
+        "title": "Baseline: independent shortest routes"
+      },
+      {
+        "id": "balance",
+        "start": 204.13333333333335,
+        "title": "Compare the distribution of arrivals"
+      },
+      {
+        "id": "budget",
+        "start": 231.2666666666667,
+        "title": "What exactly does a path sum measure?"
+      },
+      {
+        "id": "aspect",
+        "start": 258.16666666666674,
+        "title": "What if the chip is long and narrow?"
       },
       {
         "id": "offset",
-        "start": 83.26666666666667,
-        "title": "Move a sink off its leaf"
+        "start": 283.86666666666673,
+        "title": "Displace one sink and test the condition"
       },
       {
         "id": "source",
-        "start": 102.6,
-        "title": "Add a common source lead"
+        "start": 312.2333333333334,
+        "title": "Move the source and isolate the common delay"
+      },
+      {
+        "id": "scale",
+        "start": 339.0000000000001,
+        "title": "Change the delay per unit of wire"
+      },
+      {
+        "id": "teacher",
+        "start": 365.0000000000001,
+        "title": "Six different sink attachments"
       },
       {
         "id": "limits",
-        "start": 120.23333333333332,
-        "title": "Read the model against a real layout"
+        "start": 393.13333333333344,
+        "title": "When is an H-tree a good fit?"
       }
     ],
     "scenes": [
       {
         "id": "arrival",
         "start": 0,
-        "end": 15.766666666666666
+        "end": 23.4
+      },
+      {
+        "id": "arguments",
+        "start": 23.4,
+        "end": 48.3
       },
       {
         "id": "split",
-        "start": 15.766666666666666,
-        "end": 30.7
+        "start": 48.3,
+        "end": 72.23333333333332
+      },
+      {
+        "id": "membership",
+        "start": 72.23333333333332,
+        "end": 97.5
       },
       {
         "id": "path",
-        "start": 30.7,
-        "end": 47.1
-      },
-      {
-        "id": "balance",
-        "start": 47.1,
-        "end": 63.766666666666666
+        "start": 97.5,
+        "end": 122.93333333333334
       },
       {
         "id": "recurse",
-        "start": 63.766666666666666,
-        "end": 83.26666666666667
+        "start": 122.93333333333334,
+        "end": 151.5666666666667
+      },
+      {
+        "id": "depth",
+        "start": 151.5666666666667,
+        "end": 177.83333333333334
+      },
+      {
+        "id": "direct",
+        "start": 177.83333333333334,
+        "end": 204.13333333333335
+      },
+      {
+        "id": "balance",
+        "start": 204.13333333333335,
+        "end": 231.2666666666667
+      },
+      {
+        "id": "budget",
+        "start": 231.2666666666667,
+        "end": 258.16666666666674
+      },
+      {
+        "id": "aspect",
+        "start": 258.16666666666674,
+        "end": 283.86666666666673
       },
       {
         "id": "offset",
-        "start": 83.26666666666667,
-        "end": 102.6
+        "start": 283.86666666666673,
+        "end": 312.2333333333334
       },
       {
         "id": "source",
-        "start": 102.6,
-        "end": 120.23333333333332
+        "start": 312.2333333333334,
+        "end": 339.0000000000001
+      },
+      {
+        "id": "scale",
+        "start": 339.0000000000001,
+        "end": 365.0000000000001
+      },
+      {
+        "id": "teacher",
+        "start": 365.0000000000001,
+        "end": 393.13333333333344
       },
       {
         "id": "limits",
-        "start": 120.23333333333332,
-        "end": 141.56666666666666
+        "start": 393.13333333333344,
+        "end": 421.6666666666668
       }
     ]
   }

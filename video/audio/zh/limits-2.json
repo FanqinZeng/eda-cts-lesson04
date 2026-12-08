@@ -1,0 +1,6 @@
+{
+  "digest": "2c275a2ab81e441a98772f67817233d92e82ef0e3a05a3c979bc94fa7d19aa17",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "到实验台移动一个端点并预测时间差。真实设计还需核查负载、缓冲器和绕障走线。",
+  "semantic_id": "limits-2"
+}

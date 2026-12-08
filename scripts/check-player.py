@@ -18,7 +18,7 @@ with sync_playwright() as play:
    assert not [r for r in requests if '.mp4' in r],requests
    v=page.locator('#lesson-video')
    assert v.get_attribute('src').endswith('lesson.'+lang+'.mp4')
-   assert page.locator('#chapters button').count()==8
+   assert page.locator('#chapters button').count()==len(timeline['scenes'])
    checks.append(lang+': correct initial film and voice; no MP4 requested before interaction')
    page.locator('#chapters button').nth(3).click()
    page.wait_for_function('document.querySelector("#lesson-video").readyState>=2')
