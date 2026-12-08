@@ -1,10 +1,12 @@
-# 算法深讲版：本地验收完成，正在更新公开站点
+# 算法深讲版已更新并公开验收
 
-2026-12-08 / Asia/Shanghai。本轮按用户反馈重制双语算法视频：16个语义场景，48个中英配对讲解单元，每种配音421.67秒。增加同步伪代码、逐步数值、多角度控制变量案例和优势/代价对照。
+2026-12-08 / Asia/Shanghai。[打开课程](https://fanqinzeng.github.io/eda-cts-lesson04/) · [English](https://fanqinzeng.github.io/eda-cts-lesson04/?lang=en)。本轮按用户反馈重制两种配音影片，每种421.67秒，16个章节、48个中英配对讲解单元。同步伪代码、逐步计算、多角度案例和公平对照呈现优势及代价；字幕与讲义已同步。
 
-新增数值对照、完整成片解码、桌面及手机真实Edge、长字幕与全屏切换均通过；讲义、章节和全文稿已同步生成。当前新版本正在发布，尚未以旧线上报告冒充新版验收。原版证据在docs/qa/releases/initial-20261208。
+生产提交`f4fdd43f9387a336c56f43a483bddd69b59f7c71`，[Actions 48008541864](https://github.com/FanqinZeng/eda-cts-lesson04/actions/runs/48008541864) completed/success。25项公开资源、实际线上Edge完整学习路径与Python、双语播放与章节跳转均通过；375px的长双语字幕、关闭/恢复、全屏与返回也已实际验收。本课两部影片均完整解码、非静音，实际代表帧和独立审查通过。未做逐秒人工听审或真机触屏测试。
 
-## 前序发布记录
+本轮证据：docs/qa/deployment.json、media.json、browser-online.json、player-online.json、mobile-captions-online.json、public-resources.json和independent-review.json。原短片发布证据保存在docs/qa/releases/initial-20261208。文档提交不改变已部署site内容。
+
+## 历史发布记录
 
 # 公开发布已验收
 

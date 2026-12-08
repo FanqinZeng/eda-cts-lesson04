@@ -1,20 +1,20 @@
 {
   "status": "passed",
   "base": "https://fanqinzeng.github.io/eda-cts-lesson04/",
-  "checked_at_utc": "2026-12-08T06:37:50.258842+00:00",
+  "checked_at_utc": "2026-12-08T07:13:57.561811+00:00",
   "checks": [
     {
       "path": "index.html",
       "status": 200,
-      "bytes": 16622,
-      "sha256": "de85b620798ed8ffaeffb4ea8e4dd446be0309bbc0533e79ea5471a9ada07b93",
+      "bytes": 16751,
+      "sha256": "4d8b6f2769c241396b65c9705f1ade935854b0c0221c3407765ab5338708216a",
       "matches_source": true
     },
     {
       "path": "reading/index.html",
       "status": 200,
-      "bytes": 26430,
-      "sha256": "b68ec30688737b8cb91df93f5a8eaf328e3fd857fc6af2fd02743d0aa48fe3aa",
+      "bytes": 50193,
+      "sha256": "dd72eb6d7175eb1a05da54fd5e4ce10ac63d3fded52fa7eba7a856c53d4b66a2",
       "matches_source": true
     },
     {
@@ -41,15 +41,15 @@
     {
       "path": "assets/style.css",
       "status": 200,
-      "bytes": 9662,
-      "sha256": "caac3367f9250be04d22eca1f35a20e004cab3e49459388a8efd0411f80e4522",
+      "bytes": 9915,
+      "sha256": "b60edca9c18deda0c69b791a1a336dd37246af1118fa3fe16432e24eac44d3f3",
       "matches_source": true
     },
     {
       "path": "assets/player.mjs",
       "status": 200,
-      "bytes": 5474,
-      "sha256": "d5c9fe51ad37010fc7b3bbd5226ab84981c99eb56b0bda46ae44f9581fdf695f",
+      "bytes": 6375,
+      "sha256": "99cb6f351c04abed0062fbd801326e8ff69cb589955dec381bb5b7dff8d0b93a",
       "matches_source": true
     },
     {
@@ -90,83 +90,83 @@
     {
       "path": "downloads/examples.json",
       "status": 200,
-      "bytes": 3157,
-      "sha256": "2c785f5f029f4bfd4b622b7a17e341f0ec07ad5bdbbc80672eee852316577b95",
+      "bytes": 8942,
+      "sha256": "fbab5179027cc91a3e691c1ae58cc4de82f5cc51e0ac65b1c628f097b73fcf4a",
       "matches_source": true
     },
     {
       "path": "media/versions.json",
       "status": 200,
-      "bytes": 4367,
-      "sha256": "e6c1dc0493cf8523812e890eed96498b9910664c1df7a650c8151938f19a3a14",
+      "bytes": 8375,
+      "sha256": "705c0a8650c81306e237fd928273c413d3a73a036be90423f4a3e26543c24823",
       "matches_source": true
     },
     {
       "path": "media/poster.jpg",
       "status": 200,
-      "bytes": 128781,
-      "sha256": "b2f2a488ce3ba0c5a80cc95617d6d4411233e17ffa1c249d3eff08d90927678b",
+      "bytes": 134006,
+      "sha256": "378dc0df266d1574a0a655473b5767355ebc9fb4487644cc22c03d23b37c3bb8",
       "matches_source": true
     },
     {
       "path": "media/poster.en.jpg",
       "status": 200,
-      "bytes": 130444,
-      "sha256": "c48cf5dfe7e29ed0a1ccd1ab2d3c7a298242e529250b63169058e1169bf935f9",
+      "bytes": 139097,
+      "sha256": "5389cbf63e33f88d3ae233d914a9419b1694f7c8b001df2bf2fe72c1e9d093a9",
       "matches_source": true
     },
     {
       "path": "media/lesson.zh.bilingual.vtt",
       "status": 200,
-      "bytes": 4252,
-      "sha256": "e7736de25a7dbb389105ede5bdee6a73d132213c6c3bfaeada92cd08759bd941",
+      "bytes": 12323,
+      "sha256": "6fd19bcb979170e3cb5eee57c313861969ebcd9e220e5abffd7ca03466b35358",
       "matches_source": true
     },
     {
       "path": "media/lesson.zh.zh.vtt",
       "status": 200,
-      "bytes": 2606,
-      "sha256": "b2f385798823617e852afd68dfbda524d698305239a459386aad68cbced8a355",
+      "bytes": 7116,
+      "sha256": "9b11d34631959aa8ae6b72e050b78b83103aff78e30b9346634e689d0fa85400",
       "matches_source": true
     },
     {
       "path": "media/lesson.zh.en.vtt",
       "status": 200,
-      "bytes": 2581,
-      "sha256": "a4fc806fcd0b8c433f67312a44ee3d42e62bc381f1f7978cf802fdb178ed497b",
+      "bytes": 7584,
+      "sha256": "16ee87b16a64c85de3610cef834ee3cb570db7d930b752ee732fef57f8146c9d",
       "matches_source": true
     },
     {
       "path": "media/lesson.en.bilingual.vtt",
       "status": 200,
-      "bytes": 4252,
-      "sha256": "e7736de25a7dbb389105ede5bdee6a73d132213c6c3bfaeada92cd08759bd941",
+      "bytes": 12323,
+      "sha256": "6fd19bcb979170e3cb5eee57c313861969ebcd9e220e5abffd7ca03466b35358",
       "matches_source": true
     },
     {
       "path": "media/lesson.en.zh.vtt",
       "status": 200,
-      "bytes": 2606,
-      "sha256": "b2f385798823617e852afd68dfbda524d698305239a459386aad68cbced8a355",
+      "bytes": 7116,
+      "sha256": "9b11d34631959aa8ae6b72e050b78b83103aff78e30b9346634e689d0fa85400",
       "matches_source": true
     },
     {
       "path": "media/lesson.en.en.vtt",
       "status": 200,
-      "bytes": 2581,
-      "sha256": "a4fc806fcd0b8c433f67312a44ee3d42e62bc381f1f7978cf802fdb178ed497b",
+      "bytes": 7584,
+      "sha256": "16ee87b16a64c85de3610cef834ee3cb570db7d930b752ee732fef57f8146c9d",
       "matches_source": true
     },
     {
       "path": "media/lesson.zh.mp4",
       "status": 206,
-      "range": "bytes 0-4095/2857894",
+      "range": "bytes 0-4095/8569771",
       "prefix_matches_source": true
     },
     {
       "path": "media/lesson.en.mp4",
       "status": 206,
-      "range": "bytes 0-4095/2607635",
+      "range": "bytes 0-4095/8313975",
       "prefix_matches_source": true
     },
     {
