@@ -1,0 +1,409 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>学习资料 · CTS 04</title><link rel="stylesheet" href="../assets/style.css"></head><body><header><div class="wrap top"><a class="brand" id="back" href="../">CTS 04</a><label class="lang-label">Language / 语言 <select id="language"><option value="zh">中文</option><option value="en">English</option></select></label></div></header><main class="wrap reading section"><p class="eyebrow">READ / UNDERSTAND / REPRODUCE</p><h1 data-zh="在这里，把每个约定读清楚。" data-en="Read every convention, right here.">在这里，把每个约定读清楚。</h1><p data-zh="完整资料可以直接阅读和复制。原文件下载是可选补充。" data-en="Read and copy the complete materials online. Original downloads are optional.">完整资料可以直接阅读和复制。原文件下载是可选补充。</p><nav class="toc" aria-label="Study materials"><a href="#notes" data-zh="完整讲义" data-en="Full notes">完整讲义</a><a href="#reference" data-zh="Python参考" data-en="Python reference">Python参考</a><a href="#exercise" data-zh="练习代码" data-en="Exercise">练习代码</a><a href="#data" data-zh="样例数据" data-en="Fixtures">样例数据</a><a href="#transcript-zh">中文文字稿</a><a href="#transcript-en">English transcript</a><a href="#reproduce" data-zh="复现" data-en="Reproduce">复现</a></nav><section id="notes"><article data-reading-lang="zh"><h2>递归 H 树中的时钟偏斜</h2>
+<p>一个时钟边沿从 CLK 发出。四个寄存器位于不同坐标，怎样才能同时看到这个边沿？需要比较每个端点沿连接路径的传播时间。计算全网总线长回答的是另一个问题，因为一段公共线会出现在多条端点路径里。</p>
+<h3>在纸上画第一层 H</h3>
+<p>矩形左下角为 (0,0)，右上角为 (12,8)，y 向上增大。中心 (6,4) 是根。向左到 (3,4)，向右到 (9,4)。每个分叉点向上、向下各延伸 2。四个叶中心分别是 A (3,2)、B (9,2)、C (3,6) 和 D (9,6)。节点有独立身份和父节点。线段相交、或者两个节点坐标相同，都不会自动改变父子关系。</p>
+<p>从 D 回溯：D → 右上叶 → (9,4) → (6,4) → CLK。此例中，CLK 与根重合，D 与叶中心重合。零长连接保留这些节点各自的作用。水平与垂直线长相加为 0 + 3 + 2 + 0 = 5。直接从源点量到端点的欧氏距离忽略了走线约束。</p>
+<h3>在每个象限重复构造</h3>
+<p>每个 6 × 4 的象限以上一层叶节点为中心，再重复两次分叉，得到四个新叶。每条路径增加 6/4 + 4/4 = 2.5。十六个规则端点都与叶中心重合，路径长均为 7.5。第 k 层（从 1 算起）的两段长分别为 W/(4 × 2^(k−1)) 和 H/(4 × 2^(k−1))。总深度为 m 时，等长骨架为 (W+H)/2 × (1−2^(−m))。12 × 8 的芯片取三层时有 64 个叶节点，每条骨架路径长 8.75。实验会构建完整骨架，即使某些象限没有端点。</p>
+<h3>连接实际端点</h3>
+<p>每深入一层都按位置分配象限。x 等于中线时选右侧；y 等于中线时选上侧。从叶中心先横后竖接入端点。因此 (6,4) 的端点在深度一时会选右上叶 (9,6)，接入线长 3 + 2。虽然它与根画在同一位置，仍须沿父边走这条指定路径。</p>
+<p>把 D 移到 (10,7)，它仍属右上象限。接入线增加 |10−9| + |7−6| = 2。D 的路径从 5 增至 7。取每单位长度延迟 d=1，四个到达时间是 5、5、5、7。偏斜等于最大值减最小值，即 2。把 d 乘 0.25，各到达时间和偏斜都会乘 0.25。</p>
+<h3>移动公共时钟源</h3>
+<p>将 CLK 从 (6,4) 移至 (4,4)，所有路径到达树根之前都要多走两个长度单位。保留偏移的 D，四个到达时间变为 7、7、7、9。D 的绝对到达时间是 9，时间差仍然是 2。偏斜相同并不要求插入延迟相同。即使 d=0，网络仍有线长，而每个到达时间都为零。</p>
+<h3>核算教材六个端点</h3>
+<p>深度一、d=1、CLK=(6,4)。直接使用 tiny_cts.json 中的放置坐标。A 至 F 的接入线长依次为 3、2、3、2、3、4。加上骨架的 5，得到 8、7、8、7、8、9。B 和 D 最早，F 最迟。F 位于 x=6 的中线上，经右下叶接入。交换输入中端点的顺序，每个指定端点的到达时间仍相同。</p>
+<h3>教学重建与适用范围</h3>
+<p>固定版本的讲稿提出交替方向分叉。其 common 求解器绘制递归的中心十字，按坐标去重线段，再连接邻近的顶点。端点图没有在每个几何交点拆边，因此线段看起来相交并不足以证明电气可达。本课重建规范的递归 H，用明确的父边、几何象限分配和末端接入定义拓扑。</p>
+<p>线长乘常数的延迟模型忽略缓冲器延迟、耦合、端点负载、障碍、工艺变化和信号转换时间。真实等长时钟网络仍可能有可测偏斜。非均匀布局下，覆盖空象限也可能消耗大量线长。实际 CTS 需要同时选择拓扑、缓冲器和路线以满足时序约束。</p>
+<h3>实验与复现</h3>
+<p>先选择四个规则端点，在保留坐标的情况下增加层数，然后切换到两层规则阵列。只改变深度不会自动把端点移到新的叶中心。预测哪些操作会保留时间差。再运行可下载的 Python 函数 solve(case)。它对每个端点独立逐层缩小矩形，网页则先构造完整的树。JSON 夹具记录边界、源点、深度、单位线延迟和带名称的端点坐标。</p></article><article data-reading-lang="en" hidden><h2>Clock skew in a recursive H-tree</h2>
+<p>A clock edge launches once at CLK. Four registers can sample at the same model time even though they occupy different coordinates. The quantity to compare is each sink’s travel time along the connected clock network. The total wire in the network answers a different question because a shared segment contributes to several paths.</p>
+<h3>Draw the first H on paper</h3>
+<p>Use a rectangle from (0,0) to (12,8), with y increasing upwards. Its center (6,4) is the tree root. Move left to (3,4) and right to (9,4). From each fork extend 2 units upward and downward. The resulting four leaves are A (3,2), B (9,2), C (3,6) and D (9,6). A tree node has an identity and a parent. A line crossing, or two endpoints occupying one coordinate, does not introduce another parent.</p>
+<p>Follow D backwards: D → upper-right leaf → (9,4) → (6,4) → CLK. CLK and root coincide in this example, and so do D and its leaf. These zero-length connections preserve distinct roles. Counting horizontal and vertical segment lengths gives 0 + 3 + 2 + 0 = 5. A diagonal Euclidean distance from source to sink would omit the routing constraint.</p>
+<h3>Repeat inside each quadrant</h3>
+<p>Every 6 × 4 quadrant has its own center at the previous leaf. Repeat the same two splits to create four new leaves per quadrant. Each root-to-leaf path gains 6/4 + 4/4 = 2.5 units. Sixteen regular sinks therefore have path length 7.5. At level k (starting at one), the legs have lengths W/(4 × 2^(k−1)) and H/(4 × 2^(k−1)). At depth m the balanced backbone length is (W+H)/2 × (1−2^(−m)). At depth three a 12 × 8 chip has 64 leaves with backbone length 8.75. The lab builds the whole skeleton, including empty quadrants.</p>
+<h3>Connect actual sinks</h3>
+<p>Descend by position. At each center choose east when x equals the center x and north when y equals the center y. Attach from the selected leaf center by a horizontal leg followed by a vertical leg. For a sink at (6,4) the depth-one tie therefore selects (9,6). The attachment measures 3 + 2, even though the sink is drawn on top of the root. The explicit parent chain enforces the assignment.</p>
+<p>In the off-grid case D moves to (10,7), still in the upper-right quadrant. Its two attachment legs add |10−9| + |7−6| = 2. Its length becomes 7. With wire delay d=1 time unit per length unit the four arrivals are 5, 5, 5, 7, and skew = max − min = 2. Multiplying d by 0.25 scales every arrival and the skew by 0.25.</p>
+<h3>Move the common clock source</h3>
+<p>Moving CLK from (6,4) to (4,4) adds two length units to every branch before it reaches the root. For displaced D the arrivals become 7, 7, 7, 9. Compare the absolute delay of 9 to the relative spread of 2. Equal skew can coexist with different insertion delays. Even with d=0 the network still contains wire, but every arrival time becomes zero.</p>
+<h3>Audit the six-sink teaching layout</h3>
+<p>At depth one, d=1, and CLK=(6,4), copy the placement coordinates directly from tiny_cts.json. Attachments A–F measure 3, 2, 3, 2, 3, 4. Add the common backbone length of 5 to obtain 8, 7, 8, 7, 8, 9. B and D are earliest and F is latest. F lies on x=6 and attaches through the eastern lower leaf. Reorder the sink list and the same named sinks retain their arrival times.</p>
+<h3>What the reconstruction measures</h3>
+<p>The pinned teaching transcript motivates alternating directions. Its common solver draws recursive central crosses, deduplicates coordinate segments and attaches to nearby vertices. Its endpoint graph does not split every geometric crossing. The physical presence of crossing lines alone cannot prove reachability. This lesson implements a canonical recursive H with named parent edges, geometric quadrant membership and explicit attachments. It is a teaching reconstruction of the topology.</p>
+<p>The uniform per-unit wire-delay model ignores buffer delays, coupling, sink load, obstacles, variation and slew. A real equal-length clock network can have measurable skew. For irregular layouts the H may spend substantial wire reaching empty regions. Real CTS tools choose topology, buffers and routing alongside timing constraints.</p>
+<h3>Experiment and reproduce</h3>
+<p>Start with the four regular sinks. Increase depth while keeping the same four coordinates, then load the two-level array. Changing the tree depth alone does not move the sinks to its new leaf centers. Predict which experiments preserve the arrival spread. Then compare against the downloadable Python function solve(case). It descends rectangles independently for each sink, while the web engine first constructs the complete tree. The JSON fixtures record the box, source, depth, scalar delay and named sink coordinates.</p></article></section><section id="reference"><h2 data-zh="独立Python参考" data-en="Independent Python reference">独立Python参考</h2><div class="actions"><button data-copy="code-reference" data-zh="复制代码 / 数据" data-en="Copy code / data">复制代码 / 数据</button><a href="../downloads/reference.py" download data-zh="可选：下载原文件" data-en="Optional: download original">可选：下载原文件</a><a id="python-reference" href="../python/" data-zh="在浏览器中运行Python" data-en="Run Python in this browser">在浏览器中运行Python</a></div><pre tabindex="0"><code id="code-reference">&quot;&quot;&quot;Independent per-sink descent through nested rectangles (Python standard library).&quot;&quot;&quot;
+from math import isfinite
+
+
+def number(value):
+    return type(value) in (int, float) and isfinite(value)
+
+
+def solve(case):
+    box = case[&#x27;box&#x27;]
+    if len(box) != 4 or not all(map(number, box)):
+        raise ValueError(&#x27;box&#x27;)
+    left, bottom, right, top = box
+    if not left &lt; right or not bottom &lt; top:
+        raise ValueError(&#x27;box&#x27;)
+    depth = case[&#x27;depth&#x27;]
+    if type(depth) != int or not 1 &lt;= depth &lt;= 3:
+        raise ValueError(&#x27;depth&#x27;)
+    delay = case[&#x27;delay&#x27;]
+    if not number(delay) or delay &lt; 0:
+        raise ValueError(&#x27;delay&#x27;)
+
+    def inside(x, y):
+        return number(x) and number(y) and left &lt;= x &lt;= right and bottom &lt;= y &lt;= top
+
+    sx, sy = case[&#x27;source&#x27;]
+    if not inside(sx, sy):
+        raise ValueError(&#x27;source&#x27;)
+    if not case[&#x27;sinks&#x27;]:
+        raise ValueError(&#x27;sinks&#x27;)
+    paths = {}
+    for sink in case[&#x27;sinks&#x27;]:
+        key, x, y = sink[&#x27;id&#x27;], sink[&#x27;x&#x27;], sink[&#x27;y&#x27;]
+        if not isinstance(key,str) or not key.strip() or key in paths or not inside(x, y):
+            raise ValueError(&#x27;sink&#x27;)
+        a,b,c,d = box
+        mx,my = a/2+c/2,b/2+d/2
+        points = [(sx,sy),(mx,sy),(mx,my)]
+        for _ in range(depth):
+            if x &gt;= mx: a = mx
+            else: c = mx
+            if y &gt;= my: b = my
+            else: d = my
+            nx,ny = a/2+c/2,b/2+d/2
+            points.extend([(nx,my),(nx,ny)])
+            mx,my = nx,ny
+        points.extend([(x,my),(x,y)])
+        length = sum(abs(q[0]-p[0])+abs(q[1]-p[1]) for p,q in zip(points,points[1:]))
+        arrival = length*delay
+        if not isfinite(arrival):
+            raise ValueError(&#x27;range&#x27;)
+        paths[key] = dict(length=length,arrival=arrival,points=points)
+    arrivals = [p[&#x27;arrival&#x27;] for p in paths.values()]
+    return dict(paths=paths,skew=max(arrivals)-min(arrivals))
+</code></pre></section><section id="exercise"><h2 data-zh="自己补全的练习" data-en="Complete the exercise">自己补全的练习</h2><div class="actions"><button data-copy="code-exercise" data-zh="复制代码 / 数据" data-en="Copy code / data">复制代码 / 数据</button><a href="../downloads/exercise.py" download data-zh="可选：下载原文件" data-en="Optional: download original">可选：下载原文件</a><a id="python-exercise" href="../python/" data-zh="在浏览器中运行Python" data-en="Run Python in this browser">在浏览器中运行Python</a></div><pre tabindex="0"><code id="code-exercise">&quot;&quot;&quot;Predict D&#x27;s arrival, then fill in the expression. / 先预测 D 的到达时间，再补全公式。&quot;&quot;&quot;
+def arrival(x, y, delay=1):
+    # Root to upper-right leaf = 5. Attach D to (9,6) with horizontal then vertical wire.
+    # 根到右上叶长 5；从 (9,6) 先横后竖接入 D。
+    extra = 0  # TODO: use x, y and the leaf coordinates / 根据叶中心计算接入线长度
+    return (5 + extra) * delay
+
+print(&#x27;D:&#x27;, arrival(10, 7))
+print(&#x27;skew:&#x27;, arrival(10, 7) - arrival(9, 6))
+assert arrival(10, 7) == 7, &#x27;Check the two attachment legs / 检查两段接入线&#x27;
+</code></pre></section><section id="data"><h2 data-zh="可复现情境数据" data-en="Reproducible fixtures">可复现情境数据</h2><div class="actions"><button data-copy="code-data" data-zh="复制代码 / 数据" data-en="Copy code / data">复制代码 / 数据</button><a href="../downloads/examples.json" download data-zh="可选：下载原文件" data-en="Optional: download original">可选：下载原文件</a><a id="python-data" href="../python/" data-zh="在浏览器中运行Python" data-en="Run Python in this browser">在浏览器中运行Python</a></div><pre tabindex="0"><code id="code-data">{
+  &quot;regular&quot;: {
+    &quot;box&quot;: [
+      0,
+      0,
+      12,
+      8
+    ],
+    &quot;depth&quot;: 1,
+    &quot;delay&quot;: 1,
+    &quot;source&quot;: [
+      6,
+      4
+    ],
+    &quot;sinks&quot;: [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;x&quot;: 3,
+        &quot;y&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;x&quot;: 3,
+        &quot;y&quot;: 6
+      },
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 6
+      }
+    ]
+  },
+  &quot;recursive&quot;: {
+    &quot;box&quot;: [
+      0,
+      0,
+      12,
+      8
+    ],
+    &quot;depth&quot;: 2,
+    &quot;delay&quot;: 1,
+    &quot;source&quot;: [
+      6,
+      4
+    ],
+    &quot;sinks&quot;: [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;x&quot;: 1.5,
+        &quot;y&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;x&quot;: 4.5,
+        &quot;y&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;x&quot;: 7.5,
+        &quot;y&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 10.5,
+        &quot;y&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;E&quot;,
+        &quot;x&quot;: 1.5,
+        &quot;y&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;F&quot;,
+        &quot;x&quot;: 4.5,
+        &quot;y&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;G&quot;,
+        &quot;x&quot;: 7.5,
+        &quot;y&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;H&quot;,
+        &quot;x&quot;: 10.5,
+        &quot;y&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;I&quot;,
+        &quot;x&quot;: 1.5,
+        &quot;y&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;J&quot;,
+        &quot;x&quot;: 4.5,
+        &quot;y&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;K&quot;,
+        &quot;x&quot;: 7.5,
+        &quot;y&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;L&quot;,
+        &quot;x&quot;: 10.5,
+        &quot;y&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;M&quot;,
+        &quot;x&quot;: 1.5,
+        &quot;y&quot;: 7
+      },
+      {
+        &quot;id&quot;: &quot;N&quot;,
+        &quot;x&quot;: 4.5,
+        &quot;y&quot;: 7
+      },
+      {
+        &quot;id&quot;: &quot;O&quot;,
+        &quot;x&quot;: 7.5,
+        &quot;y&quot;: 7
+      },
+      {
+        &quot;id&quot;: &quot;P&quot;,
+        &quot;x&quot;: 10.5,
+        &quot;y&quot;: 7
+      }
+    ]
+  },
+  &quot;offset&quot;: {
+    &quot;box&quot;: [
+      0,
+      0,
+      12,
+      8
+    ],
+    &quot;depth&quot;: 1,
+    &quot;delay&quot;: 1,
+    &quot;source&quot;: [
+      6,
+      4
+    ],
+    &quot;sinks&quot;: [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;x&quot;: 3,
+        &quot;y&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;x&quot;: 3,
+        &quot;y&quot;: 6
+      },
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 10,
+        &quot;y&quot;: 7
+      }
+    ]
+  },
+  &quot;lead&quot;: {
+    &quot;box&quot;: [
+      0,
+      0,
+      12,
+      8
+    ],
+    &quot;depth&quot;: 1,
+    &quot;delay&quot;: 1,
+    &quot;source&quot;: [
+      4,
+      4
+    ],
+    &quot;sinks&quot;: [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;x&quot;: 3,
+        &quot;y&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;x&quot;: 9,
+        &quot;y&quot;: 2
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;x&quot;: 3,
+        &quot;y&quot;: 6
+      },
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 10,
+        &quot;y&quot;: 7
+      }
+    ]
+  },
+  &quot;teacher&quot;: {
+    &quot;box&quot;: [
+      0,
+      0,
+      12,
+      8
+    ],
+    &quot;depth&quot;: 1,
+    &quot;delay&quot;: 1,
+    &quot;source&quot;: [
+      6,
+      4
+    ],
+    &quot;sinks&quot;: [
+      {
+        &quot;id&quot;: &quot;A&quot;,
+        &quot;x&quot;: 1,
+        &quot;y&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;B&quot;,
+        &quot;x&quot;: 8,
+        &quot;y&quot;: 1
+      },
+      {
+        &quot;id&quot;: &quot;C&quot;,
+        &quot;x&quot;: 1,
+        &quot;y&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;D&quot;,
+        &quot;x&quot;: 8,
+        &quot;y&quot;: 5
+      },
+      {
+        &quot;id&quot;: &quot;E&quot;,
+        &quot;x&quot;: 5,
+        &quot;y&quot;: 3
+      },
+      {
+        &quot;id&quot;: &quot;F&quot;,
+        &quot;x&quot;: 6,
+        &quot;y&quot;: 3
+      }
+    ]
+  }
+}
+</code></pre></section><section id="transcript-zh"><h2>一棵 H 树，四条等长路径</h2>
+<h3>00:00:00.000 · 同一拍，何时到达？</h3>
+<p>在十二乘八的芯片上，时钟从中心出发。四个端点在等候同一条时钟边沿。</p>
+<p>沿线量取距离。最迟与最早到达时间之差，就是本课计算的偏斜。</p>
+<h3>00:00:15.767 · 先把距离分给左右两侧</h3>
+<p>从中心横向伸出两条线。左右分叉点各距中心三个长度单位。</p>
+<p>每个分叉点再向上下各走两个单位。四个落点恰好是四个象限的中心。</p>
+<h3>00:00:30.700 · 沿父边追踪一个端点</h3>
+<p>选择右上方的 D。跟随高亮线，先经过右侧分叉点，再到达叶节点。</p>
+<p>逐段相加，三加二等于五。节点即使同坐标，也保留各自的连接身份。</p>
+<h3>00:00:47.100 · 比较四条传播路径</h3>
+<p>其他三个象限仅仅翻转了方向。每条路径在水平方向和垂直方向上走过相同的距离。</p>
+<p>每单位线延迟取一，四个到达时间都是五。最大值减最小值等于零。</p>
+<h3>00:01:03.767 · 在每个象限再造一个 H</h3>
+<p>把每个叶节点当作一个新起点。每个象限的宽和高都减半，所以第二层的每一段也减半。</p>
+<p>新增的一段水平线长一点五，垂直线长一。沿两层到达十六个叶节点，每条路径都是七点五。</p>
+<h3>00:01:23.267 · 偏离叶中心会怎样？</h3>
+<p>保持主干不动，把 D 从九、六移到十、七。先水平再垂直接入，新增两个单位。</p>
+<p>现在 D 的路径是七，其他三条仍是五。额外接入线造成两个时间单位的偏斜。</p>
+<h3>00:01:42.600 · 公共引线改变谁的延迟？</h3>
+<p>把时钟源向左移两个单位。所有端点都必须先走这段公共引线，才能到达根节点。</p>
+<p>把额外时间加到每一行，最迟和最早时间同时增加。两者相减，偏斜保持为二。</p>
+<h3>00:02:00.233 · 从教学模型走向真实时钟树</h3>
+<p>换成教材里的六个端点。它们与叶中心的距离不同。逐个检查接入线，就能解释时间差。</p>
+<p>这里仅按线长估算延迟。真实设计还要考虑负载、缓冲器和障碍。到实验台检查哪一条支路最后到达。</p><p><a href="../media/lesson.zh.mp4">MP4</a> · <a href="../media/lesson.zh.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="transcript-en"><h2>Four equal paths through an H-tree</h2>
+<h3>00:00:00.000 · When does the clock arrive?</h3>
+<p>On a twelve by eight chip, four sinks wait for a clock edge launched at the center.</p>
+<p>Measure along the wires. The latest arrival minus the earliest arrival gives the skew.</p>
+<h3>00:00:15.767 · Split toward the two sides</h3>
+<p>Extend two horizontal branches. Each fork lies three length units from the center.</p>
+<p>At each fork, travel two units up and down. The four endpoints are the quadrant centers.</p>
+<h3>00:00:30.700 · Trace one sink through its parents</h3>
+<p>Select D in the upper right. Follow the highlighted wire through the right fork to its leaf.</p>
+<p>Add the segments. Three plus two gives five. Nodes sharing coordinates retain their own identities.</p>
+<h3>00:00:47.100 · Compare four arrival times</h3>
+<p>The other quadrants mirror these directions. Every path covers the same horizontal and vertical distances.</p>
+<p>With one delay unit per length unit, all four arrivals equal five. Their spread is zero.</p>
+<h3>00:01:03.767 · Build a smaller H in every quadrant</h3>
+<p>Use each leaf as a new origin. Quadrant width and height halve, so each second-level segment halves too.</p>
+<p>The new horizontal leg adds one and a half and the vertical leg adds one. All sixteen paths now measure seven and a half.</p>
+<h3>00:01:23.267 · Move a sink off its leaf</h3>
+<p>Keep the backbone fixed. Move D from nine, six to ten, seven. Its horizontal and vertical attachment adds two units.</p>
+<p>D now measures seven while the other three still measure five. Its extra attachment creates two delay units of skew.</p>
+<h3>00:01:42.600 · Add a common source lead</h3>
+<p>Move the clock source two units left. Every sink now shares a lead into the root.</p>
+<p>Add the same delay to every row. Earliest and latest arrivals both increase, so skew stays at two.</p>
+<h3>00:02:00.233 · Read the model against a real layout</h3>
+<p>Load the six sinks from the teaching layout. Their distances to leaf centers differ. Inspect each attachment to explain the spread.</p>
+<p>Our delay model measures wire length alone. Real designs also depend on loads, buffers and obstacles. Use the lab to find the last arrival.</p><p><a href="../media/lesson.en.mp4">MP4</a> · <a href="../media/lesson.en.bilingual.vtt" download>中文 + English VTT</a></p></section><section id="reproduce"><h2 data-zh="复现与验证" data-en="Reproduce and verify">复现与验证</h2><p data-zh="源码、固定上游、引擎、独立Python、冻结音频与语义分镜都保存在指定GitHub仓库。使用Python媒体依赖环境运行下列命令；只有语音文字改变才需要重新调用TTS。" data-en="Source, pinned upstream references, engine, independent Python, frozen audio and semantic storyboards are in the GitHub repository. Use the media Python environment for the commands below. TTS is needed again only when speech changes."></p><pre tabindex="0"><code>node --test tests/*.test.mjs
+node scripts/export-data.mjs
+python scripts/speech.py
+python scripts/render-film.py --stills
+python scripts/render-film.py
+python scripts/render-film.py --lang en
+python scripts/build_reading.py
+python scripts/check-site.py
+python scripts/verify-media.py</code></pre><p data-zh="影片共141.57秒，8个语义场景，两种语言独立配音，共用经过阅读时间检查的时间轴。自动媒体检查不等于完整人工听审。" data-en="The film has 8 semantic scenes over 141.57 seconds, with separate narration and a shared timeline checked for caption reading time. Automated media checks are not a complete human listening review."></p><a href="https://github.com/FanqinZeng/eda-cts-lesson04">GitHub / source / licenses</a></section><p id="copy-status" role="status"></p></main><footer class="wrap">CLOCK TREE / 04 <a id="footer-back" href="../" data-zh="返回实验" data-en="Back to the lab">返回实验</a></footer><script type="module" src="../assets/reading.mjs"></script></body></html>

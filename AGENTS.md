@@ -1,0 +1,1 @@
+Read skills/eda-lesson-studio/SKILL.md, its production and media references, docs/course-design.md, the implementation plan, and PROGRESS.md. This new course follows the user-requested previous course workflow. Reference repositories are read-only. Preserve the frozen v2.1 skill snapshot and its hashes. Do not claim public deployment until verified.

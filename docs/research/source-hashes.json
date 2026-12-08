@@ -1,0 +1,21 @@
+{
+  "commit": "003bcd49e3794e6cfd2680181cdbd347d673ad07",
+  "representation": "UTF-8 text with normalized LF line endings",
+  "files": {
+    "courses/learn_clock_tree/LICENSE": "2b6602e1a1e1f573d9f9e85ed48bdaf3531459168d6844ea45abff93e34ee6fb",
+    "courses/learn_clock_tree/README.md": "fc59b53dc601128414fa1f1533b56ead27a0b4c52ef6d6c4f680af175461bad8",
+    "courses/learn_clock_tree/module02-01-h-tree/EXAMPLES.md": "2162011929a24c2494435c62a66280422e7f7a68c06adf821be23af100099c9b",
+    "courses/learn_clock_tree/module02-01-h-tree/quiz.json": "45f0d615507aa0c3d666724479c51003b82c29a9342e1a4111cfedfbee312004",
+    "courses/learn_clock_tree/module02-01-h-tree/README.md": "e346ac5b7d49426c27ede67d4f017f0e984600344f80b868c7c40a2ff1d42e38",
+    "courses/learn_clock_tree/module02-01-h-tree/transcript.md": "ee0fafc66b234ed3bacd3e957e500a3c970470fb03d181991f799ba6af49e898",
+    "courses/learn_clock_tree/module02-01-h-tree/CHECKLIST.md": "eac6f9de4cc210e1a7a7aadcc30858c47adbf67d37f89e6c8fed5ff8b91e84df",
+    "courses/learn_clock_tree/module02-01-h-tree/outline.yaml": "36c5e74a29b7adfa2ed59bc14d9387b42590e069cf85e9f70550df98e3309741",
+    "courses/learn_clock_tree/docs/MODULES.md": "4c8e443dcdacca73f996b0224ffd3a271e9ec776af0b9d5d880b578d82e14e8b",
+    "courses/learn_clock_tree/common/ctsutil.py": "c2cc8234dcc211b1dc08105667a93e1592c0405ed901b5977cb47820590ad3a6",
+    "courses/learn_clock_tree/common/test_solvers.py": "80cf83105b82a6e33ac747868746d434e3492be8d41e2ea33071b2b1181782f1",
+    "courses/learn_clock_tree/common/__init__.py": "20dade330e0fc1bbb031db5d8af15fc4f0c423f4800e07b2fb9dbfcdc0f1d963",
+    "courses/learn_clock_tree/common/solvers.py": "a703e795aa17c9485d6a2c5ee74a3ad9c35528e58b54b9501c2236031187bf7b",
+    "courses/learn_clock_tree/common/tiny_cts.json": "5f0dc0f102cf0b9f0d87d0bed3a88c97e6005ee057a54deb285563f7f7e0b9b1",
+    "courses/learn_clock_tree/common/README.md": "a244483cde0cdb39187e0aa9354df664fe69b6ce2b9787580d540c3e38d42c2e"
+  }
+}

@@ -1,0 +1,337 @@
+{
+  "digest": "07968c9e447ab0b63d170d59776e4b0a6ac83c6184f056559be6899b037f27d3",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration": 141.56666666666666,
+  "scenes": [
+    {
+      "id": "arrival",
+      "kind": "arrival",
+      "title": {
+        "zh": "同一拍，何时到达？",
+        "en": "When does the clock arrive?"
+      },
+      "start": 0,
+      "units": [
+        {
+          "id": "arrival-0",
+          "start": 0,
+          "end": 8.233333333333333,
+          "duration": 8.233333333333333,
+          "audioDuration": {
+            "zh": 7.608,
+            "en": 5.232
+          },
+          "text": {
+            "zh": "在十二乘八的芯片上，时钟从中心出发。四个端点在等候同一条时钟边沿。",
+            "en": "On a twelve by eight chip, four sinks wait for a clock edge launched at the center."
+          }
+        },
+        {
+          "id": "arrival-1",
+          "start": 8.233333333333333,
+          "end": 15.766666666666666,
+          "duration": 7.533333333333333,
+          "audioDuration": {
+            "zh": 6.912,
+            "en": 6.48
+          },
+          "text": {
+            "zh": "沿线量取距离。最迟与最早到达时间之差，就是本课计算的偏斜。",
+            "en": "Measure along the wires. The latest arrival minus the earliest arrival gives the skew."
+          }
+        }
+      ],
+      "end": 15.766666666666666,
+      "duration": 15.766666666666666
+    },
+    {
+      "id": "split",
+      "kind": "split",
+      "title": {
+        "zh": "先把距离分给左右两侧",
+        "en": "Split toward the two sides"
+      },
+      "start": 15.766666666666666,
+      "units": [
+        {
+          "id": "split-0",
+          "start": 15.766666666666666,
+          "end": 23.0,
+          "duration": 7.233333333333333,
+          "audioDuration": {
+            "zh": 6.624,
+            "en": 6.432
+          },
+          "text": {
+            "zh": "从中心横向伸出两条线。左右分叉点各距中心三个长度单位。",
+            "en": "Extend two horizontal branches. Each fork lies three length units from the center."
+          }
+        },
+        {
+          "id": "split-1",
+          "start": 23.0,
+          "end": 30.7,
+          "duration": 7.7,
+          "audioDuration": {
+            "zh": 7.056,
+            "en": 6.768
+          },
+          "text": {
+            "zh": "每个分叉点再向上下各走两个单位。四个落点恰好是四个象限的中心。",
+            "en": "At each fork, travel two units up and down. The four endpoints are the quadrant centers."
+          }
+        }
+      ],
+      "end": 30.7,
+      "duration": 14.933333333333334
+    },
+    {
+      "id": "path",
+      "kind": "path",
+      "title": {
+        "zh": "沿父边追踪一个端点",
+        "en": "Trace one sink through its parents"
+      },
+      "start": 30.7,
+      "units": [
+        {
+          "id": "path-0",
+          "start": 30.7,
+          "end": 38.6,
+          "duration": 7.9,
+          "audioDuration": {
+            "zh": 7.296,
+            "en": 6.48
+          },
+          "text": {
+            "zh": "选择右上方的 D。跟随高亮线，先经过右侧分叉点，再到达叶节点。",
+            "en": "Select D in the upper right. Follow the highlighted wire through the right fork to its leaf."
+          }
+        },
+        {
+          "id": "path-1",
+          "start": 38.6,
+          "end": 47.1,
+          "duration": 8.5,
+          "audioDuration": {
+            "zh": 7.2,
+            "en": 7.896
+          },
+          "text": {
+            "zh": "逐段相加，三加二等于五。节点即使同坐标，也保留各自的连接身份。",
+            "en": "Add the segments. Three plus two gives five. Nodes sharing coordinates retain their own identities."
+          }
+        }
+      ],
+      "end": 47.1,
+      "duration": 16.400000000000002
+    },
+    {
+      "id": "balance",
+      "kind": "balance",
+      "title": {
+        "zh": "比较四条传播路径",
+        "en": "Compare four arrival times"
+      },
+      "start": 47.1,
+      "units": [
+        {
+          "id": "balance-0",
+          "start": 47.1,
+          "end": 56.3,
+          "duration": 9.2,
+          "audioDuration": {
+            "zh": 8.568,
+            "en": 7.608
+          },
+          "text": {
+            "zh": "其他三个象限仅仅翻转了方向。每条路径在水平方向和垂直方向上走过相同的距离。",
+            "en": "The other quadrants mirror these directions. Every path covers the same horizontal and vertical distances."
+          }
+        },
+        {
+          "id": "balance-1",
+          "start": 56.3,
+          "end": 63.766666666666666,
+          "duration": 7.466666666666667,
+          "audioDuration": {
+            "zh": 6.864,
+            "en": 6.792
+          },
+          "text": {
+            "zh": "每单位线延迟取一，四个到达时间都是五。最大值减最小值等于零。",
+            "en": "With one delay unit per length unit, all four arrivals equal five. Their spread is zero."
+          }
+        }
+      ],
+      "end": 63.766666666666666,
+      "duration": 16.666666666666664
+    },
+    {
+      "id": "recurse",
+      "kind": "recurse",
+      "title": {
+        "zh": "在每个象限再造一个 H",
+        "en": "Build a smaller H in every quadrant"
+      },
+      "start": 63.766666666666666,
+      "units": [
+        {
+          "id": "recurse-0",
+          "start": 63.766666666666666,
+          "end": 73.23333333333333,
+          "duration": 9.466666666666667,
+          "audioDuration": {
+            "zh": 8.544,
+            "en": 7.392
+          },
+          "text": {
+            "zh": "把每个叶节点当作一个新起点。每个象限的宽和高都减半，所以第二层的每一段也减半。",
+            "en": "Use each leaf as a new origin. Quadrant width and height halve, so each second-level segment halves too."
+          }
+        },
+        {
+          "id": "recurse-1",
+          "start": 73.23333333333333,
+          "end": 83.26666666666667,
+          "duration": 10.033333333333333,
+          "audioDuration": {
+            "zh": 9.408,
+            "en": 8.376
+          },
+          "text": {
+            "zh": "新增的一段水平线长一点五，垂直线长一。沿两层到达十六个叶节点，每条路径都是七点五。",
+            "en": "The new horizontal leg adds one and a half and the vertical leg adds one. All sixteen paths now measure seven and a half."
+          }
+        }
+      ],
+      "end": 83.26666666666667,
+      "duration": 19.5
+    },
+    {
+      "id": "offset",
+      "kind": "offset",
+      "title": {
+        "zh": "偏离叶中心会怎样？",
+        "en": "Move a sink off its leaf"
+      },
+      "start": 83.26666666666667,
+      "units": [
+        {
+          "id": "offset-0",
+          "start": 83.26666666666667,
+          "end": 93.8,
+          "duration": 10.533333333333333,
+          "audioDuration": {
+            "zh": 8.232,
+            "en": 9.912
+          },
+          "text": {
+            "zh": "保持主干不动，把 D 从九、六移到十、七。先水平再垂直接入，新增两个单位。",
+            "en": "Keep the backbone fixed. Move D from nine, six to ten, seven. Its horizontal and vertical attachment adds two units."
+          }
+        },
+        {
+          "id": "offset-1",
+          "start": 93.8,
+          "end": 102.6,
+          "duration": 8.8,
+          "audioDuration": {
+            "zh": 7.8,
+            "en": 7.896
+          },
+          "text": {
+            "zh": "现在 D 的路径是七，其他三条仍是五。额外接入线造成两个时间单位的偏斜。",
+            "en": "D now measures seven while the other three still measure five. Its extra attachment creates two delay units of skew."
+          }
+        }
+      ],
+      "end": 102.6,
+      "duration": 19.33333333333333
+    },
+    {
+      "id": "source",
+      "kind": "source",
+      "title": {
+        "zh": "公共引线改变谁的延迟？",
+        "en": "Add a common source lead"
+      },
+      "start": 102.6,
+      "units": [
+        {
+          "id": "source-0",
+          "start": 102.6,
+          "end": 111.43333333333332,
+          "duration": 8.833333333333334,
+          "audioDuration": {
+            "zh": 8.208,
+            "en": 5.976
+          },
+          "text": {
+            "zh": "把时钟源向左移两个单位。所有端点都必须先走这段公共引线，才能到达根节点。",
+            "en": "Move the clock source two units left. Every sink now shares a lead into the root."
+          }
+        },
+        {
+          "id": "source-1",
+          "start": 111.43333333333332,
+          "end": 120.23333333333332,
+          "duration": 8.8,
+          "audioDuration": {
+            "zh": 8.184,
+            "en": 7.44
+          },
+          "text": {
+            "zh": "把额外时间加到每一行，最迟和最早时间同时增加。两者相减，偏斜保持为二。",
+            "en": "Add the same delay to every row. Earliest and latest arrivals both increase, so skew stays at two."
+          }
+        }
+      ],
+      "end": 120.23333333333332,
+      "duration": 17.633333333333326
+    },
+    {
+      "id": "limits",
+      "kind": "limits",
+      "title": {
+        "zh": "从教学模型走向真实时钟树",
+        "en": "Read the model against a real layout"
+      },
+      "start": 120.23333333333332,
+      "units": [
+        {
+          "id": "limits-0",
+          "start": 120.23333333333332,
+          "end": 130.16666666666666,
+          "duration": 9.933333333333334,
+          "audioDuration": {
+            "zh": 8.928,
+            "en": 9.312
+          },
+          "text": {
+            "zh": "换成教材里的六个端点。它们与叶中心的距离不同。逐个检查接入线，就能解释时间差。",
+            "en": "Load the six sinks from the teaching layout. Their distances to leaf centers differ. Inspect each attachment to explain the spread."
+          }
+        },
+        {
+          "id": "limits-1",
+          "start": 130.16666666666666,
+          "end": 141.56666666666666,
+          "duration": 11.4,
+          "audioDuration": {
+            "zh": 10.776,
+            "en": 10.752
+          },
+          "text": {
+            "zh": "这里仅按线长估算延迟。真实设计还要考虑负载、缓冲器和障碍。到实验台检查哪一条支路最后到达。",
+            "en": "Our delay model measures wire length alone. Real designs also depend on loads, buffers and obstacles. Use the lab to find the last arrival."
+          }
+        }
+      ],
+      "end": 141.56666666666666,
+      "duration": 21.333333333333343
+    }
+  ]
+}

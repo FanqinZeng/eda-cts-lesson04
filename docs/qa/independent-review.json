@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "method": "Independent code and real Edge reproduction, followed by independent retest",
+  "resolved": [
+    "CTS candidate overflow and translated diagnostics",
+    "Buffer round-trip threshold decision operands",
+    "Buffer boundary keyboard focus",
+    "CTS active path and chart identity",
+    "CTS causal narration for added sink attachment",
+    "Buffer coincident-site edge labels"
+  ],
+  "remaining_critical_or_important": [],
+  "full_human_listening": "not performed",
+  "physical_touchscreen": "not tested"
+}

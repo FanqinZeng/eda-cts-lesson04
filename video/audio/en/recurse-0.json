@@ -1,0 +1,6 @@
+{
+  "digest": "c92de9d3d4339a7746640f7104cf0cee19a2cd4e078ff5ebf7dd8e0d9e01efda",
+  "voice": "en-US-JennyNeural",
+  "text": "Use each leaf as a new origin. Quadrant width and height halve, so each second-level segment halves too.",
+  "semantic_id": "recurse-0"
+}

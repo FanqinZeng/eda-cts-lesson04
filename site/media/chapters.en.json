@@ -1,0 +1,42 @@
+[
+  {
+    "id": "arrival",
+    "start": 0,
+    "title": "When does the clock arrive?"
+  },
+  {
+    "id": "split",
+    "start": 15.766666666666666,
+    "title": "Split toward the two sides"
+  },
+  {
+    "id": "path",
+    "start": 30.7,
+    "title": "Trace one sink through its parents"
+  },
+  {
+    "id": "balance",
+    "start": 47.1,
+    "title": "Compare four arrival times"
+  },
+  {
+    "id": "recurse",
+    "start": 63.766666666666666,
+    "title": "Build a smaller H in every quadrant"
+  },
+  {
+    "id": "offset",
+    "start": 83.26666666666667,
+    "title": "Move a sink off its leaf"
+  },
+  {
+    "id": "source",
+    "start": 102.6,
+    "title": "Add a common source lead"
+  },
+  {
+    "id": "limits",
+    "start": 120.23333333333332,
+    "title": "Read the model against a real layout"
+  }
+]

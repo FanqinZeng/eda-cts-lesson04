@@ -1,0 +1,68 @@
+WEBVTT
+
+arrival-0
+00:00:00.000 --> 00:00:08.183 line:78% size:92%
+On a twelve by eight chip, four sinks wait for a clock edge launched at the center.
+
+arrival-1
+00:00:08.233 --> 00:00:15.717 line:78% size:92%
+Measure along the wires. The latest arrival minus the earliest arrival gives the skew.
+
+split-0
+00:00:15.767 --> 00:00:22.950 line:78% size:92%
+Extend two horizontal branches. Each fork lies three length units from the center.
+
+split-1
+00:00:23.000 --> 00:00:30.650 line:78% size:92%
+At each fork, travel two units up and down. The four endpoints are the quadrant centers.
+
+path-0
+00:00:30.700 --> 00:00:38.550 line:78% size:92%
+Select D in the upper right. Follow the highlighted wire through the right fork to its leaf.
+
+path-1
+00:00:38.600 --> 00:00:47.050 line:78% size:92%
+Add the segments. Three plus two gives five. Nodes sharing coordinates retain their own identities.
+
+balance-0
+00:00:47.100 --> 00:00:56.250 line:78% size:92%
+The other quadrants mirror these directions. Every path covers the same horizontal and vertical distances.
+
+balance-1
+00:00:56.300 --> 00:01:03.717 line:78% size:92%
+With one delay unit per length unit, all four arrivals equal five. Their spread is zero.
+
+recurse-0
+00:01:03.767 --> 00:01:13.183 line:78% size:92%
+Use each leaf as a new origin. Quadrant width and height halve, so each second-level segment halves too.
+
+recurse-1
+00:01:13.233 --> 00:01:23.217 line:78% size:92%
+The new horizontal leg adds one and a half and the vertical leg adds one. All sixteen paths now measure seven and a
+half.
+
+offset-0
+00:01:23.267 --> 00:01:33.750 line:78% size:92%
+Keep the backbone fixed. Move D from nine, six to ten, seven. Its horizontal and vertical attachment adds two units.
+
+offset-1
+00:01:33.800 --> 00:01:42.550 line:78% size:92%
+D now measures seven while the other three still measure five. Its extra attachment creates two delay units of skew.
+
+source-0
+00:01:42.600 --> 00:01:51.383 line:78% size:92%
+Move the clock source two units left. Every sink now shares a lead into the root.
+
+source-1
+00:01:51.433 --> 00:02:00.183 line:78% size:92%
+Add the same delay to every row. Earliest and latest arrivals both increase, so skew stays at two.
+
+limits-0
+00:02:00.233 --> 00:02:10.117 line:78% size:92%
+Load the six sinks from the teaching layout. Their distances to leaf centers differ. Inspect each attachment to explain
+the spread.
+
+limits-1
+00:02:10.167 --> 00:02:21.517 line:78% size:92%
+Our delay model measures wire length alone. Real designs also depend on loads, buffers and obstacles. Use the lab to
+find the last arrival.

@@ -1,0 +1,146 @@
+[
+  {
+    "id": "arrival",
+    "kind": "arrival",
+    "title": {
+      "zh": "同一拍，何时到达？",
+      "en": "When does the clock arrive?"
+    },
+    "units": [
+      {
+        "zh": "在十二乘八的芯片上，时钟从中心出发。四个端点在等候同一条时钟边沿。",
+        "en": "On a twelve by eight chip, four sinks wait for a clock edge launched at the center."
+      },
+      {
+        "zh": "沿线量取距离。最迟与最早到达时间之差，就是本课计算的偏斜。",
+        "en": "Measure along the wires. The latest arrival minus the earliest arrival gives the skew."
+      }
+    ]
+  },
+  {
+    "id": "split",
+    "kind": "split",
+    "title": {
+      "zh": "先把距离分给左右两侧",
+      "en": "Split toward the two sides"
+    },
+    "units": [
+      {
+        "zh": "从中心横向伸出两条线。左右分叉点各距中心三个长度单位。",
+        "en": "Extend two horizontal branches. Each fork lies three length units from the center."
+      },
+      {
+        "zh": "每个分叉点再向上下各走两个单位。四个落点恰好是四个象限的中心。",
+        "en": "At each fork, travel two units up and down. The four endpoints are the quadrant centers."
+      }
+    ]
+  },
+  {
+    "id": "path",
+    "kind": "path",
+    "title": {
+      "zh": "沿父边追踪一个端点",
+      "en": "Trace one sink through its parents"
+    },
+    "units": [
+      {
+        "zh": "选择右上方的 D。跟随高亮线，先经过右侧分叉点，再到达叶节点。",
+        "en": "Select D in the upper right. Follow the highlighted wire through the right fork to its leaf."
+      },
+      {
+        "zh": "逐段相加，三加二等于五。节点即使同坐标，也保留各自的连接身份。",
+        "en": "Add the segments. Three plus two gives five. Nodes sharing coordinates retain their own identities."
+      }
+    ]
+  },
+  {
+    "id": "balance",
+    "kind": "balance",
+    "title": {
+      "zh": "比较四条传播路径",
+      "en": "Compare four arrival times"
+    },
+    "units": [
+      {
+        "zh": "其他三个象限仅仅翻转了方向。每条路径在水平方向和垂直方向上走过相同的距离。",
+        "en": "The other quadrants mirror these directions. Every path covers the same horizontal and vertical distances."
+      },
+      {
+        "zh": "每单位线延迟取一，四个到达时间都是五。最大值减最小值等于零。",
+        "en": "With one delay unit per length unit, all four arrivals equal five. Their spread is zero."
+      }
+    ]
+  },
+  {
+    "id": "recurse",
+    "kind": "recurse",
+    "title": {
+      "zh": "在每个象限再造一个 H",
+      "en": "Build a smaller H in every quadrant"
+    },
+    "units": [
+      {
+        "zh": "把每个叶节点当作一个新起点。每个象限的宽和高都减半，所以第二层的每一段也减半。",
+        "en": "Use each leaf as a new origin. Quadrant width and height halve, so each second-level segment halves too."
+      },
+      {
+        "zh": "新增的一段水平线长一点五，垂直线长一。沿两层到达十六个叶节点，每条路径都是七点五。",
+        "en": "The new horizontal leg adds one and a half and the vertical leg adds one. All sixteen paths now measure seven and a half."
+      }
+    ]
+  },
+  {
+    "id": "offset",
+    "kind": "offset",
+    "title": {
+      "zh": "偏离叶中心会怎样？",
+      "en": "Move a sink off its leaf"
+    },
+    "units": [
+      {
+        "zh": "保持主干不动，把 D 从九、六移到十、七。先水平再垂直接入，新增两个单位。",
+        "en": "Keep the backbone fixed. Move D from nine, six to ten, seven. Its horizontal and vertical attachment adds two units."
+      },
+      {
+        "zh": "现在 D 的路径是七，其他三条仍是五。额外接入线造成两个时间单位的偏斜。",
+        "en": "D now measures seven while the other three still measure five. Its extra attachment creates two delay units of skew."
+      }
+    ]
+  },
+  {
+    "id": "source",
+    "kind": "source",
+    "title": {
+      "zh": "公共引线改变谁的延迟？",
+      "en": "Add a common source lead"
+    },
+    "units": [
+      {
+        "zh": "把时钟源向左移两个单位。所有端点都必须先走这段公共引线，才能到达根节点。",
+        "en": "Move the clock source two units left. Every sink now shares a lead into the root."
+      },
+      {
+        "zh": "把额外时间加到每一行，最迟和最早时间同时增加。两者相减，偏斜保持为二。",
+        "en": "Add the same delay to every row. Earliest and latest arrivals both increase, so skew stays at two."
+      }
+    ]
+  },
+  {
+    "id": "limits",
+    "kind": "limits",
+    "title": {
+      "zh": "从教学模型走向真实时钟树",
+      "en": "Read the model against a real layout"
+    },
+    "units": [
+      {
+        "zh": "换成教材里的六个端点。它们与叶中心的距离不同。逐个检查接入线，就能解释时间差。",
+        "en": "Load the six sinks from the teaching layout. Their distances to leaf centers differ. Inspect each attachment to explain the spread."
+      },
+      {
+        "zh": "这里仅按线长估算延迟。真实设计还要考虑负载、缓冲器和障碍。到实验台检查哪一条支路最后到达。",
+        "en": "Our delay model measures wire length alone. Real designs also depend on loads, buffers and obstacles. Use the lab to find the last arrival."
+      }
+    ]
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "digest": "9ca97a709f5432fbeac610c1104f907a5185dd924e91bea0d8529d9af00f6311",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "把每个叶节点当作一个新起点。每个象限的宽和高都减半，所以第二层的每一段也减半。",
+  "semantic_id": "recurse-0"
+}

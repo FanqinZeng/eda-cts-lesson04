@@ -1,0 +1,6 @@
+{
+  "digest": "960e1915e94b00c73d5ce9858b047ba3d1cdd79f7aedb59098dfc2db60e8439f",
+  "voice": "zh-CN-XiaoxiaoNeural",
+  "text": "这里仅按线长估算延迟。真实设计还要考虑负载、缓冲器和障碍。到实验台检查哪一条支路最后到达。",
+  "semantic_id": "limits-1"
+}

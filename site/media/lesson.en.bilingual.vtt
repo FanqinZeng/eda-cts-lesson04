@@ -1,0 +1,84 @@
+WEBVTT
+
+arrival-0
+00:00:00.000 --> 00:00:08.183 line:78% size:92%
+在十二乘八的芯片上，时钟从中心出发。四个端点在等候同一条时钟边沿。
+On a twelve by eight chip, four sinks wait for a clock edge launched at the center.
+
+arrival-1
+00:00:08.233 --> 00:00:15.717 line:78% size:92%
+沿线量取距离。最迟与最早到达时间之差，就是本课计算的偏斜。
+Measure along the wires. The latest arrival minus the earliest arrival gives the skew.
+
+split-0
+00:00:15.767 --> 00:00:22.950 line:78% size:92%
+从中心横向伸出两条线。左右分叉点各距中心三个长度单位。
+Extend two horizontal branches. Each fork lies three length units from the center.
+
+split-1
+00:00:23.000 --> 00:00:30.650 line:78% size:92%
+每个分叉点再向上下各走两个单位。四个落点恰好是四个象限的中心。
+At each fork, travel two units up and down. The four endpoints are the quadrant centers.
+
+path-0
+00:00:30.700 --> 00:00:38.550 line:78% size:92%
+选择右上方的 D。跟随高亮线，先经过右侧分叉点，再到达叶节点。
+Select D in the upper right. Follow the highlighted wire through the right fork to its leaf.
+
+path-1
+00:00:38.600 --> 00:00:47.050 line:78% size:92%
+逐段相加，三加二等于五。节点即使同坐标，也保留各自的连接身份。
+Add the segments. Three plus two gives five. Nodes sharing coordinates retain their own identities.
+
+balance-0
+00:00:47.100 --> 00:00:56.250 line:78% size:92%
+其他三个象限仅仅翻转了方向。每条路径在水平方向和垂直方向上走过相同的距离。
+The other quadrants mirror these directions. Every path covers the same horizontal and vertical distances.
+
+balance-1
+00:00:56.300 --> 00:01:03.717 line:78% size:92%
+每单位线延迟取一，四个到达时间都是五。最大值减最小值等于零。
+With one delay unit per length unit, all four arrivals equal five. Their spread is zero.
+
+recurse-0
+00:01:03.767 --> 00:01:13.183 line:78% size:92%
+把每个叶节点当作一个新起点。每个象限的宽和高都减半，所以第二层的每一段也减半。
+Use each leaf as a new origin. Quadrant width and height halve, so each second-level segment halves too.
+
+recurse-1
+00:01:13.233 --> 00:01:23.217 line:78% size:92%
+新增的一段水平线长一点五，垂直线长一。沿两层到达十六个叶节点，每条路径都是七点五。
+The new horizontal leg adds one and a half and the vertical leg adds one. All sixteen paths now measure seven and a
+half.
+
+offset-0
+00:01:23.267 --> 00:01:33.750 line:78% size:92%
+保持主干不动，把 D 从九、六移到十、七。先水平再垂直接入，新增两个单位。
+Keep the backbone fixed. Move D from nine, six to ten, seven. Its horizontal and vertical attachment adds two units.
+
+offset-1
+00:01:33.800 --> 00:01:42.550 line:78% size:92%
+现在 D 的路径是七，其他三条仍是五。额外接入线造成两个时间单位的偏斜。
+D now measures seven while the other three still measure five. Its extra attachment creates two delay units of skew.
+
+source-0
+00:01:42.600 --> 00:01:51.383 line:78% size:92%
+把时钟源向左移两个单位。所有端点都必须先走这段公共引线，才能到达根节点。
+Move the clock source two units left. Every sink now shares a lead into the root.
+
+source-1
+00:01:51.433 --> 00:02:00.183 line:78% size:92%
+把额外时间加到每一行，最迟和最早时间同时增加。两者相减，偏斜保持为二。
+Add the same delay to every row. Earliest and latest arrivals both increase, so skew stays at two.
+
+limits-0
+00:02:00.233 --> 00:02:10.117 line:78% size:92%
+换成教材里的六个端点。它们与叶中心的距离不同。逐个检查接入线，就能解释时间差。
+Load the six sinks from the teaching layout. Their distances to leaf centers differ. Inspect each attachment to explain
+the spread.
+
+limits-1
+00:02:10.167 --> 00:02:21.517 line:78% size:92%
+这里仅按线长估算延迟。真实设计还要考虑负载、缓冲器和障碍。到实验台检查哪一条支路最后到达。
+Our delay model measures wire length alone. Real designs also depend on loads, buffers and obstacles. Use the lab to
+find the last arrival.

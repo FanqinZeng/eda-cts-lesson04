@@ -1,0 +1,196 @@
+{
+  "zh": {
+    "label": "中文",
+    "voice": "zh-CN-XiaoxiaoNeural",
+    "video": "media/lesson.zh.mp4",
+    "poster": "media/poster.jpg",
+    "transcript": "reading/#transcript-zh",
+    "trackLabel": "中文 + English",
+    "captionTracks": {
+      "bilingual": "media/lesson.zh.bilingual.vtt",
+      "zh": "media/lesson.zh.zh.vtt",
+      "en": "media/lesson.zh.en.vtt"
+    },
+    "chapters": [
+      {
+        "id": "arrival",
+        "start": 0,
+        "title": "同一拍，何时到达？"
+      },
+      {
+        "id": "split",
+        "start": 15.766666666666666,
+        "title": "先把距离分给左右两侧"
+      },
+      {
+        "id": "path",
+        "start": 30.7,
+        "title": "沿父边追踪一个端点"
+      },
+      {
+        "id": "balance",
+        "start": 47.1,
+        "title": "比较四条传播路径"
+      },
+      {
+        "id": "recurse",
+        "start": 63.766666666666666,
+        "title": "在每个象限再造一个 H"
+      },
+      {
+        "id": "offset",
+        "start": 83.26666666666667,
+        "title": "偏离叶中心会怎样？"
+      },
+      {
+        "id": "source",
+        "start": 102.6,
+        "title": "公共引线改变谁的延迟？"
+      },
+      {
+        "id": "limits",
+        "start": 120.23333333333332,
+        "title": "从教学模型走向真实时钟树"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "arrival",
+        "start": 0,
+        "end": 15.766666666666666
+      },
+      {
+        "id": "split",
+        "start": 15.766666666666666,
+        "end": 30.7
+      },
+      {
+        "id": "path",
+        "start": 30.7,
+        "end": 47.1
+      },
+      {
+        "id": "balance",
+        "start": 47.1,
+        "end": 63.766666666666666
+      },
+      {
+        "id": "recurse",
+        "start": 63.766666666666666,
+        "end": 83.26666666666667
+      },
+      {
+        "id": "offset",
+        "start": 83.26666666666667,
+        "end": 102.6
+      },
+      {
+        "id": "source",
+        "start": 102.6,
+        "end": 120.23333333333332
+      },
+      {
+        "id": "limits",
+        "start": 120.23333333333332,
+        "end": 141.56666666666666
+      }
+    ]
+  },
+  "en": {
+    "label": "English",
+    "voice": "en-US-JennyNeural",
+    "video": "media/lesson.en.mp4",
+    "poster": "media/poster.en.jpg",
+    "transcript": "reading/#transcript-en",
+    "trackLabel": "中文 + English",
+    "captionTracks": {
+      "bilingual": "media/lesson.en.bilingual.vtt",
+      "zh": "media/lesson.en.zh.vtt",
+      "en": "media/lesson.en.en.vtt"
+    },
+    "chapters": [
+      {
+        "id": "arrival",
+        "start": 0,
+        "title": "When does the clock arrive?"
+      },
+      {
+        "id": "split",
+        "start": 15.766666666666666,
+        "title": "Split toward the two sides"
+      },
+      {
+        "id": "path",
+        "start": 30.7,
+        "title": "Trace one sink through its parents"
+      },
+      {
+        "id": "balance",
+        "start": 47.1,
+        "title": "Compare four arrival times"
+      },
+      {
+        "id": "recurse",
+        "start": 63.766666666666666,
+        "title": "Build a smaller H in every quadrant"
+      },
+      {
+        "id": "offset",
+        "start": 83.26666666666667,
+        "title": "Move a sink off its leaf"
+      },
+      {
+        "id": "source",
+        "start": 102.6,
+        "title": "Add a common source lead"
+      },
+      {
+        "id": "limits",
+        "start": 120.23333333333332,
+        "title": "Read the model against a real layout"
+      }
+    ],
+    "scenes": [
+      {
+        "id": "arrival",
+        "start": 0,
+        "end": 15.766666666666666
+      },
+      {
+        "id": "split",
+        "start": 15.766666666666666,
+        "end": 30.7
+      },
+      {
+        "id": "path",
+        "start": 30.7,
+        "end": 47.1
+      },
+      {
+        "id": "balance",
+        "start": 47.1,
+        "end": 63.766666666666666
+      },
+      {
+        "id": "recurse",
+        "start": 63.766666666666666,
+        "end": 83.26666666666667
+      },
+      {
+        "id": "offset",
+        "start": 83.26666666666667,
+        "end": 102.6
+      },
+      {
+        "id": "source",
+        "start": 102.6,
+        "end": 120.23333333333332
+      },
+      {
+        "id": "limits",
+        "start": 120.23333333333332,
+        "end": 141.56666666666666
+      }
+    ]
+  }
+}
