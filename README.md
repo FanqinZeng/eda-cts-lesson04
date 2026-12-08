@@ -1,5 +1,7 @@
 # H 树与时钟偏斜 · Clock skew in an H-tree
 
+公开课程：[中文](https://fanqinzeng.github.io/eda-cts-lesson04/) · [English](https://fanqinzeng.github.io/eda-cts-lesson04/?lang=en) · [发布验收](docs/qa/deployment.json)
+
 A bilingual, buildless clock-tree synthesis lesson for [issue #50](https://github.com/yongfu-li/eda-learning/issues/50). Construct a recursive H on a 12 × 8 chip, follow individual sink routes, and compare delay and skew. Includes six explained exercises, a standalone reading room, editable CPython in a Worker, and two localized 1080p narrated films with chapters, captions and transcripts.
 
 ## 本地学习 / Local preview

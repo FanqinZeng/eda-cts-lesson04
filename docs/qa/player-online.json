@@ -1,0 +1,14 @@
+{
+  "status": "passed",
+  "base": "https://fanqinzeng.github.io/eda-cts-lesson04/",
+  "checks": [
+    "en: correct initial film and voice; no MP4 requested before interaction",
+    "en: actual video seek/decode, semantic language time, pause/speed/captions, mobile chapters",
+    "zh: correct initial film and voice; no MP4 requested before interaction",
+    "zh: actual video seek/decode, semantic language time, pause/speed/captions, mobile chapters"
+  ],
+  "actual_mp4_duration": 141.56666666666666,
+  "browser": "Microsoft Edge headless, isolated contexts",
+  "human_full_listening": "not performed",
+  "physical_touchscreen": "not tested"
+}
